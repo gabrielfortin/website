@@ -4,6 +4,7 @@
   que celles d'avantapres et de montrealaccessible.ca.
     scripts/og-image.html          → img/og-accueil.jpg (page d'accueil)
     scripts/og-image.html?page=don → img/og-don.jpg     (page /don)
+    scripts/og-image.html?page=transit → donnees/transit-plateau/apercu.jpg
   Pour les refaire : servir la racine du site (python3 -m http.server),
   ouvrir la page dans une fenêtre de 1200 × 630, faire une capture, puis la
   convertir en JPG (ex. ffmpeg -i capture.png -q:v 2 img/og-don.jpg).
@@ -57,6 +58,16 @@
   }
   .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
   .url { position: absolute; left: 80px; bottom: 40px; font-size: 22px; font-weight: 600; color: rgba(255,255,255,.7); }
+  .stats { position: absolute; right: 80px; top: 95px; width: 384px; display: flex; flex-direction: column; gap: 22px; }
+  .stat {
+    padding: 26px 30px; border-radius: 28px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22);
+    box-shadow: 0 30px 60px -24px rgba(0,0,0,.55);
+  }
+  .stat b { display: block; font-family: 'Poppins', sans-serif; font-size: 64px; line-height: 1; letter-spacing: -0.02em; color: #fff; }
+  .stat b small { font-size: 44px; vertical-align: 14px; margin-left: 4px; }
+  .stat span { display: block; margin-top: 10px; font-size: 23px; font-weight: 500; line-height: 1.3; color: rgba(255,255,255,.85); }
+  .stat.accent b { color: #86efac; }
+  body.transit .portrait { display: none; }
   [data-page]:not(.on) { display: none !important; }
 </style></head>
 <body>
@@ -75,9 +86,20 @@
     <div class="chip"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Faire un don</div>
   </div>
 
-  <div class="url">gabfortin.com<span data-page="don">/don</span></div>
+  <div class="content" data-page="transit">
+    <div class="eyebrow">Données ouvertes · Plateau-Mont-Royal</div>
+    <h1>Le trafic de transit au <span>Plateau</span></h1>
+    <p>Combien de véhicules traversent le Plateau sans s’y arrêter : estimations publiées, enquête de l’ARTM et données de la SAAQ.</p>
+  </div>
+  <div class="stats" data-page="transit">
+    <div class="stat"><b>600 000<small>+</small></b><span>véhicules par jour sur les rues du Plateau</span></div>
+    <div class="stat accent"><b>≈ 8 sur 10</b><span>ne font que traverser le Plateau</span></div>
+  </div>
+
+  <div class="url">gabfortin.com<span data-page="don">/don</span><span data-page="transit">/donnees/transit-plateau</span></div>
   <script>
     var page = new URLSearchParams(location.search).get('page') || 'accueil';
     document.querySelectorAll('[data-page="' + page + '"]').forEach(function (el) { el.classList.add('on'); });
+    document.body.classList.add(page);
   </script>
 </body></html>
