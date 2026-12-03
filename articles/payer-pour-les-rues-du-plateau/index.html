@@ -15,15 +15,20 @@
 <meta property="og:title" content="Qui devrait payer pour les rues du Plateau ?">
 <meta property="og:description" content="Les taxes du Plateau augmentent, alors qu'une grande partie de la circulation sur nos rues ne vient pas d'ici. Qui devrait payer pour nos rues ?">
 <meta property="og:url" content="https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/">
+<meta property="og:image" content="https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/graph-auto.jpg">
+<meta property="og:image:width" content="1574">
+<meta property="og:image:height" content="1224">
+<meta property="og:image:alt" content="Graphique : hausse du nombre d’autos des particuliers depuis 2011, au Québec et sur l’île de Montréal">
 <meta property="og:locale" content="fr_CA">
 <meta property="article:published_time" content="2026-12-03">
 <meta property="article:author" content="Gabriel Fortin">
 <meta property="article:section" content="Mobilité">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Qui devrait payer pour les rues du Plateau ?">
 <meta name="twitter:description" content="Les taxes du Plateau augmentent, alors qu'une grande partie de la circulation sur nos rues ne vient pas d'ici. Qui devrait payer pour nos rues ?">
+<meta name="twitter:image" content="https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/graph-auto.jpg">
 <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css?v=1.6.2">
+<link rel="stylesheet" href="../../css/site.css?v=1.7.0">
 <style>
   .hero-content { max-width: 696px; }
 
@@ -52,6 +57,64 @@
   .meta-item .i {
     width: 16px;
     height: 16px;
+  }
+
+  .article-figure {
+    margin: 1.5rem 0;
+  }
+
+  .article-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .article-figure figcaption {
+    font-size: 13px;
+    color: var(--faint);
+    margin-top: 0.5rem;
+  }
+
+  .tableau-autos {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .tableau-autos table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tableau-autos caption {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .tableau-autos th,
+  .tableau-autos td {
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+
+  .tableau-autos th:first-child {
+    text-align: left;
+  }
+
+  .tableau-autos thead th {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .tableau-autos p {
+    font-size: 13px;
+    color: var(--faint);
+    margin-top: 0.5rem;
   }
 
   .press-note {
@@ -120,6 +183,7 @@
       "@type": "WebPage",
       "@id": "https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/"
     },
+    "image": "https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/graph-auto.jpg",
     "articleSection": "Mobilité",
     "inLanguage": "fr-CA"
   }
@@ -179,6 +243,39 @@
   </ul>
 
   <p>Les données, la méthode et ses limites sont publiques&nbsp;: consultez <a href="../../donnees/transit-plateau/index.html">mon analyse du trafic de transit au Plateau</a>.</p>
+
+  <h2>Toujours plus d’autos à Montréal</h2>
+
+  <p>Il y a toujours plus d’autos à Montréal. Selon la SAAQ, l’île de Montréal comptait 793&nbsp;712 autos et camions légers de particuliers à la fin de 2021, soit 76&nbsp;870 de plus qu’en 2011 (+10,7&nbsp;%). Au Québec, la hausse est de 629&nbsp;522 autos (+14,4&nbsp;%).</p>
+
+  <p>Les estimations de 600&nbsp;000 véhicules par jour datent de 2011 à 2015. Avec toutes ces autos de plus, mes chiffres sont peut-être sous-estimés.</p>
+
+  <figure class="article-figure">
+    <img loading="lazy" src="./graph-auto.webp" width="1574" height="1224" alt="Graphique : hausse du nombre d’autos des particuliers depuis 2011. Québec : +14,4 %. Île de Montréal : +10,7 %.">
+  </figure>
+
+  <div class="tableau-autos">
+    <table>
+      <caption>Autos et camions légers des particuliers immatriculés à la SAAQ, au 31 décembre</caption>
+      <thead>
+        <tr><th scope="col">Année</th><th scope="col">Québec</th><th scope="col">Île de Montréal</th></tr>
+      </thead>
+      <tbody>
+          <tr><th scope="row">2011</th><td>4&nbsp;365&nbsp;090</td><td>716&nbsp;842</td></tr>
+          <tr><th scope="row">2012</th><td>4&nbsp;429&nbsp;283</td><td>720&nbsp;948</td></tr>
+          <tr><th scope="row">2013</th><td>4&nbsp;502&nbsp;414</td><td>730&nbsp;061</td></tr>
+          <tr><th scope="row">2014</th><td>4&nbsp;543&nbsp;644</td><td>736&nbsp;956</td></tr>
+          <tr><th scope="row">2015</th><td>4&nbsp;598&nbsp;166</td><td>747&nbsp;565</td></tr>
+          <tr><th scope="row">2016</th><td>4&nbsp;671&nbsp;968</td><td>760&nbsp;063</td></tr>
+          <tr><th scope="row">2017</th><td>4&nbsp;758&nbsp;010</td><td>774&nbsp;048</td></tr>
+          <tr><th scope="row">2018</th><td>4&nbsp;779&nbsp;332</td><td>773&nbsp;016</td></tr>
+          <tr><th scope="row">2019</th><td>4&nbsp;836&nbsp;544</td><td>778&nbsp;536</td></tr>
+          <tr><th scope="row">2020</th><td>4&nbsp;936&nbsp;202</td><td>788&nbsp;987</td></tr>
+          <tr><th scope="row">2021</th><td>4&nbsp;994&nbsp;612</td><td>793&nbsp;712</td></tr>
+      </tbody>
+    </table>
+    <p>Automobiles et camions légers « de promenade » (classe PAU), autorisés à circuler au 31 décembre, selon la résidence du propriétaire ; sans les véhicules d’entreprise, taxis, camions lourds et motos. Île de Montréal : région administrative 06. Source : <a href="https://www.donneesquebec.ca/recherche/dataset/vehicules-en-circulation" target="_blank" rel="noopener">SAAQ, Véhicules en circulation</a> (Données Québec).</p>
+  </div>
 
   <h2>Et pourtant, la facture est pour nous</h2>
 
