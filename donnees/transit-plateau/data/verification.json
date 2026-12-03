@@ -1,0 +1,159 @@
+{
+ "date": "2026-11-30",
+ "rues": {
+  "vkm": 853686,
+  "km": 148.5,
+  "detail": [
+   {
+    "type": "artere",
+    "source": "mesure",
+    "km": 31.8,
+    "vkm": 524472,
+    "part": 0.614
+   },
+   {
+    "type": "artere",
+    "source": "prolonge",
+    "km": 5.6,
+    "vkm": 66514,
+    "part": 0.078
+   },
+   {
+    "type": "artere",
+    "source": "estime",
+    "km": 0.0,
+    "vkm": 377,
+    "part": 0.0
+   },
+   {
+    "type": "collectrice",
+    "source": "mesure",
+    "km": 14.6,
+    "vkm": 93944,
+    "part": 0.11
+   },
+   {
+    "type": "collectrice",
+    "source": "prolonge",
+    "km": 4.7,
+    "vkm": 24881,
+    "part": 0.029
+   },
+   {
+    "type": "locale",
+    "source": "mesure",
+    "km": 37.9,
+    "vkm": 61991,
+    "part": 0.073
+   },
+   {
+    "type": "locale",
+    "source": "prolonge",
+    "km": 27.5,
+    "vkm": 43100,
+    "part": 0.05
+   },
+   {
+    "type": "locale",
+    "source": "estime",
+    "km": 26.5,
+    "vkm": 38406,
+    "part": 0.045
+   }
+  ],
+  "part_estimee": 0.045,
+  "part_mesuree": 0.797
+ },
+ "matrice_fiches": [
+  {
+   "sp": "2045",
+   "matrice": 9299,
+   "fiche": 9301,
+   "page": 67,
+   "ecart": -0.0002
+  },
+  {
+   "sp": "2046",
+   "matrice": 5940,
+   "fiche": 5946,
+   "page": 68,
+   "ecart": -0.001
+  },
+  {
+   "sp": "2106",
+   "matrice": 12235,
+   "fiche": 12238,
+   "page": 84,
+   "ecart": -0.0002
+  },
+  {
+   "sp": "1091",
+   "matrice": 3300,
+   "fiche": 3302,
+   "page": 55,
+   "ecart": -0.0006
+  }
+ ],
+ "calcul": {
+  "vkm_rues": 853686,
+  "vkm_droits": 117914,
+  "detour": 1.3,
+  "vkm_locaux": 153288,
+  "part": 0.82,
+  "deplacements": 90416,
+  "km_par_deplacement": 1.7,
+  "facteur_pour_50": 2.8
+ },
+ "sensibilite": [
+  {
+   "cle": "base",
+   "texte": "Calcul retenu",
+   "part": 0.82
+  },
+  {
+   "cle": "detour_haut",
+   "texte": "Détour de 1,45 au lieu de 1,3 (routes plus longues que la droite)",
+   "part": 0.8
+  },
+  {
+   "cle": "locaux_x2",
+   "texte": "Déplacements du Plateau qui roulent deux fois plus au Plateau",
+   "part": 0.641
+  },
+  {
+   "cle": "comptages_moins_15",
+   "texte": "Comptages trop hauts de 15 % (anciens, d'avant la pandémie)",
+   "part": 0.789
+  },
+  {
+   "cle": "locales_estimees_0",
+   "texte": "Aucune auto sur les rues locales sans comptage (cas extrême)",
+   "part": 0.812
+  },
+  {
+   "cle": "facteur_p75",
+   "texte": "Heures de pointe = 30,1 % de la journée au lieu de 27,5 %",
+   "part": 0.804
+  },
+  {
+   "cle": "tout_ensemble",
+   "texte": "Tout ensemble : comptages -15 %, rues locales non comptées à 0, déplacements du Plateau × 2 avec détour de 1,45",
+   "part": 0.507
+  }
+ ],
+ "transit_direct": {
+  "vkm": 257475,
+  "part_du_reste": 0.368
+ },
+ "categories": {
+  "intersections": 244,
+  "fichiers": 7,
+  "parts": {
+   "autos": 0.965,
+   "camions": 0.023,
+   "autobus": 0.013
+  },
+  "part_non_autos": 0.035,
+  "note": "Mouvements additionnés tels quels ; « Camions » (14) peut doubler « Camions legers » + « Camions Lourds » dans certains quarts d'heure : part des camions un peu haute."
+ }
+}

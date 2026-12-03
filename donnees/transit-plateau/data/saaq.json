@@ -1,0 +1,63 @@
+{
+ "source": "SAAQ, Véhicules en circulation (Données Québec, CC-BY 4.0)",
+ "source_url": "https://www.donneesquebec.ca/recherche/dataset/vehicules-en-circulation",
+ "definition": "Automobiles et camions légers de promenade (CLAS = PAU) autorisés à circuler au 31 décembre ; Montréal = région administrative 06 (île de Montréal), selon la résidence du propriétaire.",
+ "prepare": "2026-12-03",
+ "annees": [
+  {
+   "an": 2011,
+   "quebec": 4365090,
+   "montreal": 716842
+  },
+  {
+   "an": 2012,
+   "quebec": 4429283,
+   "montreal": 720948
+  },
+  {
+   "an": 2013,
+   "quebec": 4502414,
+   "montreal": 730061
+  },
+  {
+   "an": 2014,
+   "quebec": 4543644,
+   "montreal": 736956
+  },
+  {
+   "an": 2015,
+   "quebec": 4598166,
+   "montreal": 747565
+  },
+  {
+   "an": 2016,
+   "quebec": 4671968,
+   "montreal": 760063
+  },
+  {
+   "an": 2017,
+   "quebec": 4758010,
+   "montreal": 774048
+  },
+  {
+   "an": 2018,
+   "quebec": 4779332,
+   "montreal": 773016
+  },
+  {
+   "an": 2019,
+   "quebec": 4836544,
+   "montreal": 778536
+  },
+  {
+   "an": 2020,
+   "quebec": 4936202,
+   "montreal": 788987
+  },
+  {
+   "an": 2021,
+   "quebec": 4994612,
+   "montreal": 793712
+  }
+ ]
+}

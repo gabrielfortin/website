@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trafic de transit au Plateau-Mont-Royal — Gabriel Fortin</title>
+  <meta name="description" content="Combien de véhicules traversent le Plateau-Mont-Royal sans s'y arrêter, selon l'enquête Perspectives mobilité 2023 de l'ARTM et les comptages de la Ville de Montréal.">
+  <link rel="canonical" href="https://gabfortin.com/donnees/transit-plateau/">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="../../fonts/polices.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/simulateur.css">
+  <link rel="stylesheet" href="css/transit.css">
+  <link rel="stylesheet" href="../../cartes/carte-sombre.css">
+  <link rel="stylesheet" href="css/page.css">
+</head>
+<body class="sim transit">
+  <header class="gf-header">
+    <div class="gf-brand">
+      <div class="gf-brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6" stroke="#fff" stroke-opacity=".95" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6h7M3 18h7" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="gf-brand-text">
+        <div class="gf-brand-word">Trafic de <span>transit</span></div>
+        <div class="gf-brand-sub">Plateau-Mont-Royal</div>
+      </div>
+    </div>
+    <div class="gf-header-spacer"></div>
+    <button class="gf-info-btn" id="gfInfoBtn" aria-label="Méthode et limites" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="7.6" r="1.4" fill="currentColor"/>
+        <path d="M12 11v6.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="gf-info-overlay" id="gfInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="gfInfoTitle">
+    <div class="gf-info-panel">
+      <button class="gf-info-close" id="gfInfoClose" aria-label="Fermer">✕</button>
+      <h2 id="gfInfoTitle">Trafic de transit : méthode et limites</h2>
+      <p>Combien de véhicules roulent chaque jour de semaine sur les rues du Plateau sans y commencer ni y finir un déplacement. L’enquête origine-destination dit d’où partent les autos et où elles vont, mais pas par quelles rues elles passent. On combine donc deux sources, en <b>véhicules-km</b> (débit × longueur).</p>
+
+      <h3>Données</h3>
+      <ul>
+        <li><a href="https://donnees.montreal.ca/dataset/comptage-vehicules-pietons" target="_blank" rel="noopener">Comptages des véhicules aux intersections munies de feux</a> de la Ville de Montréal : débit journalier de chaque tronçon du Plateau (tous véhicules, ramenés à 24 h).</li>
+        <li>Matrices de l’<a href="https://donnees.artm.quebec/catalogue/dataset/enquete-metropolitaine-2023-perspectives-mobilite" target="_blank" rel="noopener">enquête Perspectives mobilité 2023</a> de l’ARTM : déplacements en auto (conducteur) d’un jour moyen de semaine, automne 2023, entre 168 secteurs.</li>
+        <li>Motorisation des ménages : <a href="https://donnees.artm.quebec/catalogue/dataset/1a48f8c5-b8f4-4224-84c2-fc33987ff262/resource/d37bba0d-099d-4ddc-9532-56667f41fbf9/download/rp_fiches_sp_v2.pdf" target="_blank" rel="noopener">tableaux des résultats par secteurs de pondération</a> de la même enquête (PDF de 135 Mo) : fiches des secteurs 2045, 2046 et 2106 (Plateau) et 1091 (Milton-Parc), pages 67, 68, 84 et 55. Valeurs recopiées sans changement. Le total des quatre secteurs est notre calcul (part sans auto pondérée par le nombre de ménages) : l’ARTM ne le publie pas. Milton-Parc est nommé « Ville-Marie » par l’ARTM, mais il est à 99,5 % dans le Plateau ; avec lui, les quatre secteurs comptent 105 855 habitants.</li>
+      </ul>
+
+      <h3>Calcul</h3>
+      <ol>
+        <li><b>Kilomètres roulés sur nos rues</b> : débit × longueur, sur tous les tronçons du Plateau.</li>
+        <li><b>Kilomètres roulés au Plateau par les déplacements qui y commencent ou y finissent</b> : pour chaque paire de secteurs, 40 paires de points tirés au hasard ; longueur de la droite qui est au Plateau, × un facteur de détour (la route n’est pas une droite : 1,2, 1,3 ou 1,45).</li>
+        <li><b>Transit</b> = (1) − (2). Nombre de véhicules = kilomètres de transit ÷ longueur moyenne d’une traversée du Plateau.</li>
+      </ol>
+      <p>Plateau : cellules de 20 m dont la rue la plus proche est dans l’arrondissement. Fourchette : facteur de détour × facteur journalier des comptages (quartiles).</p>
+
+      <h3>Limites</h3>
+      <ul>
+        <li>Le « transit » est ce qui reste : il compte aussi les camions, livraisons, taxis et autobus, que l’enquête ne couvre pas. Une partie de ces véhicules livrent au Plateau : on parle donc d’« environ 3 sur 4 », pas d’un chiffre précis.</li>
+        <li>Une partie des comptages de la Ville date d’avant la pandémie, et le passage des heures de pointe à 24 h est une estimation (inclus dans la fourchette).</li>
+        <li>L’enquête de l’ARTM a été faite à l’automne 2023, quand le télétravail était encore plus répandu qu’avant la pandémie : elle compte sans doute moins de déplacements du Plateau qu’à l’époque de nombreux comptages, ce qui peut gonfler un peu la part de transit. Avec des comptages 15 % trop hauts, elle passe de 82 % à 79 % des kilomètres.</li>
+        <li>La matrice du projet n’a que les destinations sur l’île : le retour d’un déplacement venu de Laval, de Longueuil ou des couronnes est compté comme l’aller.</li>
+        <li>Motorisation : par ménage, selon ce que les ménages enquêtés ont déclaré. La fiche de 2018 (un seul secteur « Plateau Mont-Royal ») n’a pas le même découpage : ne pas la soustraire des chiffres de 2023 pour mesurer une évolution.</li>
+        <li>Origines et destinations : régions d’analyse de l’ARTM de l’autre bout du déplacement (« Montréal centre » sans la partie au Plateau). Le retour vers Laval, Longueuil ou les couronnes n’est pas dans la matrice : il est compté comme l’aller inversé. Pour le transit, seuls les déplacements dont la ligne droite traverse le Plateau sont comptés (environ 105 000 sur ~284 000) : il manque ceux qui partent et finissent hors de l’île (Laval → Longueuil, par exemple) et tous les détours par nos rues. Les banlieues y sont donc sous-représentées.</li>
+        <li>Ne pas additionner les débits des rues : une auto qui prend Parc puis Mont-Royal serait comptée deux fois. Cette somme n’est pas un nombre de véhicules.</li>
+      </ul>
+      <p><strong>Document de travail</strong> : ni produit ni approuvé par la Ville de Montréal, l’ARTM ni l’arrondissement.</p>
+      <p><button type="button" class="tr-btn-methodo" data-methodo="methodo-comptages methodo-enquete methodo-transit methodo-verif">Méthodologie détaillée</button></p>
+      <p class="gf-info-legal"><a href="/confidentialite/">Politique de confidentialité</a></p>
+    </div>
+  </div>
+
+  <div class="gf-info-overlay" id="verifOverlay" role="dialog" aria-modal="true" aria-labelledby="verifTitre">
+    <div class="gf-info-panel">
+      <button class="gf-info-close" id="verifClose" aria-label="Fermer">✕</button>
+      <h2 id="verifTitre">Vérification du 82 %</h2>
+      <div id="verif"><p>Chargement…</p></div>
+    </div>
+  </div>
+
+  <div class="gf-info-overlay tr-methodo" id="methodoOverlay" role="dialog" aria-modal="true" aria-labelledby="methodoTitre">
+    <div class="gf-info-panel">
+      <button class="gf-info-close" id="methodoClose" aria-label="Fermer">✕</button>
+      <h2 id="methodoTitre">Méthodologie détaillée</h2>
+      <p>Comment chaque chiffre de la page est obtenu, étape par étape. Toutes les sources sont publiques ; les calculs sont faits par des programmes, sans retouche à la main.</p>
+      <nav class="tr-methodo-sommaire" aria-label="Sections">
+        <a href="#methodo-publiees">Estimations publiées</a> · <a href="#methodo-saaq">Autos immatriculées (SAAQ)</a> · <a href="#methodo-comptages">Débits des rues</a> · <a href="#methodo-enquete">Déplacements du Plateau</a> · <a href="#methodo-transit">Transit</a> · <a href="#methodo-verif">Vérification</a>
+      </nav>
+
+      <section class="tr-methodo-section" id="methodo-publiees">
+      <h3>Estimations publiées</h3>
+      <p>Chiffres trouvés dans des articles et documents publiés de 2008 à 2015, recopiés tels quels, avec un lien vers chacun. Aucun ne précise comment il a été obtenu. Les valeurs marquées d’un astérisque sont nos calculs : total × part de transit, ou transit ÷ total.</p>
+      </section>
+
+      <section class="tr-methodo-section" id="methodo-saaq">
+      <h3>Autos immatriculées (SAAQ)</h3>
+      <ul>
+        <li><b>Source</b> : jeu « Véhicules en circulation » de la SAAQ (Données Québec, licence CC BY 4.0). Un fichier par année ; chaque ligne est un véhicule autorisé à circuler au 31 décembre (environ 6 à 7 millions de lignes par année).</li>
+        <li><b>Ce qu’on compte</b> : la classe « PAU », c’est-à-dire les automobiles et camions légers des particuliers (utilisation « promenade »). Les véhicules d’entreprise, taxis, autobus, camions lourds, motos et véhicules hors route sont exclus.</li>
+        <li><b>Territoires</b> : tout le Québec, et la région administrative 06 (île de Montréal), selon la résidence du propriétaire.</li>
+        <li><b>Années</b> : 2011 à 2021. Chaque fichier est lu au complet et compté ligne par ligne ; seul le pourcentage de hausse depuis 2011 est calculé ensuite.</li>
+      </ul>
+      </section>
+
+      <section class="tr-methodo-section" id="methodo-comptages">
+      <h3>Débit de chaque rue du Plateau</h3>
+      <p>Source : <a href="https://donnees.montreal.ca/dataset/comptage-vehicules-pietons" target="_blank" rel="noopener">comptages des véhicules aux intersections munies de feux</a> de la Ville de Montréal (2008 à 2026, publiés jusqu’au 1er novembre 2026). Des agents comptent sur le terrain, par quart d’heure, chaque mouvement (tout droit, à gauche, à droite) dans chaque direction.</p>
+      <ol>
+        <li><b>Fenêtre</b> : de 7 h à 9 h et de 16 h à 18 h, les heures que presque tous les comptages couvrent. Un jour de comptage incomplet dans cette fenêtre est écarté.</li>
+        <li><b>Véhicules comptés</b> : autos, camions légers et lourds, autobus, camions porteurs et articulés, motos. Piétons et vélos exclus. Quand la source donne à la fois « Camions » et le détail « légers + lourds », on ne garde que le plus grand des deux, pour ne pas compter les camions deux fois.</li>
+        <li><b>Plusieurs jours de comptage</b> au même endroit : médiane de chaque mouvement, en privilégiant les comptages de 2012 à 2021.</li>
+        <li><b>Rattachement aux rues</b> : chaque intersection est reliée aux tronçons de la Géobase de la Ville qui portent l’une de ses deux rues. Débit d’une rue d’un côté de l’intersection = véhicules qui en arrivent + véhicules qui y repartent (les deux sens).</li>
+        <li><b>Débit sur 24 h</b> = débit de la fenêtre ÷ 27,5 %, la part de la journée que représente la fenêtre dans les 1 747 comptages de 24 h de toute la ville (médiane ; 24,9 % à 30,1 % entre le premier et le troisième quartile, utilisés pour la fourchette).</li>
+        <li><b>Rues sans comptage</b> : un tronçon prend le débit de l’intersection comptée la plus proche sur la même rue, à 800 m ou moins (« prolongé ») ; sinon, la médiane des rues du même type (« estimé » : 5 % des kilomètres roulés seulement). Une rue à deux chaussées séparées est partagée moitié-moitié.</li>
+      </ol>
+      <p>Résultat : 853 686 kilomètres roulés par jour de semaine sur les 148,5 km de rues du Plateau (débit × longueur de chaque tronçon).</p>
+      </section>
+
+      <section class="tr-methodo-section" id="methodo-enquete">
+      <h3>Kilomètres roulés par les déplacements du Plateau</h3>
+      <p>Source : <a href="https://donnees.artm.quebec/catalogue/dataset/enquete-metropolitaine-2023-perspectives-mobilite" target="_blank" rel="noopener">enquête Perspectives mobilité 2023 de l’ARTM</a>, matrice des déplacements en auto (conducteur) d’un jour moyen de semaine de l’automne 2023, entre 168 secteurs.</p>
+      <ol>
+        <li>On garde les déplacements qui commencent ou finissent au Plateau : 90 416 par jour, dont 8 208 entièrement à l’intérieur.</li>
+        <li>La matrice ne dit pas par où passent les autos. Pour chaque paire de secteurs, on tire au hasard 40 paires de points (un dans chaque secteur) et on mesure la partie de la ligne droite qui est au Plateau.</li>
+        <li>On multiplie par un facteur de détour, parce qu’une route est plus longue qu’une ligne droite : 1,3 (calcul retenu), 1,2 ou 1,45 (fourchette).</li>
+        <li>La matrice n’a que les destinations sur l’île : le retour d’un déplacement venu de Laval, de Longueuil ou des couronnes est compté comme l’aller.</li>
+      </ol>
+      <p>Résultat : 153 288 kilomètres roulés au Plateau par jour par ces déplacements. Le Plateau est découpé en cellules de 20 m rattachées à la rue la plus proche ; la zone fait 8,7 km² (l’arrondissement : 8,1 km²), ce qui donne un peu plus de kilomètres aux déplacements du Plateau et baisse donc légèrement le transit.</p>
+      </section>
+
+      <section class="tr-methodo-section" id="methodo-transit">
+      <h3>Transit et nombre de véhicules</h3>
+      <ul>
+        <li><b>Kilomètres de transit</b> = kilomètres roulés sur nos rues − kilomètres des déplacements du Plateau = 853 686 − 153 288 = 700 397, soit 82 %.</li>
+        <li><b>Véhicules en transit</b> = kilomètres de transit ÷ longueur moyenne d’une traversée du Plateau (2,46 km) ≈ 285 000 par jour.</li>
+        <li><b>Fourchette</b> : les 9 combinaisons du facteur de détour (1,2 / 1,3 / 1,45) et du facteur sur 24 h (premier quartile, médiane, troisième quartile).</li>
+        <li>Le transit est ce qui reste : il comprend aussi les camions, livraisons, taxis et autobus, que l’enquête ne couvre pas (camions et autobus : 3,5 % des véhicules comptés aux heures de pointe, à 244 intersections du Plateau).</li>
+      </ul>
+      </section>
+
+      <section class="tr-methodo-section" id="methodo-verif">
+      <h3>Vérification</h3>
+      <p>Un second programme, écrit à part et sans réutiliser le code du calcul, relit les données et refait chaque étape : il retrouve les mêmes chiffres. Il compare aussi la matrice de l’ARTM aux fiches publiées par l’ARTM pour les secteurs du Plateau (écart de 0,1 % au plus) et mesure l’effet de chaque hypothèse. Le détail est dans la fenêtre « Vérification du 82 % ».</p>
+  
+      </section>
+  </div>
+  </div>
+
+  <main class="tr-page">
+  <article class="gf-sidebar tr-encadre tr-resume" aria-labelledby="titreResume">
+    <header class="tr-encadre-tete">
+      <h1 id="titreResume">Le trafic de transit au Plateau-Mont-Royal en bref</h1>
+    </header>
+    <section class="sim-bloc" aria-labelledby="titreConclusions">
+      <div class="sim-titre"><h2 id="titreConclusions">Conclusions</h2></div>
+      <ul class="tr-liste">
+        <li><b>Plus de 600 000 véhicules</b> circulent chaque jour sur les rues du Plateau, selon les estimations publiées (de 630 000 à 652 000).</li>
+        <li><b>Environ 8 sur 10 ne font que passer</b> : de 79 % à 84 % de la circulation selon les estimations publiées, et 82 % des kilomètres roulés au Plateau selon notre calcul à partir de l’enquête 2023 de l’ARTM.</li>
+      </ul>
+    </section>
+    <section class="sim-bloc" aria-labelledby="titreDonnees">
+      <div class="sim-titre"><h2 id="titreDonnees">Données et sources</h2><button type="button" class="tr-btn-methodo" data-methodo="tout">Méthodologie détaillée</button></div>
+      <ul class="tr-liste">
+        <li><b>Estimations publiées</b> : The Globe and Mail (2015), Maclean’s, La Presse (2011) et Le Devoir (2008). Détail ci-dessous.</li>
+        <li><b>Enquête Perspectives mobilité 2023 de l’ARTM</b> : déplacements en auto qui commencent ou finissent au Plateau, et motorisation des ménages.</li>
+        <li><b>Comptages de la Ville de Montréal</b> aux intersections munies de feux : débit journalier de chaque rue du Plateau.</li>
+        <li><b>Véhicules en circulation de la SAAQ</b>, de 2011 à 2021 : autos des particuliers au Québec et sur l’île de Montréal.</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="gf-sidebar tr-encadre" aria-labelledby="titreAutres">
+    <header class="tr-encadre-tete">
+      <h1 id="titreAutres">Combien d’autos traversent le Plateau : estimations publiées</h1>
+      <p>Chiffres publiés de 2008 à 2015, recopiés tels quels. <button type="button" class="tr-btn-methodo" data-methodo="methodo-publiees">Méthodologie détaillée</button></p>
+    </header>
+    <section class="sim-bloc" aria-labelledby="titreTableauAutres">
+      <div class="sim-titre"><h2 id="titreTableauAutres">Par source</h2><span class="sim-etat">par jour</span></div>
+      <div class="tr-defile">
+      <table class="pe-table tr-sources">
+        <thead><tr><th scope="col">Source</th><th scope="col">Total</th><th scope="col">En transit</th><th scope="col">Part de transit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://www.theglobeandmail.com/news/national/montreals-battle-of-the-bike-paths-in-plateau-mont-royal/article27980527/" target="_blank" rel="noopener">The Globe and Mail</a>, 31 décembre 2015<small>« 651,555 daily car trips » ; source non précisée</small></th><td>651 555</td><td>≈ 547 000*</td><td>84 %</td></tr>
+          <tr><th scope="row"><a href="https://macleans.ca/news/canada/one-montreal-boroughs-war-on-the-car/" target="_blank" rel="noopener">Maclean’s</a><small>Source non précisée</small></th><td>≈ 652 000</td><td>≈ 541 000*</td><td>83 %</td></tr>
+          <tr><th scope="row"><a href="https://www.lapresse.ca/actualites/grand-montreal/201108/25/01-4428708-le-plateau-complique-encore-la-vie-des-automobilistes.php" target="_blank" rel="noopener">La Presse</a>, 25 août 2011<small>Véhicules qui « empruntent les rues » ; source non précisée</small></th><td>≈ 630 000</td><td>500 000</td><td>≈ 79 %*</td></tr>
+          <tr><th scope="row"><a href="https://www.ledevoir.com/politique/regions/237046/en-auto-mieux-vaudra-eviter-le-plateau" target="_blank" rel="noopener">Le Devoir</a>, 2008 (adoption du plan de déplacement urbain)<small>« Véhicules de transit »</small></th><td>—</td><td>500 000</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pe-note">* Notre calcul : total × part, ou transit ÷ total.</p>
+    </section>
+
+    <section class="sim-bloc" aria-labelledby="titreLectureAutres">
+      <div class="sim-titre"><h2 id="titreLectureAutres">Ce qu’on peut en dire</h2></div>
+      <p class="pe-note">Selon ces sources, de 630 000 à 652 000 véhicules circulent chaque jour sur les rues du Plateau. De ce nombre, de 500 000 à 547 000 ne font que le traverser, soit de 79 % à 84 % de la circulation.</p>
+    </section>
+
+  </article>
+
+  <article class="gf-sidebar tr-encadre" aria-labelledby="titreSaaq">
+    <header class="tr-encadre-tete">
+      <h1 id="titreSaaq">De plus en plus d’autos à Montréal et au Québec</h1>
+      <p>Autos et camions légers des particuliers immatriculés à la SAAQ, au 31 décembre de chaque année. <button type="button" class="tr-btn-methodo" data-methodo="methodo-saaq">Méthodologie détaillée</button></p>
+    </header>
+    <section class="sim-bloc" aria-labelledby="titreSaaqGraph">
+      <div class="sim-titre"><h2 id="titreSaaqGraph">Hausse depuis 2011</h2><span class="sim-etat" id="saaqPeriode"></span></div>
+      <div id="saaqMessage"><p class="sim-vide">Chargement…</p></div>
+      <div class="sa-graph"><canvas id="saaqGraph" role="img" aria-label="Hausse du nombre d’autos des particuliers depuis 2011, au Québec et sur l’île de Montréal"></canvas></div>
+      <details class="sa-tableau">
+        <summary>Voir les chiffres</summary>
+        <div class="tr-defile" id="saaqTableau"></div>
+      </details>
+      <p class="pe-note" id="saaqNote"></p>
+    </section>
+  </article>
+
+  <article class="gf-sidebar tr-encadre" aria-labelledby="titreEnquete">
+    <header class="tr-encadre-tete">
+      <h1 id="titreEnquete">Enquête de l’ARTM</h1>
+      <p>Perspectives mobilité 2023 de l’ARTM, croisée avec les comptages de la Ville de Montréal. <button type="button" class="tr-btn-methodo" data-methodo="methodo-comptages methodo-enquete methodo-transit methodo-verif">Méthodologie détaillée</button></p>
+      <p class="tr-mention"><b>À noter</b> : l’enquête de l’ARTM interroge des ménages. Elle ne compte pas le camionnage, ni les livraisons, les taxis et les autobus. Ces véhicules sont dans les comptages de la Ville, donc dans le transit calculé ici : aux heures de pointe, les camions forment 2,3 % des véhicules comptés au Plateau, et les autobus 1,3 % (244 intersections).</p>
+    </header>
+    <section class="sim-bloc" aria-labelledby="titreMessage">
+      <div class="sim-titre"><h2 id="titreMessage">Qui roule sur nos rues</h2><span class="sim-etat">jour de semaine</span></div>
+      <div id="message" aria-live="polite"><p class="sim-vide">Chargement…</p></div>
+    </section>
+
+    <section class="sim-bloc" aria-labelledby="titreChiffres">
+      <div class="sim-titre"><h2 id="titreChiffres">Les chiffres</h2></div>
+      <div id="chiffres"></div>
+    </section>
+
+    <section class="sim-bloc" aria-labelledby="titreMotorisation">
+      <div class="sim-titre"><h2 id="titreMotorisation">Les ménages du Plateau et l’auto</h2><span class="sim-etat">2023</span></div>
+      <div id="motorisation"><p class="sim-vide">Chargement…</p></div>
+    </section>
+
+    <section class="sim-bloc" aria-labelledby="titreOD">
+      <div class="sim-titre"><h2 id="titreOD">D’où viennent et où vont les autos du Plateau</h2><span class="sim-etat">par jour</span></div>
+      <div id="od"></div>
+    </section>
+
+    <section class="sim-bloc" aria-labelledby="titreKm">
+      <div class="sim-titre"><h2 id="titreKm">Kilomètres roulés au Plateau</h2><span class="sim-etat">par jour</span></div>
+      <div id="km"></div>
+    </section>
+
+    <section class="sim-bloc" aria-labelledby="titreFourchette">
+      <div class="sim-titre"><h2 id="titreFourchette">Fourchette</h2></div>
+      <div id="fourchette"></div>
+    </section>
+
+    <section class="sim-bloc" aria-labelledby="titreTransitOD">
+      <div class="sim-titre"><h2 id="titreTransitOD">Transit : d’où et vers où</h2><span class="sim-etat">aperçu partiel</span></div>
+      <div id="transitOD"></div>
+    </section>
+
+    <div class="sidebar-pied">
+      Sources : <a href="https://donnees.artm.quebec/catalogue/dataset/enquete-metropolitaine-2023-perspectives-mobilite" target="_blank" rel="noopener">ARTM, Perspectives mobilité 2023</a> · <a href="https://donnees.montreal.ca/dataset/comptage-vehicules-pietons" target="_blank" rel="noopener">comptages de la Ville de Montréal</a> · <button type="button" class="sim-lien" id="btnMethode">méthode</button><br>
+      Développé par <a href="https://gabfortin.com" target="_blank" rel="noopener">Gabriel Fortin</a> · <a href="/confidentialite/">Confidentialité</a> · <span id="majDate"></span>
+    </div>
+  </article>
+  </main>
+
+
+  <script src="js/transit.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/saaq.js"></script>
+  <script src="js/methodologie.js"></script>
+</body>
+</html>

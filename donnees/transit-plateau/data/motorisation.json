@@ -1,0 +1,32 @@
+{
+ "note": "Valeurs recopiées à la main des fiches de l'ARTM (une page par secteur de pondération), sans arrondi ni regroupement. Le total des 4 secteurs est calculé dans js/transit.js (somme des ménages, autos et population ; part sans auto pondérée par les ménages) : l'ARTM ne le publie pas. Vérifié le 2026-11-30 sur rp_fiches_sp_v2.pdf (226 pages).",
+ "source": "ARTM, Perspectives mobilité 2023, Tableaux des résultats par secteurs de pondération",
+ "source_url": "https://donnees.artm.quebec/catalogue/dataset/1a48f8c5-b8f4-4224-84c2-fc33987ff262/resource/d37bba0d-099d-4ddc-9532-56667f41fbf9/download/rp_fiches_sp_v2.pdf",
+ "secteurs": [
+  {
+   "sp": "2045", "nom": "Le Plateau-Mont-Royal (De Lorimier)", "court": "De Lorimier", "page": 67,
+   "population": 28680, "menages": 15595, "menages_enquetes": 918, "autos": 8752,
+   "personnes_menage": 1.84, "autos_menage": 0.56, "autos_personne": 0.31,
+   "motorisation": { "0 auto": 48.9, "1 auto": 46.6, "2 autos": 4.4, "3 autos": 0.0, "4 autos et +": 0.2 }
+  },
+  {
+   "sp": "2046", "nom": "Le Plateau-Mont-Royal (Saint-Louis)", "court": "Saint-Louis", "page": 68,
+   "population": 23350, "menages": 12395, "menages_enquetes": 667, "autos": 5512,
+   "personnes_menage": 1.88, "autos_menage": 0.44, "autos_personne": 0.24,
+   "motorisation": { "0 auto": 58.9, "1 auto": 38.1, "2 autos": 2.5, "3 autos": 0.4, "4 autos et +": 0.0 }
+  },
+  {
+   "sp": "2106", "nom": "Le Plateau Mont-Royal (Mile-End, Laurier)", "court": "Mile-End, Laurier", "page": 84,
+   "population": 37540, "menages": 19639, "menages_enquetes": 1096, "autos": 9587,
+   "personnes_menage": 1.91, "autos_menage": 0.49, "autos_personne": 0.26,
+   "motorisation": { "0 auto": 55.3, "1 auto": 40.9, "2 autos": 3.4, "3 autos": 0.3, "4 autos et +": 0.0 }
+  },
+  {
+   "sp": "1091", "nom": "Ville-Marie (Milton-Parc)", "court": "Milton-Parc", "page": 55,
+   "population": 16285, "menages": 10261, "menages_enquetes": 513, "autos": 2845,
+   "personnes_menage": 1.59, "autos_menage": 0.28, "autos_personne": 0.17,
+   "motorisation": { "0 auto": 73.9, "1 auto": 24.4, "2 autos": 1.7, "3 autos": 0.0, "4 autos et +": 0.0 },
+   "remarque": "Nommé « Ville-Marie » par l'ARTM, mais à 99,5 % dans le Plateau selon le masque de scripts/estimer_transit.py (resultats.json, plateau.secteurs.1091)."
+  }
+ ]
+}
