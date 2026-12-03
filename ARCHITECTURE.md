@@ -18,6 +18,8 @@ Vue d'ensemble : [README.md](README.md) ; procédures : [CONTENU.md](CONTENU.md)
 │   ├── pum-2050/  metro-2025/  reb-2025/   # Plans, listés dans le blogue
 ├── articles/
 │   ├── index.html                      # Liste des articles
+│   ├── payer-pour-les-rues-du-plateau/
+│   │   └── index.html                  # Article: Qui devrait payer pour les rues du Plateau ?
 │   ├── velo-hiver/
 │   │   └── index.html                  # Article: Le vélo d'hiver et les données
 │   ├── avant-apres/
@@ -96,11 +98,12 @@ Pour ajouter une carte « à venir » (grisée, non cliquable) : utiliser un `<d
 #### Blogue (`/articles/`) : articles et plans
 
 Articles :
-1. **Le vélo d'hiver et les données** — `/articles/velo-hiver/index.html`
-2. **Avant / Après : voir comment l'espace public se transforme** — `/articles/avant-apres/index.html`
-3. **Proposition pour sécuriser un tronçon dangereux de l'avenue du Parc** — `/articles/parc-1/index.html`
-4. **L'impact de la refonte STM 2026 au Plateau-Mont-Royal** — `/articles/refonte-stm-2026/index.html`
-5. **L'arrivée du REM et son impact sur le Plateau** — `/articles/le-rem-et-le-plateau/index.html`
+1. **Qui devrait payer pour les rues du Plateau ?** — `/articles/payer-pour-les-rues-du-plateau/index.html`
+2. **Le vélo d'hiver et les données** — `/articles/velo-hiver/index.html`
+3. **Avant / Après : voir comment l'espace public se transforme** — `/articles/avant-apres/index.html`
+4. **Proposition pour sécuriser un tronçon dangereux de l'avenue du Parc** — `/articles/parc-1/index.html`
+5. **L'impact de la refonte STM 2026 au Plateau-Mont-Royal** — `/articles/refonte-stm-2026/index.html`
+6. **L'arrivée du REM et son impact sur le Plateau** — `/articles/le-rem-et-le-plateau/index.html`
 
 Plans (catégorie « Plan ») :
 4. **Prolongement du métro** (15 octobre 2025) — `/plans/metro-2025/index.html`

@@ -39,6 +39,7 @@ Toute information concernant un Gabriel Fortin propriétaire ou locateur se rapp
 
 ## Articles et plans
 
+- [Qui devrait payer pour les rues du Plateau ?](https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/): Hausse des taxes et coupes dans les projets de quartier, alors que 82 % des kilomètres parcourus sur les rues du Plateau un jour de semaine seraient attribuables au transit (calcul de Gabriel Fortin à partir des comptages de la Ville de Montréal et de l'enquête Perspectives mobilité 2023 de l'ARTM).
 - [Le vélo d'hiver et les données](https://gabfortin.com/articles/velo-hiver/): Présentation du nouvel onglet Vélo d'hiver de compteurvelo.com, qui montre l'achalandage hivernal des pistes cyclables de Montréal selon le jour et la météo.
 - [Avant / Après](https://gabfortin.com/articles/avant-apres/): Présentation d'avant-apres.ca, une carte interactive comparant l'avant et l'après des améliorations de l'espace public réalisées par Projet Montréal.
 - [Sécuriser l'avenue du Parc](https://gabfortin.com/articles/parc-1/): Proposition d'aménagement transitoire pour sécuriser un tronçon dangereux de l'avenue du Parc, où quatre personnes sont mortes en dix ans.
