@@ -1,5 +1,3 @@
-/* Page « Transit » (transit.html). Chargé après style.css et simulateur.css (panneau, blocs), avant carte-sombre.css.
-   Couleurs : transit en rouge, déplacements du Plateau en bleu ; débits de la carte dans js/transit.js. */
 
 :root { --tr-transit: #dc2626; --tr-local: #2563eb; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tr-transit: #f87171; --tr-local: #60a5fa; } }
@@ -9,7 +7,7 @@
 
 .tr-gros { margin: 0 0 8px; font-size: .95rem; line-height: 1.4; color: var(--ink-700); }
 .tr-gros b { color: var(--tr-transit); font-family: 'Poppins', 'Inter', sans-serif; }
-#motorisation .tr-gros b, #od .tr-gros b { color: var(--tr-local); }   /* ménages du Plateau : couleur des résidents */
+#motorisation .tr-gros b, #od .tr-gros b { color: var(--tr-local); }
 
 .tr-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
 .tr-carte { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass-strong); }
@@ -30,7 +28,6 @@
 .transit .pe-table thead th { font-size: .7rem; font-weight: 700; color: var(--ink-500); }
 .transit .pe-table th[scope="row"] { text-align: left; font-weight: 600; color: var(--ink-700); }
 
-/* Légende : en haut à droite, repliable */
 .tr-legende-flottante {
   position: fixed; top: calc(16px + var(--gf-header-h, 60px)); right: 16px; z-index: 500; width: 220px;
   border-radius: 14px; border: 1px solid var(--glass-border); background: var(--glass-strong);

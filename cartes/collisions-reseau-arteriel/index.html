@@ -23,14 +23,12 @@
 <meta name="twitter:title" content="Collisions et réseau artériel de Montréal">
 <meta name="twitter:description" content="Carte des collisions routières de Montréal (2012-2021) sur le réseau artériel : part des collisions sur les artères, les collectrices et les rues locales, par arrondissement.">
 <meta name="twitter:image" content="https://gabfortin.com/cartes/collisions-reseau-arteriel/apercu.jpg">
-<link rel="stylesheet" href="../../fonts/polices.css?v=1.7.4">
-<!-- Composant de carte commun (API de Leaflet dessinée par MapLibre, fond OpenFreeMap) : ../vendor/carte/ -->
-<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/chargement.css?v=1.7.4">
-<link rel="stylesheet" href="../chargement-scenes.css?v=1.7.4">
+<link rel="stylesheet" href="../../fonts/polices.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/chargement.css?v=1.8.0">
+<link rel="stylesheet" href="../chargement-scenes.css?v=1.8.0">
 <style>
-  /* Gabarit : ../reseau-arteriel/carte.html (même système « verre », même carte de base) */
   :root {
     --brand: #16a34a;
     --brand-dark: #0f7a37;
@@ -63,7 +61,6 @@
   #map { position: absolute; inset: 0; background: #eef1ea; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-  /* ---------- Header ---------- */
   .gf-header {
     position: fixed;
     top: var(--gap); left: var(--gap); right: var(--gap);
@@ -222,7 +219,6 @@
     .arrond-control select { flex: 1 1 0; width: 0; min-width: 0; max-width: none; }
   }
 
-  /* ---------- Sidebar ---------- */
   .gf-sidebar {
     position: fixed;
     top: calc(var(--gap) * 2 + 60px); left: var(--gap); bottom: var(--gap);
@@ -262,7 +258,6 @@
   .gf-sidebar-note { margin: 0; padding: 0 18px 14px; font-size: .74rem; color: var(--ink-500); line-height: 1.5; }
   .gf-sidebar-divider { height: 1px; background: var(--glass-border); margin: 2px 14px 4px; flex-shrink: 0; }
 
-  /* Bloc statistique */
   .gf-stats { padding: 0 14px 6px; }
   .gf-stats-total { margin: 0 4px 10px; font-size: .78rem; color: var(--ink-700); line-height: 1.45; }
   .gf-stats-total b { color: var(--ink-900); }
@@ -294,7 +289,6 @@
   .gf-stat-raa b { color: var(--ink-900); }
   .gf-stats-excl { margin: 8px 4px 4px; font-size: .72rem; color: var(--ink-500); line-height: 1.5; }
 
-  /* Filtres */
   .gf-filter { padding: 0 14px 10px; }
   .gf-years { display: flex; align-items: center; gap: 8px; padding: 4px 4px 10px; font-size: .82rem; color: var(--ink-700); }
   .gf-years select { padding: 6px 12px; }
@@ -341,7 +335,6 @@
     .gf-sidebar-scrim.open { opacity: 1; pointer-events: auto; z-index: 1440; }
   }
 
-  /* Résumé mobile (le panneau est fermé par défaut sur téléphone) */
   .gf-summary {
     display: none; position: fixed; left: 10px; right: 10px; bottom: 44px; z-index: 900;
     padding: 10px 14px; border-radius: var(--radius-md); cursor: pointer; text-align: left;
@@ -360,8 +353,6 @@
     body:has(.gf-sidebar.open) .gf-summary { display: none; }
   }
 
-
-  /* ---------- Credits badge ---------- */
   .watermark {
     position: fixed; left: var(--gap); bottom: var(--gap); z-index: 1000;
     display: flex; align-items: center;
@@ -380,7 +371,6 @@
   }
   @media (max-width: 760px) { .watermark { left: 10px; bottom: 10px; } }
 
-  /* ---------- Leaflet overrides ---------- */
   .leaflet-control-zoom {
     border: 1px solid var(--glass-border) !important; border-radius: var(--radius-sm) !important;
     background: var(--glass-strong) !important; backdrop-filter: var(--glass-blur) !important; -webkit-backdrop-filter: var(--glass-blur) !important;
@@ -395,10 +385,8 @@
     border-radius: var(--radius-sm) 0 0 0 !important;
   }
   .gf-points-canvas { pointer-events: none; }
-  /* Mobile : zoom au doigt, et le résumé occupe le bas de l'écran */
   @media (max-width: 760px) { .leaflet-control-zoom { display: none; } }
 
-  /* ---------- Popup ---------- */
   .leaflet-popup-content-wrapper {
     background: var(--glass-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border); border-radius: 16px; color: var(--ink-900);
@@ -424,7 +412,6 @@
   .gf-pop-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .gf-pop-note { margin: 8px 0 0; font-size: .72rem; line-height: 1.45; color: var(--ink-500); }
 
-  /* Mode sombre propre à cette carte (le reste vient de ../carte-sombre.css, lié après) */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --hairline: rgba(255, 255, 255, 0.08);
@@ -439,7 +426,7 @@
     :root:not([data-theme="light"]) .gf-person img { border-color: rgba(255, 255, 255, 0.2); }
   }
 </style>
-<link rel="stylesheet" href="../carte-sombre.css?v=1.7.4">
+<link rel="stylesheet" href="../carte-sombre.css?v=1.8.0">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -456,7 +443,6 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="Blogue — Gabriel Fortin" href="https://gabfortin.com/articles/feed.xml">
-<!-- Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle) -->
 <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -481,7 +467,7 @@
         <path d="M12 11v6.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
       </svg>
     </button>
-    <script src="../vendor/don.js?v=1.7.4"></script>
+    <script src="../vendor/don.js?v=1.8.0"></script>
   </div>
 
   <div class="gf-info-overlay" id="gfInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="gfInfoTitle">
@@ -591,31 +577,27 @@
     <span>Gabriel Fortin · <a href="https://donnees.montreal.ca/dataset/collisions-routieres" target="_blank" rel="noopener">Données ouvertes, Ville de Montréal</a></span>
   </div>
 
-  <script src="../vendor/carte/maplibre-gl.js?v=1.7.4"></script>
-  <script src="../vendor/carte/carte.js?v=1.7.4"></script>
-  <script src="../vendor/chargement.js?v=1.7.4"></script>
-  <script src="../chargement-cartes.js?v=1.7.4"></script>
+  <script src="../vendor/carte/maplibre-gl.js?v=1.8.0"></script>
+  <script src="../vendor/carte/carte.js?v=1.8.0"></script>
+  <script src="../vendor/chargement.js?v=1.8.0"></script>
+  <script src="../chargement-cartes.js?v=1.8.0"></script>
   <script>
-    // Tronçons : ../reseau-arteriel/data/<slug>.json, [[[lng, lat], ...], classe, artere, nom]
     const TRONCONS_URL = '../reseau-arteriel/data/';
-    // Collisions : data/<slug>.json = { noms: [...], collisions: [rangée, ...] }, écrit par
-    // script/preparer_collisions.py. Position de chaque champ dans une rangée :
     const COL = {
-      NUM: 0,        // numéro de NO_SEQ_COLL (« SPVM _ AAAA _ numéro »)
+      NUM: 0,
       LNG: 1, LAT: 2,
-      DATE: 3,       // DT_ACCDN
-      GRAV: 4,       // index dans meta.gravites (0 = Mortel … 4 = Dommages matériels inférieurs au seuil)
-      CAT: 5,        // classe du tronçon retenu (0-9), -1 = détachée du réseau, -3 = aucun tronçon à 60 m
-      ARTERE: 6,     // ARTERE du tronçon retenu
-      METHODE: 7,    // 1 = tronçon du même nom que RUE_ACCDN, 0 = tronçon le plus proche
-      MORTS: 8, BG: 9, BL: 10,   // NB_MORTS, NB_BLESSES_GRAVES, NB_BLESSES_LEGERS
-      PIETON: 11, VELO: 12,      // NB_VICTIMES_PIETON, NB_VICTIMES_VELO
-      RUE: 13, PRES: 14,         // RUE_ACCDN, ACCDN_PRES_DE (index dans noms, -1 = vide)
-      TRONCON: 15,               // nom du tronçon retenu (index dans noms)
-      DIST: 16,                  // distance au tronçon, en mètres
-      MOTO: 17                   // NB_VICTIMES_MOTO
+      DATE: 3,
+      GRAV: 4,
+      CAT: 5,
+      ARTERE: 6,
+      METHODE: 7,
+      MORTS: 8, BG: 9, BL: 10,
+      PIETON: 11, VELO: 12,
+      RUE: 13, PRES: 14,
+      TRONCON: 15,
+      DIST: 16,
+      MOTO: 17
     };
-    // Filtre « Victimes » : collisions avec au moins une victime de ce type (champs de la source)
     const VICTIMES = {
       pieton: { phrase: "au moins un piéton victime", champ: COL.PIETON },
       velo: { phrase: "au moins un cycliste victime", champ: COL.VELO },
@@ -647,7 +629,6 @@
     const DEFAULT_SLUG = "le-plateau-mont-royal";
     const DARK = matchMedia("(prefers-color-scheme: dark)").matches;
 
-    // Mêmes libellés et couleurs que ../reseau-arteriel/carte.html
     const CLASSE_NAMES = {
       0: "Rue locale", 1: "Voie piétonnière", 2: "Place d'affaires", 3: "Quai", 4: "Voie privée",
       5: "Collectrice", 6: "Artère secondaire", 7: "Artère principale", 8: "Autoroute", 9: "Rue projetée"
@@ -662,7 +643,6 @@
     function classeColor(c) { return CLASSE_COLORS[c] || "#999999"; }
     function classeName(c) { return CLASSE_NAMES[c] || ("Classe " + c); }
 
-    // Regroupements des classes pour les pourcentages (choix éditorial, expliqué dans la modale)
     const GROUPES = [
       { label: "Artères", sub: "principales et secondaires", classes: [7, 6], color: CLASSE_COLORS[7], court: "Artères",
         detail: { 7: "dont artères principales", 6: "dont artères secondaires" } },
@@ -674,10 +654,8 @@
 
     let GRAVITES = ["Mortel", "Grave", "Léger", "Dommages matériels seulement", "Dommages matériels inférieurs au seuil de rapportage"];
     let YEAR_MIN = 2012, YEAR_MAX = 2021;
-    // Taille des points selon la gravité (px, au zoom 15)
     const SEV_RADIUS = [6, 5, 3.6, 2.6, 2.6];
 
-    // ---------- Utilitaires ----------
     function esc(s) {
       return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
@@ -689,14 +667,12 @@
       return new Date(a, m - 1, j).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
-    // ---------- État ----------
     const state = {
       slug: DEFAULT_SLUG,
-      streets: null,          // rangées de tronçons
-      collisions: [],         // objets { r, noms, x0, y0, an, k }, triés du moins grave au plus grave
-      // Par défaut : collisions avec victimes seulement (les deux catégories « Dommages matériels » décochées)
+      streets: null,
+      collisions: [],
       sev: new Set([0, 1, 2]),
-      victime: 'tous',        // 'tous' ou une clé de VICTIMES
+      victime: 'tous',
       yearFrom: YEAR_MIN, yearTo: YEAR_MAX,
       showCollisions: true,
       showAllStreets: true,
@@ -706,25 +682,20 @@
     const streetCache = new Map();
     const colCache = new Map();
 
-    // ---------- Carte ----------
     const map = L.map('map', {
       preferCanvas: true,
-      // Zone de clic élargie autour des rues (en px de chaque côté du trait)
       renderer: L.canvas({ tolerance: L.Browser.mobile ? 12 : 8 }),
       zoomControl: false,
       zoomSnap: 0.5
     });
     L.control.zoom({ position: 'bottomright' }).addTo(map);
-    // Fond de carte : OpenFreeMap (Positron, ou Dark en mode sombre), posé par ../vendor/carte/carte.js
     map.setView([45.52, -73.58], 13);
     map.createPane('collisions').style.zIndex = 450;
 
-    // ---------- Calque de points (canevas maison : des dizaines de milliers de points restent fluides) ----------
     const PointsLayer = L.Layer.extend({
       onAdd: function (m) {
         this._canvas = L.DomUtil.create('canvas', 'gf-points-canvas leaflet-zoom-hide');
         m.getPane('collisions').appendChild(this._canvas);
-        // « move » et « zoom » : les volets du composant de carte ne suivent pas le glissement comme ceux de Leaflet
         m.on('move zoom moveend zoomend resize viewreset', this.redraw, this);
         this.redraw();
       },
@@ -745,7 +716,6 @@
         if (!state.showCollisions) return;
         const z = m.getZoom(), scale = 256 * Math.pow(2, z) / 256;
         const origin = m.getPixelBounds().min;
-        // Petits points et plus transparents de loin, sinon ils cachent les rues
         const f = z >= 17 ? 1.25 : z >= 16 ? 1 : z >= 15 ? 0.85 : z >= 14 ? 0.65 : z >= 13 ? 0.5 : 0.4;
         const far = z < 14.5;
         const fill = DARK ? 'rgba(241, 245, 249, ALPHA)' : 'rgba(17, 24, 39, ALPHA)';
@@ -771,7 +741,6 @@
           if (g <= 1 || (g === 2 && !far)) ctx.stroke();
         }
       },
-      // Collision visible la plus proche d'un point de l'écran (en px), ou null
       nearest: function (containerPoint, tol) {
         if (!state.showCollisions) return null;
         const m = this._map, z = m.getZoom(), scale = Math.pow(2, z);
@@ -796,7 +765,6 @@
       return state.sev.has(o.r[COL.GRAV]) && visibleSaufGravite(o);
     }
 
-    // ---------- Rues ----------
     let streetLayer = null;
     function styleFor(artere) {
       return artere === 1 ? { weight: 3, opacity: 0.85 } : { weight: 1.5, opacity: 0.6 };
@@ -811,7 +779,6 @@
         if (state.hiddenClasses.has(classe)) return;
         const line = L.polyline(coords.map(c => [c[1], c[0]]), Object.assign({ color: classeColor(classe) }, styleFor(artere)));
         line.on('click', function (e) {
-          // Une collision sous le curseur l'emporte sur la rue
           const hit = points.nearest(e.containerPoint, 9);
           e.originalEvent._gfHandled = true;
           if (hit) { openCollisionPopup(hit); return; }
@@ -827,7 +794,6 @@
       streetLayer = group;
     }
 
-    // ---------- Popups ----------
     function openPopup(latlng, html) {
       const headerEl = document.querySelector('.gf-header');
       const topPad = (headerEl ? headerEl.offsetHeight : 76) + 16;
@@ -880,7 +846,6 @@
       if (hit) openCollisionPopup(hit);
     });
 
-    // ---------- Statistiques ----------
     function computeStats() {
       const parClasse = {}, excl = { detachee: 0, non: 0 };
       let total = 0, artereAdm = 0;
@@ -916,7 +881,7 @@
         GROUPES.map(g => '<span style="width:' + (s.total ? n(g.classes) / s.total * 100 : 0) + '%;background:' + g.color + '"></span>').join('') + '</div>';
       GROUPES.forEach(g => {
         const c = n(g.classes);
-        if (!c && !kmOf(g.classes)) return;   // ex. aucune autoroute sur le Plateau
+        if (!c && !kmOf(g.classes)) return;
         html += '<div class="gf-stat-row"><span class="gf-legend-dot" style="background:' + g.color + '"></span>' +
           '<span class="gf-stat-label">' + g.label + (g.sub ? '<small>' + g.sub + '</small>' : '') + '</span>' +
           '<span class="gf-stat-pct">' + pct(c, s.total) + '</span>' +
@@ -939,14 +904,12 @@
         '.</p>';
       document.getElementById('gfStats').innerHTML = html;
 
-      // Résumé mobile
       document.getElementById('gfSummaryTitle').textContent = 'Part des collisions, ' + periode;
       document.getElementById('gfSummaryRow').innerHTML = GROUPES.filter(g => g.court).map(g =>
         '<span class="gf-summary-item"><b>' + pct(n(g.classes), s.total) + '</b><span><i style="background:' + g.color + '"></i>' + g.court + '</span></span>').join('');
       document.getElementById('gfSummary').setAttribute('aria-label', 'Part des collisions : ' +
         GROUPES.filter(g => g.court).map(g => g.court + ' ' + pct(n(g.classes), s.total)).join(', ') + '. Ouvrir les détails');
 
-      // Compteurs par gravité (période choisie)
       const parG = [0, 0, 0, 0, 0];
       for (const o of state.collisions) if (visibleSaufGravite(o)) parG[o.r[COL.GRAV]]++;
       parG.forEach((c, g) => { const el = document.getElementById('sevCount' + g); if (el) el.textContent = nf.format(c); });
@@ -954,7 +917,6 @@
 
     function refresh() { renderStats(); points.redraw(); }
 
-    // ---------- Chargement ----------
     function prepCollisions(json) {
       const noms = json.noms;
       return json.collisions.map(r => {
@@ -975,7 +937,6 @@
       return fetchJSON('./data/' + slug + '.json').then(prepCollisions).then(rows => { colCache.set(slug, rows); return rows; });
     }
     function sortBySeverity(list) {
-      // Les plus graves dessinés en dernier (au-dessus)
       return list.sort((a, b) => b.r[COL.GRAV] - a.r[COL.GRAV]);
     }
     function loadAll() {
@@ -992,7 +953,6 @@
         return [streets, cols];
       });
     }
-    // Attente : carrefour, impact et points de collision (chargement-cartes.js)
     const ATTENTE = attenteCarte('carrefour', 'Chargement des collisions…');
 
     function loadArrondissement(slug, fit) {
@@ -1029,7 +989,6 @@
       .then(r => { if (state.slug === slug && r !== 'erreur') loading.cacher(); });
     }
 
-    // ---------- Contrôles ----------
     const sel = document.getElementById('arrondSelect');
     sel.appendChild(new Option('Tous les arrondissements (lent)', 'all'));
     MANIFEST.forEach(a => sel.appendChild(new Option(a.name, a.slug)));
@@ -1084,7 +1043,6 @@
       state.showAllStreets = this.checked; renderStreets();
     });
 
-    // Légende des rues (cases à cocher, comme sur la carte du réseau artériel)
     (function renderLegend() {
       const body = document.getElementById('gfLegendBody');
       CLASSE_ORDER.forEach(c => {
@@ -1115,7 +1073,6 @@
       syncLegendAll(); renderStreets();
     });
 
-    // ---------- Méta (période, gravités, dates) et résumé (km de rues) ----------
     fetchJSON('./data/meta.json').then(meta => {
       if (Array.isArray(meta.gravites) && meta.gravites.length === 5) { GRAVITES = meta.gravites; renderSeverityList(); }
       if (meta.anneeDebut && meta.anneeFin) {
@@ -1134,7 +1091,6 @@
       });
     });
 
-    // ---------- Panneau latéral (ouvert par défaut sur ordinateur, fermé sur mobile) ----------
     const sidebarToggle = document.getElementById('gfSidebarToggle');
     const sidebar = document.getElementById('gfSidebar');
     const sidebarScrim = document.getElementById('gfSidebarScrim');

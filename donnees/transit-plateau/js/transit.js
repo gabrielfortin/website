@@ -1,11 +1,8 @@
-/* Copie publique, sans carte, de la page « Transit » de securite-plateau (transit.html) : résultats de
-   scripts/estimer_transit.py (data/resultats.json). Rien n'est recalculé ici. La section « Interprétation »
-   et la carte des débits sont volontairement absentes de cette copie. */
 (function () {
   'use strict';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nb = v => Math.round(v).toLocaleString('fr-CA');
-  const arr = (v, pas) => nb(Math.round(v / pas) * pas);          // arrondi pour le texte
+  const arr = (v, pas) => nb(Math.round(v / pas) * pas);
   const pct = v => Math.round(v * 100) + ' %';
 
   function rendre(R) {
@@ -49,14 +46,12 @@
       ' · comptages publiés jusqu’au ' + new Date(R.sources.comptages_version + 'T12:00').toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
   }
 
-  // Motorisation des ménages (data/motorisation.json, recopié des fiches de l'ARTM).
-  // Seul calcul : le total des 4 secteurs (sommes ; part sans auto pondérée par les ménages).
   function rendreMotorisation(M) {
     const S = M.secteurs;
     const dec = (v, n) => v.toLocaleString('fr-CA', { minimumFractionDigits: n, maximumFractionDigits: n });
     const somme = k => S.reduce((a, s) => a + s[k], 0);
     const men = somme('menages'), autos = somme('autos'), pop = somme('population');
-    const sansAuto = S.reduce((a, s) => a + s.menages * s.motorisation['0 auto'], 0) / men;   // en %
+    const sansAuto = S.reduce((a, s) => a + s.menages * s.motorisation['0 auto'], 0) / men;
     const parts = S.map(s => s.motorisation['0 auto']);
     const lignes = S.map(s => '<tr><th scope="row">' + esc(s.court) + '</th><td>' + nb(s.menages) + '</td><td>' +
       dec(s.motorisation['0 auto'], 1) + ' %</td><td>' + dec(s.autos_menage, 2) + '</td></tr>').join('');
@@ -77,13 +72,12 @@
   }
   const m2 = s => s.motorisation['2 autos'] + s.motorisation['3 autos'] + s.motorisation['4 autos et +'];
 
-  // Origines et destinations par région d'analyse de l'ARTM (resultats.json, repartition ; calcul dans le script).
   function rendreOD(R) {
     const P = R.repartition, RA = Object.keys(P.regions);
     const tot = o => RA.map(k => (o.reel[k] || 0) + (o.miroir[k] || 0));
     const somme = v => v.reduce((a, b) => a + b, 0);
     const nomRa = k => esc(P.regions[k]) + (k === '2' ? '*' : '');
-    const ile = v => somme(v.slice(0, 4)) / somme(v);   // régions 1 à 4 : l'île
+    const ile = v => somme(v.slice(0, 4)) / somme(v);
     const tableau = (col1, v1, col2, v2) => {
       const s1 = somme(v1), s2 = somme(v2);
       return '<table class="pe-table"><thead><tr><th scope="col">Région</th><th scope="col">' + col1 + '</th><th scope="col">' + col2 + '</th></tr></thead><tbody>' +
@@ -111,7 +105,6 @@
       pct(1 - ile(O)) + ' des origines ici est un minimum, pas une estimation.</p>';
   }
 
-  // Fenêtre « Vérification du 82 % » : data/verification.json (scripts/verifier_transit.py, refait à part).
   function rendreVerif(V, R) {
     const C = V.calcul, d1 = v => v.toLocaleString('fr-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const TYP = { artere: 'Artères', collectrice: 'Collectrices', locale: 'Rues locales' }, SRC = { mesure: 'mesuré', prolonge: 'prolongé', estime: 'estimé' };
@@ -170,7 +163,6 @@
     return '<div class="tr-carte ' + cls + '"><b>' + esc(valeur) + '</b><span>' + esc(texte) + '</span><small>' + esc(detail) + '</small></div>';
   }
 
-  // ---------- Fenêtre « Méthode », panneau ----------
   const overlay = document.getElementById('gfInfoOverlay');
   const ouvrir = () => overlay.classList.add('open');
   document.getElementById('gfInfoBtn').addEventListener('click', ouvrir);
@@ -183,7 +175,6 @@
   verifOverlay.addEventListener('click', e => { if (e.target === verifOverlay) verifOverlay.classList.remove('open'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { overlay.classList.remove('open'); verifOverlay.classList.remove('open'); } });
 
-  // ---------- Chargement ----------
   const json = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(url + ' : HTTP ' + r.status); return r.json(); });
   json('data/motorisation.json').then(rendreMotorisation).catch(err => {
     console.error(err);

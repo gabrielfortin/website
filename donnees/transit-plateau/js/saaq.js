@@ -1,11 +1,8 @@
-/* Encadré « De plus en plus d'autos » : data/saaq.json (scripts/preparer_saaq.py, SAAQ, Véhicules en circulation).
-   Graphique Chart.js (vendor/) : hausse en % depuis la première année, une ligne par territoire. Rien n'est recalculé
-   sauf ces pourcentages. */
 (function () {
   'use strict';
   const nb = v => Math.round(v).toLocaleString('fr-CA');
   const pctS = v => (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('fr-CA', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' %';
-  const etroit = () => matchMedia('(max-width: 520px)').matches;   // étiquette courte (seulement le %) sur téléphone
+  const etroit = () => matchMedia('(max-width: 520px)').matches;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const SERIES = [
     { cle: 'quebec', nom: 'Québec', couleur: '--sa-1' },
@@ -29,7 +26,7 @@
       'Source : <a href="' + S.source_url + '" target="_blank" rel="noopener">SAAQ, Véhicules en circulation</a> (Données Québec), un fichier par année.';
 
     const encre = css('--ink-500') || '#5b6b62', grille = css('--hairline') || 'rgba(0,0,0,.08)', texte = css('--ink-700') || '#33413a';
-    const etiquettes = {   // étiquette directe au bout de chaque ligne
+    const etiquettes = {
       id: 'etiquettes',
       afterDatasetsDraw(c) {
         const ctx = c.ctx; ctx.save(); ctx.font = '600 12px Inter, sans-serif'; ctx.fillStyle = texte; ctx.textBaseline = 'middle';

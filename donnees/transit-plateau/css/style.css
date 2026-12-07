@@ -1,4 +1,3 @@
-  /* Gabarit : website/cartes/collisions-reseau-arteriel/index.html (même système « verre »). */
   :root {
     --brand: #16a34a;
     --brand-dark: #0f7a37;
@@ -31,7 +30,6 @@
   #map { position: absolute; inset: 0; background: #eef1ea; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-  /* ---------- Header ---------- */
   .gf-header {
     position: fixed;
     top: var(--gap); left: var(--gap); right: var(--gap);
@@ -185,7 +183,7 @@
     .gf-header { top: 10px; left: 10px; right: 10px; padding: 10px 14px; gap: 8px 10px; }
     .gf-brand { flex: 1 1 0; min-width: 0; }
     .gf-brand-word { font-size: .92rem; }
-    body:not(.sim) .gf-brand-sub { display: none; }   /* une ligne de moins au-dessus de la carte */
+    body:not(.sim) .gf-brand-sub { display: none; }
     body:not(.sim) .gf-header { padding: 8px 12px; }
     body:not(.sim) .gf-brand-mark { width: 34px; height: 34px; border-radius: 10px; }
     body:not(.sim) .gf-brand-mark svg { width: 20px; height: 20px; }
@@ -194,7 +192,6 @@
     .arrond-control select { flex: 1 1 0; width: 0; min-width: 0; max-width: none; }
   }
 
-  /* ---------- Sidebar ---------- */
   .gf-sidebar {
     position: fixed;
     top: calc(var(--gap) * 2 + 60px); left: var(--gap); bottom: var(--gap);
@@ -234,7 +231,6 @@
   .gf-sidebar-note { margin: 0; padding: 0 18px 14px; font-size: .74rem; color: var(--ink-500); line-height: 1.5; }
   .gf-sidebar-divider { height: 1px; background: var(--glass-border); margin: 2px 14px 4px; flex-shrink: 0; }
 
-  /* Bloc statistique */
   .gf-stats { padding: 0 14px 6px; }
   .gf-stats-total { margin: 0 4px 10px; font-size: .78rem; color: var(--ink-700); line-height: 1.45; }
   .gf-stats-total b { color: var(--ink-900); }
@@ -266,7 +262,6 @@
   .gf-stat-raa b { color: var(--ink-900); }
   .gf-stats-excl { margin: 8px 4px 4px; font-size: .72rem; color: var(--ink-500); line-height: 1.5; }
 
-  /* Filtres */
   .gf-filter { padding: 0 14px 10px; }
   .gf-years { display: flex; align-items: center; gap: 8px; padding: 4px 4px 10px; font-size: .82rem; color: var(--ink-700); }
   .gf-years select { padding: 6px 12px; }
@@ -313,7 +308,6 @@
     .gf-sidebar-scrim.open { opacity: 1; pointer-events: auto; z-index: 1440; }
   }
 
-  /* Résumé mobile (le panneau est fermé par défaut sur téléphone) */
   .gf-summary {
     display: none; position: fixed; left: 10px; right: 10px; bottom: 44px; z-index: 900;
     padding: 10px 14px; border-radius: var(--radius-md); cursor: pointer; text-align: left;
@@ -330,10 +324,9 @@
   @media (max-width: 760px) {
     .gf-summary { display: block; }
     body:has(.gf-sidebar.open) .gf-summary { display: none; }
-    body:not(.sim) .gf-summary { display: none; }   /* plan : remplacé par le titre de l'étape, qui ouvre le récit */
+    body:not(.sim) .gf-summary { display: none; }
   }
 
-  /* ---------- Loading indicator ---------- */
   .gf-loading {
     position: fixed; top: calc(var(--gap) * 2 + 70px); left: 50%; transform: translateX(-50%);
     z-index: 900; display: none; align-items: center; gap: 10px;
@@ -351,7 +344,6 @@
   @keyframes gf-spin { to { transform: rotate(360deg); } }
   @media (max-width: 760px) { .gf-loading { top: calc(20px + var(--gf-header-h, 60px)); } }
 
-  /* ---------- Credits badge ---------- */
   .watermark {
     position: fixed; left: var(--gap); bottom: var(--gap); z-index: 1000;
     display: flex; align-items: center;
@@ -373,7 +365,6 @@
     body:not(.sim) .watermark { padding: 4px 10px; font-size: .62rem; }
   }
 
-  /* ---------- Leaflet overrides ---------- */
   .leaflet-control-zoom {
     border: 1px solid var(--glass-border) !important; border-radius: var(--radius-sm) !important;
     background: var(--glass-strong) !important; backdrop-filter: var(--glass-blur) !important; -webkit-backdrop-filter: var(--glass-blur) !important;
@@ -388,17 +379,14 @@
     border-radius: var(--radius-sm) 0 0 0 !important;
   }
   .gf-points-canvas { pointer-events: none; }
-  /* Mobile : zoom au doigt, et le résumé occupe le bas de l'écran */
   @media (max-width: 760px) { .leaflet-control-zoom { display: none; } }
 
-  /* ---------- Popup ---------- */
   .leaflet-popup-content-wrapper {
     background: var(--glass-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border); border-radius: 16px; color: var(--ink-900);
     box-shadow: 0 20px 50px -20px rgba(11,17,32,.4);
   }
   .leaflet-popup-tip { background: var(--glass-strong); }
-  /* Infobulles : même verre que les popups (le fond blanc de Leaflet rendait le texte illisible en sombre) */
   .leaflet-tooltip {
     background: var(--glass-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border); border-radius: var(--radius-sm); color: var(--ink-900);
@@ -423,7 +411,6 @@
   .gf-pop-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .gf-pop-note { margin: 8px 0 0; font-size: .72rem; line-height: 1.45; color: var(--ink-500); }
 
-  /* Mode sombre propre à cette carte (le reste vient de ../carte-sombre.css, lié après) */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --hairline: rgba(255, 255, 255, 0.08);
@@ -438,7 +425,6 @@
     :root:not([data-theme="light"]) .gf-person img { border-color: rgba(255, 255, 255, 0.2); }
   }
 
-/* ═══════════ Propre à « Sécuriser le Plateau » ═══════════ */
 :root {
   --sidebar-w: 340px;
   --st-securisee: #16a34a;
@@ -453,7 +439,6 @@
 }
 body { background: var(--map-bg, #eef1ea); }
 
-/* Chapitres (onglets dans le bandeau) */
 .chapitres {
   display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
   background: var(--glass); border: 1px solid var(--glass-border);
@@ -470,7 +455,6 @@ body { background: var(--map-bg, #eef1ea); }
 }
 .chapitres button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .chapitres .num { opacity: .7; margin-right: 4px; }
-/* Onglets-liens : le simulateur est une page à part (simulateur.html), ses onglets reviennent ici */
 .chapitres a {
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   font: inherit; font-size: .8rem; font-weight: 600; color: var(--ink-700); text-decoration: none;
@@ -493,7 +477,6 @@ body { background: var(--map-bg, #eef1ea); }
   .chapitres a svg { display: none; }
 }
 
-/* Texte du récit */
 .recit { padding: 16px 18px 10px; }
 .recit h3 {
   margin: 0 0 8px; padding-right: 40px; font-family: 'Poppins', 'Inter', sans-serif; font-size: 1.1rem; line-height: 1.3;
@@ -511,7 +494,6 @@ body { background: var(--map-bg, #eef1ea); }
 .callout.reb { background: var(--reb-bg); }
 .callout b { color: var(--ink-900); }
 
-/* Grand chiffre */
 .chiffre { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 8px; }
 .chiffre b {
   font-family: 'Poppins', 'Inter', sans-serif; font-size: 2.1rem; line-height: 1; color: var(--ink-900);
@@ -526,7 +508,6 @@ body { background: var(--map-bg, #eef1ea); }
 .repartition-legende b { color: var(--ink-900); font-variant-numeric: tabular-nums; }
 .bar-label { font-size: .68rem; font-weight: 600; color: var(--ink-500); text-transform: uppercase; letter-spacing: .05em; margin: 6px 0 3px; }
 
-/* Choix de couleur des rues */
 .segment { display: flex; gap: 4px; padding: 3px; margin: 0 18px 10px; border-radius: 999px; background: var(--chip-bg); }
 .segment button {
   flex: 1; font: inherit; font-size: .76rem; font-weight: 600; color: var(--ink-700);
@@ -534,7 +515,6 @@ body { background: var(--map-bg, #eef1ea); }
 }
 .segment button[aria-pressed="true"] { background: var(--glass-strong); color: var(--ink-900); box-shadow: var(--shadow-soft); }
 .segment button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
-/* Étape 7 : choix du scénario d'un quartier (fiche et panneau) */
 .segment-scenario { margin: 8px 0 10px; border-radius: 12px; }
 .segment.segment-scenario button, .resume-cellules .segment-scenario button {
   display: block; width: auto; flex: 1; font-size: .72rem; font-weight: 600; line-height: 1.25; padding: 6px 8px; border-radius: 9px;
@@ -543,7 +523,6 @@ body { background: var(--map-bg, #eef1ea); }
   background: var(--glass-strong); color: var(--ink-900); box-shadow: var(--shadow-soft); }
 .cellule-filtres .segment-scenario { margin: 0 0 8px; background: rgba(11, 17, 32, .06); }
 
-/* Liste des axes */
 .axes { display: flex; flex-direction: column; gap: 4px; padding: 0 10px 10px; }
 .axe {
   display: grid; grid-template-columns: 6px 1fr auto; gap: 4px 10px; align-items: center;
@@ -569,11 +548,9 @@ body { background: var(--map-bg, #eef1ea); }
 .liste-titre h2 { margin: 0; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-500); }
 .liste-titre span { font-size: .68rem; color: var(--ink-500); }
 
-/* Légende */
 .legende { padding: 0 18px 10px; display: flex; flex-direction: column; gap: 5px; }
 .legende-ligne { display: flex; align-items: center; gap: 10px; font-size: .78rem; color: var(--ink-700); }
 .legende-trait { width: 26px; height: 0; border-top: 5px solid; border-radius: 3px; flex-shrink: 0; }
-/* Bilan : pastille d'une intersection à sécuriser (légende et liste) */
 .resume-groupe p.note-inter { margin: 2px 0 6px !important; font-size: .76rem !important; color: var(--ink-500); }
 .legende-point { width: 12px; height: 12px; margin: 0 7px; border: 3px solid; border-radius: 50%; background: var(--glass-strong, #fff); flex-shrink: 0; box-sizing: border-box; }
 .resume-inter i { border-radius: 50% !important; border: 3px solid #dc2626; background: #fff !important; box-sizing: border-box; }
@@ -583,7 +560,6 @@ body { background: var(--map-bg, #eef1ea); }
 .legende-point { width: 26px; display: flex; justify-content: center; flex-shrink: 0; }
 .legende-point span { display: block; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1.5px var(--dot-halo); }
 
-/* Popup d'un axe */
 .pop-statut { margin: 8px 0 0; padding: 9px 11px; border-radius: var(--radius-sm); background: var(--chip-bg); font-size: .78rem; line-height: 1.5; color: var(--ink-700); }
 .pop-statut b { color: var(--ink-900); }
 .pop-statut + .pop-statut { margin-top: 6px; }
@@ -607,7 +583,6 @@ body { background: var(--map-bg, #eef1ea); }
   :root:not([data-theme="light"]) .axe:hover { background: var(--surface-hover); }
 }
 
-/* Étapes du récit : boutons Précédent / Suivant, en bas de la carte */
 .etapes {
   position: fixed; z-index: 950; bottom: 50px; left: calc(50% + (var(--sidebar-w) + 24px) / 2); transform: translateX(-50%);
   display: flex; align-items: center; gap: 8px; padding: 6px; width: min(560px, calc(100vw - var(--sidebar-w) - 140px));
@@ -640,8 +615,6 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
 .etape-points button[aria-current="step"] { opacity: 1; background: var(--brand); width: 18px; border-radius: 4px; }
 .etape-points button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 @media (max-width: 760px) {
-  /* Téléphone : la carte d'abord. Plus de carte-résumé : la barre des étapes, juste au-dessus de la
-     signature, suffit ; toucher le titre de l'étape ouvre le récit (détails, calques). */
   .etapes, body.gf-sidebar-collapsed .etapes { left: 10px; right: 10px; width: auto; transform: none; bottom: 40px; }
   body:has(.gf-sidebar.open) .etapes { bottom: 16px; }
   .etape-haut { align-items: center; }
@@ -653,7 +626,6 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
   .etape-btn { padding: 9px 11px; }
   .etape-btn-txt { display: none; }
 }
-/* Récit par étapes */
 .recit .etape-num { display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
 .plan-etapes { margin: 4px 0 10px; padding-left: 20px; }
 .plan-etapes li { font-size: .84rem; line-height: 1.5; color: var(--ink-700); margin-bottom: 6px; }
@@ -672,13 +644,11 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
 .bilan-bloc h4 { margin: 0 0 4px; font: 700 .84rem 'Poppins', 'Inter', sans-serif; color: var(--ink-900); }
 .bilan-bloc ul { margin: 0; padding-left: 18px; }
 .bilan-bloc li { font-size: .8rem; line-height: 1.45; color: var(--ink-700); margin-bottom: 3px; }
-/* Laisser de la place à la barre des étapes au bas du panneau */
 .gf-sidebar { scroll-padding-bottom: 80px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .etape-btn:not(.suivant) { color: var(--ink-900); }
 }
 
-/* Résumé de l'étape dans le panneau (langage courant) ; le détail est dans une fenêtre */
 .resume-etape h3 { margin-bottom: 10px; }
 .resume-chiffre { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 10px; }
 .resume-chiffre b { font: 700 2.1rem/1.05 'Poppins', 'Inter', sans-serif; color: var(--ink-900); font-variant-numeric: tabular-nums; }
@@ -687,7 +657,6 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
 .resume-types { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; }
 .resume-types span { font-size: .88rem; color: var(--ink-700); }
 .resume-types b { display: inline-block; min-width: 46px; font: 700 1rem 'Poppins', 'Inter', sans-serif; color: var(--ink-900); }
-/* Morts et blessés graves par km de rue */
 .densite { margin: 0 0 12px; }
 .densite-titre { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-500, #64748b); margin-bottom: 6px; }
 .densite-ligne { display: grid; grid-template-columns: 88px 1fr 34px; align-items: center; gap: 8px; margin-bottom: 4px; font-size: .84rem; color: var(--ink-700); }
@@ -696,7 +665,6 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
 .densite-barre i { display: block; height: 100%; border-radius: 5px; }
 .densite-ligne.pale { opacity: .45; }
 .densite-note { font-size: .76rem; line-height: 1.4; color: var(--ink-500, #64748b); margin-top: 2px; }
-/* Achalandage : tableau des débits (fenêtre « Détails et chiffres ») */
 .bloc-debits { margin: 6px 0 12px; }
 .bloc-debits p { font-size: .84rem; line-height: 1.5; margin: 0 0 8px; }
 .bloc-debits p.bloc-debits-note { font-size: .76rem; color: var(--ink-500, #64748b); }
@@ -726,14 +694,12 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
 .lien-detail::after { content: '→'; text-decoration: none; }
 .lien-detail:hover { color: var(--brand-dark); }
 .lien-detail:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
-/* Fenêtre « Détails et chiffres » */
 .detail-panel { width: min(560px, 100%); padding: 22px 8px 16px; }
 .detail-panel .recit { padding: 0 14px 6px; }
 .detail-panel h3 { margin: 0 0 10px; font: 700 1.15rem 'Poppins', 'Inter', sans-serif; text-transform: none; letter-spacing: 0; color: var(--ink-900); padding-right: 30px; }
 .detail-panel h2 { font-size: .74rem; margin: 0; padding: 0; }
 .detail-panel p, .detail-panel li { margin-bottom: 8px; font-size: .84rem; line-height: 1.55; }
 .detail-panel .segment, .detail-panel .legende, .detail-panel .axes, .detail-panel .liste-titre, .detail-panel .gf-sidebar-header { margin-left: 4px; margin-right: 4px; }
-/* Calques repliés */
 .calques { margin: 6px 12px 4px; border-top: 1px solid var(--glass-border); padding-top: 6px; }
 .calques summary { cursor: pointer; padding: 8px 6px; font-size: .78rem; font-weight: 600; color: var(--ink-500); list-style: none; }
 .calques summary::-webkit-details-marker { display: none; }
@@ -741,13 +707,11 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
 .calques[open] summary::before { content: '▾ '; }
 .calques summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; border-radius: 6px; }
 
-/* Résumé « Artères : les interventions » : rues par statut */
 .resume-groupe { margin: 0 0 8px; }
 .resume-groupe-titre { display: flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 700; color: var(--ink-900); }
 .resume-groupe-titre i { width: 18px; height: 5px; border-radius: 3px; flex: none; }
 .resume-groupe p { margin: 2px 0 0 25px !important; font-size: .84rem !important; line-height: 1.45 !important; }
 .resume-groupe .portion { color: var(--ink-500); font-size: .78rem; }
-/* Groupes repliables (étape 3 : déjà sécurisées, sécurisées en partie) */
 .resume-repli > summary { cursor: pointer; list-style: none; padding: 2px 0; border-radius: 6px; }
 .resume-repli > summary::-webkit-details-marker { display: none; }
 .resume-repli > summary::before { content: '▸'; width: 10px; color: var(--ink-500); }
@@ -755,11 +719,8 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
 .resume-repli > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .resume-nb { font-weight: 600; color: var(--ink-500); }
 
-/* Étape 7 : étiquettes des quartiers et liste du résumé */
 .cell-label { background: none; border: 0; }
-/* Filtre proposé (étape 7) : pastille « sens interdit » */
 .filtre-si { background: none; border: 0; }
-/* Points d'intervention (data/ajouts.json) : losange de la couleur du statut */
 .point-plan { background: none; border: 0; }
 .point-plan span { display: block; width: 16px; height: 16px; margin: 4px; box-sizing: border-box; transform: rotate(45deg);
   border: 2.5px solid; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.4); cursor: pointer; }
@@ -770,12 +731,10 @@ body.gf-sidebar-collapsed .etapes { left: 50%; width: min(560px, calc(100vw - 14
 .mini-legende i.filtre-si-mini { width: 14px; height: 14px; border-width: 2px; box-shadow: none; display: inline-block; }
 .mini-legende i.filtre-si-mini::after { height: 2px; margin-top: -1px; left: 1px; right: 1px; }
 .pop-filtres { margin: 8px 0 8px; padding-left: 20px; font-size: .84rem; line-height: 1.45; }
-/* Fenêtre déplaçable (quartier, étape 7), comme la carte des sens uniques */
 .pop-deplacable .leaflet-popup-content-wrapper { cursor: grab; touch-action: none; }
 .gf-popup-dragging .leaflet-popup-content-wrapper { cursor: grabbing; user-select: none; box-shadow: var(--shadow-pop); }
-.gf-popup-moved .leaflet-popup-tip-container { display: none; }   /* la pointe ne vise plus le quartier */
+.gf-popup-moved .leaflet-popup-tip-container { display: none; }
 .gf-pop-drag { display: block; margin: -6px auto 8px; width: 34px; height: 4px; border-radius: 999px; background: var(--track); }
-/* Étapes 3 et 5 : passer d'une rue à l'autre */
 .pop-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: -2px 0 10px; }
 .pop-nav span { font-size: .74rem; color: var(--ink-500); font-variant-numeric: tabular-nums; }
 .pop-nav button { padding: 5px 10px; border: 0; border-radius: 999px; cursor: pointer; font: 600 .76rem 'Inter', sans-serif;
@@ -809,10 +768,8 @@ a.pop-lien { box-sizing: border-box; text-align: center; text-decoration: none; 
   font: inherit; font-size: .88rem; color: var(--ink-900); text-align: left; background: var(--chip-bg); }
 .resume-cellules button:hover { background: rgba(11, 17, 32, .1); }
 .resume-cellules button[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--brand); }
-/* Rues cliquables des étapes 3 et 5 (même liste que les quartiers de l'étape 7) */
 .resume-rues { margin-top: 4px; }
 .resume-rues .rue-nom { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-/* Jauge de la part sécurisée (sécurisées en partie) */
 .resume-rues .jauge { display: block; height: 5px; margin-top: 5px; border-radius: 3px; background: rgba(11, 17, 32, .13); overflow: hidden; }
 .resume-rues .jauge span { display: block; height: 100%; border-radius: 3px; background: #16a34a; }
 .resume-rues b { align-self: flex-start; font-size: .82rem; color: var(--brand-ink, #15803d); }
@@ -832,21 +789,17 @@ a.pop-lien { box-sizing: border-box; text-align: center; text-decoration: none; 
 .resume-groupe .resume-bilan { margin: 3px 0 0; padding-left: 20px; }
 .resume-groupe .resume-bilan li { font-size: .84rem; margin-bottom: 3px; line-height: 1.4; }
 
-/* Choix d'arrondissement (haut du panneau) : Plateau (plan) ou portrait de base d'un autre arrondissement */
 .arr-choix { display: flex; align-items: center; gap: 8px; margin: 14px 18px 0; font-size: .76rem; color: var(--ink-500); }
 .arr-choix[hidden] { display: none; }
 .arr-choix select { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid var(--hairline, rgba(11, 17, 32, .12)); border-radius: 8px;
   font: 500 .8rem 'Inter', sans-serif; color: var(--ink-900); background: var(--chip-bg); font-size: 16px; }
 @media (min-width: 761px) { .arr-choix select { font-size: .8rem; } }
-/* Nom d'une piste à venir ou d'un projet, écrit sur la carte au milieu de son tracé */
 .projet-label { background: none; border: 0; }
 .projet-label b { display: inline-block; transform: translate(-50%, -150%); padding: 2px 7px; border-radius: 8px; white-space: nowrap;
   font: 700 .7rem/1.3 'Inter', sans-serif; color: #111827; background: rgba(255,255,255,.92); box-shadow: 0 1px 3px rgba(0,0,0,.25); pointer-events: none; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .projet-label b { color: #f8fafc; background: rgba(15,23,42,.92); box-shadow: 0 1px 3px rgba(0,0,0,.6); }
 }
-/* Légende de la carte, à part du panneau latéral : bouton « Légende » et encadré sur la carte.
-   Ordinateur : en haut à droite, ouverte par défaut (repliée sous une fiche, voir app.js). Mobile : au-dessus de la barre des étapes. */
 .legende-mobile { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 6px; position: fixed; z-index: 940;
   top: calc(var(--gap) * 2 + 60px); right: var(--gap); }
 .legende-mobile-btn { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--glass-border); cursor: pointer;
@@ -859,9 +812,8 @@ a.pop-lien { box-sizing: border-box; text-align: center; text-decoration: none; 
 .legende-mobile-panneau .legende { padding: 0; margin: 0 0 6px; }
 .legende-mobile-panneau .legende:last-child { margin-bottom: 0; }
 .legende-mobile-panneau:empty { display: none; }
-/* La légende n'est plus dans le panneau latéral (elle reste dans la fenêtre « Détails et chiffres ») */
 #recit .legende, #recit .mini-legende { display: none; }
-#recit .cellule-filtres .mini-legende { display: flex; }   /* symboles du scénario simulé (étape 7) */
+#recit .cellule-filtres .mini-legende { display: flex; }
 @media (max-width: 760px) {
   .legende-mobile { flex-direction: column; top: auto; right: 10px; bottom: 108px; max-width: calc(100vw - 20px); }
   body:has(.gf-sidebar.open) .legende-mobile { display: none; }

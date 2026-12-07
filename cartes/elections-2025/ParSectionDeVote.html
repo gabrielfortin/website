@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../fonts/polices.css?v=1.7.4">
+<link rel="stylesheet" href="../../fonts/polices.css?v=1.8.0">
 <meta name="description" content="Carte interactive des résultats de l'élection municipale de Montréal 2025 par section de vote, avec le réseau du métro en calque optionnel, réalisée par Gabriel Fortin à partir des résultats officiels.">
 <link rel="canonical" href="https://gabfortin.com/cartes/elections-2025/ParSectionDeVote.html">
 <meta property="og:type" content="website">
@@ -53,11 +53,10 @@
 <meta name="theme-color" content="#0b1310" media="(prefers-color-scheme: dark)">
 <title>Carte des résultats par section de vote — Élections Montréal 2025 — Gabriel Fortin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Composant de carte commun (API de Leaflet dessinée par MapLibre, fond OpenFreeMap) : ../vendor/carte/ -->
-<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/chargement.css?v=1.7.4">
-<link rel="stylesheet" href="../chargement-scenes.css?v=1.7.4">
+<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/chargement.css?v=1.8.0">
+<link rel="stylesheet" href="../chargement-scenes.css?v=1.8.0">
 <style>
   :root {
     --brand: #16a34a;
@@ -88,7 +87,6 @@
   }
   #map { position: absolute; inset: 0; }
 
-  /* ---------- Header ---------- */
   .gf-header {
     position: fixed;
     top: var(--gap); left: var(--gap); right: var(--gap);
@@ -101,7 +99,6 @@
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
   }
-  /* Burger : en haut à droite du panneau quand il est ouvert ; bouton flottant sous le bandeau quand il est fermé */
   .gf-sidebar-toggle {
     position: fixed; z-index: 960;
     top: calc(var(--gap) * 2 + var(--gf-header-h, 60px) + 10px); left: calc(var(--gap) + var(--sidebar-w) - 44px);
@@ -225,7 +222,7 @@
 
   @media (max-width: 760px) {
     .gf-header { top: 8px; left: 8px; right: 8px; padding: 8px 10px; gap: 6px 8px; }
-    .gf-brand { flex: 1 1 0; } .gf-header-spacer { display: none; } .gf-brand-sub { overflow: hidden; text-overflow: ellipsis; } /* titre qui rétrécit : le bouton « Faire un don » et le « i » restent sur la ligne */
+    .gf-brand { flex: 1 1 0; } .gf-header-spacer { display: none; } .gf-brand-sub { overflow: hidden; text-overflow: ellipsis; }
     .gf-brand-sub { display: none; }
     .poste-control {
       order: 10; flex: 1 1 100%;
@@ -242,7 +239,6 @@
     }
   }
 
-  /* ---------- Sidebar ---------- */
   .gf-content-top { top: calc(var(--header-h, 76px) + var(--gap) * 2); }
   .gf-sidebar {
     position: fixed;
@@ -319,8 +315,6 @@
     .gf-sidebar-scrim.open { opacity: 1; pointer-events: auto; z-index: 1440; }
   }
 
-
-  /* ---------- Credits badge ---------- */
   .watermark {
     position: fixed; left: var(--gap); bottom: var(--gap); z-index: 1000;
     display: flex; align-items: center;
@@ -348,7 +342,6 @@
     .watermark { padding: 6px; bottom: 14px; left: 14px !important; }
   }
 
-  /* ---------- Leaflet overrides ---------- */
   .leaflet-control-zoom {
     border: 1px solid var(--glass-border) !important; border-radius: var(--radius-sm) !important;
     background: var(--glass-strong) !important; backdrop-filter: var(--glass-blur) !important; -webkit-backdrop-filter: var(--glass-blur) !important;
@@ -363,7 +356,6 @@
     border-radius: var(--radius-sm) 0 0 0 !important;
   }
 
-  /* ---------- Detail panel (replaces popup) ---------- */
   .leaflet-popup-content-wrapper {
     background: var(--glass-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border); border-radius: 16px;
@@ -396,7 +388,7 @@
   .gf-result-votes .p { font-size: .7rem; color: var(--ink-500); }
 
 </style>
-<link rel="stylesheet" href="../carte-sombre.css?v=1.7.4">
+<link rel="stylesheet" href="../carte-sombre.css?v=1.8.0">
 </head>
 <body>
   <div id="map"></div>
@@ -427,7 +419,7 @@
         <path d="M12 11v6.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
       </svg>
     </button>
-    <script src="../vendor/don.js?v=1.7.4"></script>
+    <script src="../vendor/don.js?v=1.8.0"></script>
   </div>
 
   <div class="gf-info-overlay" id="gfInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="gfInfoTitle">
@@ -481,21 +473,16 @@
   </aside>
   <div class="gf-sidebar-scrim" id="gfSidebarScrim"></div>
 
-  <!-- Bannière avec images et noms, en bas à gauche -->
   <div id="wm" class="watermark" title="Carte des résultats 2025">
     <div class="wm-avatars" id="wmAvatars"></div>
     <div class="wm-text" id="wmText"></div>
   </div>
 
-  <script src="../vendor/carte/maplibre-gl.js?v=1.7.4"></script>
-  <script src="../vendor/carte/carte.js?v=1.7.4"></script>
-  <script src="../vendor/chargement.js?v=1.7.4"></script>
-  <script src="../chargement-cartes.js?v=1.7.4"></script>
+  <script src="../vendor/carte/maplibre-gl.js?v=1.8.0"></script>
+  <script src="../vendor/carte/carte.js?v=1.8.0"></script>
+  <script src="../vendor/chargement.js?v=1.8.0"></script>
+  <script src="../chargement-cartes.js?v=1.8.0"></script>
   <script>
-    /* Données chargées à la demande dans ./data/ (produites par script/genmap3.py) :
-       seulement l'arrondissement choisi, gardé en mémoire ensuite. La mairie de
-       Montréal (groupe « 0 ») charge les sections des 19 arrondissements.
-       Architecture des « cartes lourdes » : ~/Developer/MAP-DESIGN-SYSTEM.md. */
     const DOSSIER_DONNEES = './data/';
     const cacheJSON = new Map();
     function chargerJSON(chemin) {
@@ -508,7 +495,7 @@
       return cacheJSON.get(chemin);
     }
 
-    const RESULTS_INDEX = {};   // rempli groupe par groupe (data/resultats/<groupe>.json)
+    const RESULTS_INDEX = {};
     let POSTE_LABELS = {};
     let MANIFESTE = { groupes: [] };
     const WM_TEXT = "Gabriel Fortin · Nicolas Jolicoeur";
@@ -537,7 +524,6 @@
       return POSTE_LABELS[currentPosteKey] || currentPosteKey;
     }
 
-    // Regroupement des postes par arrondissement (le code avant le point dans la clé)
     const arrondGroups = {};
 
     function arrondissementName(groupKey) {
@@ -622,7 +608,6 @@
     }
 
     const map = L.map('map');
-    // Fond de carte : OpenFreeMap (Positron, ou Dark en mode sombre), posé par ../vendor/carte/carte.js
     map.setView([45.55, -73.6], 11);
 
     function styleDistrict(feature) {
@@ -695,7 +680,6 @@
       onEachFeature: onEachSection
     }).addTo(map);
 
-    // Réseau du métro (calque optionnel), tracé adouci par une spline de Catmull-Rom
     function catmullRomSmooth(points, segments) {
       const n = points.length;
       if (n < 3) return points.slice();
@@ -755,7 +739,6 @@
 
     const sel = document.getElementById('posteSelect');
     const arrondSelect = document.getElementById('arrondSelect');
-    // Attente : bulletins dans l'urne (chargement-cartes.js, chargement-scenes.css)
     const attente = attenteCarte('urne', 'Dépouillement des résultats…');
     const nomGroupe = g => (arrondList.find(a => a.key === g) || {}).name || '';
 
@@ -776,9 +759,6 @@
       sel.value = (preferredKey && keys.includes(preferredKey)) ? preferredKey : (keys[0] || '');
     }
 
-    // Affiche un arrondissement : charge ses résultats et ses sections (une seule
-    // fois), puis recolore. Un numéro de demande ignore une réponse arrivée après
-    // un autre choix.
     let demande = 0;
     let groupeAffiche = null;
     async function afficherGroupe(groupKey, recadrer) {
@@ -868,7 +848,6 @@
     }
     demarrer();
 
-    // Sidebar toggle (ouverte par défaut sur desktop, fermée sur mobile)
     const sidebarToggle = document.getElementById('gfSidebarToggle');
     const sidebar = document.getElementById('gfSidebar');
     const sidebarScrim = document.getElementById('gfSidebarScrim');
@@ -889,13 +868,11 @@
     }
     sidebarToggle.addEventListener('click', toggleSidebar);
 
-    // Le bouton flottant se place sous le bandeau, dont la hauteur varie en mobile (contrôles sur 2 lignes)
     const headerEl = document.querySelector('.gf-header');
     const syncHeaderH = () => document.documentElement.style.setProperty('--gf-header-h', headerEl.offsetHeight + 'px');
     new ResizeObserver(syncHeaderH).observe(headerEl);
     sidebarScrim.addEventListener('click', () => setSidebarOpenMobile(false));
 
-    // Initialiser la bannière images + noms
     (function initBanner() {
       const t = document.getElementById('wmText');
       const a = document.getElementById('wmAvatars');

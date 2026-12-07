@@ -1,8 +1,5 @@
-// Outil « Trouver le district » : adresse collée → district, arrondissement, élu·es.
-// Données préparées par scripts/preparer_district.py (data/district/).
-// Tout le texte affiché passe par textContent.
 
-import { analyser, reperer, chercherNumero, etendue, suggerer, fichierDe, construireAlias, proposer, reecrire, position } from "./adresse.js"; // pas de ?v= : le hook ne le met pas à jour ; Cloudflare revalide chaque fichier (ETag)
+import { analyser, reperer, chercherNumero, etendue, suggerer, fichierDe, construireAlias, proposer, reecrire, position } from "./adresse.js";
 
 const DONNEES = new URL("../data/", import.meta.url);
 const formulaire = document.getElementById("formulaire");
@@ -10,10 +7,10 @@ const champ = document.getElementById("adresse");
 const bouton = document.getElementById("bouton-trouver");
 const zoneResultat = document.getElementById("resultat");
 
-let rues = null; // Map : nom de rue normalisé → nom affiché
-let alias = null; // nom sans particule (« lanaudiere ») → clés du registre
+let rues = null;
+let alias = null;
 let territoires = null;
-const fichiers = new Map(); // lettre → promesse du fichier de rues
+const fichiers = new Map();
 
 function el(balise, attributs = {}, ...enfants) {
   const n = document.createElement(balise);
@@ -37,13 +34,12 @@ function chargerFichier(cle) {
   const lettre = fichierDe(cle);
   if (!fichiers.has(lettre)) {
     const p = lireJson(`district/rues/${lettre}.json`);
-    p.catch(() => fichiers.delete(lettre)); // réessayer à la prochaine recherche
+    p.catch(() => fichiers.delete(lettre));
     fichiers.set(lettre, p);
   }
   return fichiers.get(lettre);
 }
 
-// ------------------------------------------------------------------ copie
 let annonce;
 function annoncer(texte) {
   if (!annonce) {
@@ -81,7 +77,6 @@ function boutonCopier(texte, libelle, description) {
   return b;
 }
 
-// --------------------------------------------------------------- affichage
 function ligneElu(elu, note) {
   return el(
     "li",
@@ -121,19 +116,11 @@ function adresseLisible(r) {
   return `${r.numero}, ${r.rue}`;
 }
 
-// ------------------------------------------------------------------ carte
-// Petite carte à droite du résultat : épingle sur le bâtiment, pour valider
-// d'un coup d'œil. Le résultat s'affiche d'abord ; la carte (composant commun
-// vendor/carte/ : API de Leaflet dessinée par MapLibre) et les positions
-// (positions/<x>.json) se chargent ensuite. Seul le fond de carte vient
-// d'OpenFreeMap (voir /confidentialite/). Sur gabfortin.com, le composant
-// est celui des cartes : cartes/vendor/carte/.
 let carteActive = null;
 let leaflet = null;
-const positions = new Map(); // lettre → promesse du fichier de positions
+const positions = new Map();
 
 function chargerLeaflet() {
-  // Feuilles de style et scripts du composant de carte : MapLibre d'abord, puis carte.js (qui crée L)
   const charger = (n) => new Promise((ok, echec) => {
     n.onload = ok;
     n.onerror = echec;
@@ -161,13 +148,13 @@ function chargerPositions(cle) {
 
 function blocCarte(resultats) {
   const conteneur = el("div", { class: "carte-adresse", role: "img", "aria-label": "Carte de l’adresse" });
-  monterCarte(conteneur, resultats).catch(() => conteneur.remove()); // sans carte, le résultat reste complet
+  monterCarte(conteneur, resultats).catch(() => conteneur.remove());
   return conteneur;
 }
 
 async function monterCarte(conteneur, resultats) {
   const [L, ...fichiersPos] = await Promise.all([chargerLeaflet(), ...resultats.map((r) => chargerPositions(r.cle))]);
-  if (!conteneur.isConnected) return; // autre recherche entre-temps
+  if (!conteneur.isConnected) return;
   const points = [];
   const vus = new Set();
   resultats.forEach((r, i) => {
@@ -180,7 +167,6 @@ async function monterCarte(conteneur, resultats) {
   conteneur.setAttribute("aria-label", `Carte : ${points.map((p) => p.libelle).join(" · ")}`);
   carteActive?.remove();
   const carte = L.map(conteneur, { scrollWheelZoom: false });
-  // Fond OpenFreeMap (données OpenStreetMap), posé par le composant ; crédit affiché par le composant
   for (const p of points) {
     L.circleMarker(p.position, { radius: 9, weight: 3, color: "#fff", fillColor: "#dc2626", fillOpacity: 1 })
       .bindTooltip(p.libelle)
@@ -210,7 +196,6 @@ function carteZone(resultats) {
       })
     : null;
 
-  // Adresse et territoire à gauche, carte à droite.
   const haut = (...infos) => el("div", { class: "resultat-haut" }, el("div", { class: "resultat-infos" }, tete, avis, ...infos), blocCarte(resultats));
 
   if (zone.ville) {
@@ -234,7 +219,6 @@ function carteZone(resultats) {
   const district = territoires.districts[zone.district];
   const arrondissement = territoires.arrondissements[district.arrondissement] ?? { elus: [] };
   const maires = arrondissement.elus.filter((e) => e.fonction.startsWith("Maire"));
-  // Conseiller·ère de la Ville élu·e pour tout l'arrondissement (Anjou, Lachine…)
   const pourTout = arrondissement.elus.filter((e) => !e.fonction.startsWith("Maire"));
   const notes = new Map(pourTout.map((e) => [e, "pour tout l’arrondissement"]));
   const elusDistrict = [...district.elus, ...pourTout].sort(
@@ -257,9 +241,6 @@ function carteZone(resultats) {
   );
 }
 
-// ------------------------------------------------------------- chargement
-// Radar sur un plan de rues : faisceau, adresses qui s'allument, épingle qui
-// tombe. Décoratif (aria-hidden) ; le lecteur d'écran entend « Recherche… ».
 let numeroRecherche = 0;
 
 function chargement(saisie) {
@@ -305,7 +286,6 @@ function nomZone(i) {
   return `${d.nom} (${d.arrondissement})`;
 }
 
-// --------------------------------------------------------------- recherche
 async function rechercher() {
   const saisie = champ.value.trim();
   if (!saisie || !rues) return;
@@ -313,8 +293,6 @@ async function rechercher() {
   let repere = reperer(mots, rues, alias);
   let note = null;
 
-  // Rue introuvable telle quelle : on prend la meilleure proposition (faute
-  // de frappe, nom incomplet) et on le dit.
   if (!repere) {
     const p = proposer(saisie, rues, 1);
     if (p.rues.length) {
@@ -347,18 +325,16 @@ async function rechercher() {
 
   let variantes;
   const recherche = ++numeroRecherche;
-  // Animation pendant le chargement. Si le fichier est déjà là, le résultat
-  // la remplace avant le prochain affichage : elle ne clignote pas.
   montrer(chargement(champ.value.trim()));
   try {
     variantes = (await chargerFichier(repere.cle))[repere.cle] ?? [];
-    if (recherche !== numeroRecherche) return; // une autre recherche a été lancée
+    if (recherche !== numeroRecherche) return;
   } catch (erreur) {
     montrer(message("Données indisponibles", `Impossible de charger les adresses (${erreur.message}). Réessayer.`));
     return;
   }
   const resultats = chercherNumero(variantes, repere, numeros);
-  for (const r of resultats) r.cle = repere.cle; // pour retrouver la position
+  for (const r of resultats) r.cle = repere.cle;
 
   if (!resultats.length) {
     const { min, max } = etendue(variantes);
@@ -372,8 +348,6 @@ async function rechercher() {
     return;
   }
 
-  // Regrouper par territoire : « 100 Notre-Dame Est » et « Ouest » dans le
-  // même district donnent une seule réponse.
   const parZone = new Map();
   for (const r of resultats) {
     if (!parZone.has(r.zone)) parZone.set(r.zone, []);
@@ -411,10 +385,6 @@ async function rechercher() {
   montrer(choix, details);
 }
 
-// ------------------------------------------------- menu de suggestions
-// Dès que la saisie contient un chiffre et une lettre : rues proposées.
-// Flèches pour choisir, Entrée prend la rue en surbrillance (sinon la
-// première) et lance la recherche, Échap ferme.
 const liste = document.getElementById("suggestions");
 let propositions = null;
 let actif = -1;
@@ -447,7 +417,7 @@ function ouvrirSuggestions() {
     ...p.rues.map((rue, i) => {
       const li = el("li", { id: `suggestion-${i}`, role: "option", "aria-selected": "false", texte: reecrire(p, rue) });
       li.addEventListener("mousedown", (e) => {
-        e.preventDefault(); // garder le focus dans le champ
+        e.preventDefault();
         choisir(i);
       });
       return li;
@@ -467,7 +437,7 @@ function choisir(i) {
 
 let collage = false;
 champ.addEventListener("input", () => {
-  if (collage) { collage = false; return; } // un collage lance la recherche directement
+  if (collage) { collage = false; return; }
   ouvrirSuggestions();
 });
 champ.addEventListener("keydown", (e) => {
@@ -491,7 +461,6 @@ champ.addEventListener("paste", () => {
   setTimeout(rechercher, 0);
 });
 
-// --------------------------------------------------------------- démarrage
 async function demarrer() {
   const fraicheur = document.getElementById("fraicheur");
   try {
@@ -506,7 +475,6 @@ async function demarrer() {
     bouton.disabled = false;
     const nbDistricts = Object.keys(territoires.districts).length;
     if (meta?.donneesMisesAJour) {
-      // Midi : une date seule serait lue en UTC et reculerait d'un jour à Montréal.
       const date = new Date(`${meta.donneesMisesAJour}T12:00:00`).toLocaleDateString("fr-CA", {
         day: "numeric", month: "long", year: "numeric",
       });

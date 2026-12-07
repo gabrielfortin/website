@@ -1,6 +1,3 @@
-/* Fenêtre « Méthodologie détaillée ». Chaque bouton [data-methodo] dit quelles sections montrer :
-   un ou plusieurs id séparés par des espaces (seulement ces sections), ou « tout » (introduction, sommaire et
-   toutes les sections). Un bouton dans une autre fenêtre ferme celle-ci d'abord. */
 (function () {
   'use strict';
   const overlay = document.getElementById('methodoOverlay');

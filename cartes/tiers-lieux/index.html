@@ -23,14 +23,12 @@
 <meta name="twitter:title" content="Accès aux tiers lieux">
 <meta name="twitter:description" content="Carte des lots résidentiels de Montréal colorés selon la distance à pied d'une ruelle verte, d'une place publique et d'un parc, par arrondissement.">
 <meta name="twitter:image" content="https://gabfortin.com/cartes/tiers-lieux/apercu.jpg">
-<link rel="stylesheet" href="../../fonts/polices.css?v=1.7.4">
-<!-- Composant de carte commun (API de Leaflet dessinée par MapLibre, fond OpenFreeMap) : ../vendor/carte/ -->
-<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/chargement.css?v=1.7.4">
-<link rel="stylesheet" href="../chargement-scenes.css?v=1.7.4">
+<link rel="stylesheet" href="../../fonts/polices.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/chargement.css?v=1.8.0">
+<link rel="stylesheet" href="../chargement-scenes.css?v=1.8.0">
 <style>
-  /* Gabarit : ../collisions-reseau-arteriel/index.html (même système « verre », même carte de base) */
   :root {
     --brand: #16a34a;
     --brand-dark: #0f7a37;
@@ -63,7 +61,6 @@
   #map { position: absolute; inset: 0; background: #eef1ea; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-  /* ---------- Header ---------- */
   .gf-header {
     position: fixed;
     top: var(--gap); left: var(--gap); right: var(--gap);
@@ -222,7 +219,6 @@
     .arrond-control select { flex: 1 1 0; width: 0; min-width: 0; max-width: none; }
   }
 
-  /* ---------- Sidebar ---------- */
   .gf-sidebar {
     position: fixed;
     top: calc(var(--gap) * 2 + 60px); left: var(--gap); bottom: var(--gap);
@@ -262,7 +258,6 @@
   .gf-sidebar-note { margin: 0; padding: 0 18px 14px; font-size: .74rem; color: var(--ink-500); line-height: 1.5; }
   .gf-sidebar-divider { height: 1px; background: var(--glass-border); margin: 2px 14px 4px; flex-shrink: 0; }
 
-  /* Bloc statistique */
   .gf-stats { padding: 0 14px 6px; }
   .gf-stats-total { margin: 0 4px 10px; font-size: .78rem; color: var(--ink-700); line-height: 1.45; }
   .gf-stats-total b { color: var(--ink-900); }
@@ -294,7 +289,6 @@
   .gf-stat-raa b { color: var(--ink-900); }
   .gf-stats-excl { margin: 8px 4px 4px; font-size: .72rem; color: var(--ink-500); line-height: 1.5; }
 
-  /* Filtres */
   .gf-filter { padding: 0 14px 10px; }
   .gf-years { display: flex; align-items: center; gap: 8px; padding: 4px 4px 10px; font-size: .82rem; color: var(--ink-700); }
   .gf-years select { padding: 6px 12px; }
@@ -341,7 +335,6 @@
     .gf-sidebar-scrim.open { opacity: 1; pointer-events: auto; z-index: 1440; }
   }
 
-  /* Résumé mobile (le panneau est fermé par défaut sur téléphone) */
   .gf-summary {
     display: none; position: fixed; left: 10px; right: 10px; bottom: 44px; z-index: 900;
     padding: 10px 14px; border-radius: var(--radius-md); cursor: pointer; text-align: left;
@@ -360,8 +353,6 @@
     body:has(.gf-sidebar.open) .gf-summary { display: none; }
   }
 
-
-  /* ---------- Credits badge ---------- */
   .watermark {
     position: fixed; left: var(--gap); bottom: var(--gap); z-index: 1000;
     display: flex; align-items: center;
@@ -380,7 +371,6 @@
   }
   @media (max-width: 760px) { .watermark { left: 10px; bottom: 10px; } }
 
-  /* ---------- Leaflet overrides ---------- */
   .leaflet-control-zoom {
     border: 1px solid var(--glass-border) !important; border-radius: var(--radius-sm) !important;
     background: var(--glass-strong) !important; backdrop-filter: var(--glass-blur) !important; -webkit-backdrop-filter: var(--glass-blur) !important;
@@ -395,10 +385,8 @@
     border-radius: var(--radius-sm) 0 0 0 !important;
   }
   .gf-points-canvas { pointer-events: none; }
-  /* Mobile : zoom au doigt, et le résumé occupe le bas de l'écran */
   @media (max-width: 760px) { .leaflet-control-zoom { display: none; } }
 
-  /* ---------- Popup ---------- */
   .leaflet-popup-content-wrapper {
     background: var(--glass-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border); border-radius: 16px; color: var(--ink-900);
@@ -424,7 +412,6 @@
   .gf-pop-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .gf-pop-note { margin: 8px 0 0; font-size: .72rem; line-height: 1.45; color: var(--ink-500); }
 
-  /* Mode sombre propre à cette carte (le reste vient de ../carte-sombre.css, lié après) */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --hairline: rgba(255, 255, 255, 0.08);
@@ -439,7 +426,6 @@
     :root:not([data-theme="light"]) .gf-person img { border-color: rgba(255, 255, 255, 0.2); }
   }
 
-  /* ---------- Propre à cette carte ---------- */
   .gf-score-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin: 2px 4px 12px; background: var(--track); }
   .gf-score-bar span { display: block; height: 100%; transition: width .35s var(--ease); }
   .gf-type-row { display: grid; grid-template-columns: 15px 12px 1fr auto; align-items: center; column-gap: 9px; padding: 7px 4px; border-radius: var(--radius-sm); cursor: pointer; }
@@ -462,7 +448,7 @@
   .gf-pop-score .gf-pop-dot { width: 14px; height: 14px; }
   @media (max-width: 420px) { .gf-brand-word { font-size: .84rem; } .gf-brand { gap: 9px; } .gf-brand-mark { width: 32px; height: 32px; } .gf-brand-mark svg { width: 21px; height: 21px; } }
 </style>
-<link rel="stylesheet" href="../carte-sombre.css?v=1.7.4">
+<link rel="stylesheet" href="../carte-sombre.css?v=1.8.0">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -479,7 +465,6 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="Blogue — Gabriel Fortin" href="https://gabfortin.com/articles/feed.xml">
-<!-- Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle) -->
 <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -504,7 +489,7 @@
         <path d="M12 11v6.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
       </svg>
     </button>
-    <script src="../vendor/don.js?v=1.7.4"></script>
+    <script src="../vendor/don.js?v=1.8.0"></script>
   </div>
 
   <div class="gf-info-overlay" id="gfInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="gfInfoTitle">
@@ -619,28 +604,22 @@
     <span>Gabriel Fortin · <a href="https://donnees.montreal.ca/dataset/unites-evaluation-fonciere" target="_blank" rel="noopener">Données ouvertes, Ville de Montréal</a></span>
   </div>
 
-  <script src="../vendor/carte/maplibre-gl.js?v=1.7.4"></script>
-  <script src="../vendor/carte/carte.js?v=1.7.4"></script>
-  <script src="../vendor/chargement.js?v=1.7.4"></script>
-  <script src="../chargement-cartes.js?v=1.7.4"></script>
+  <script src="../vendor/carte/maplibre-gl.js?v=1.8.0"></script>
+  <script src="../vendor/carte/carte.js?v=1.8.0"></script>
+  <script src="../vendor/chargement.js?v=1.8.0"></script>
+  <script src="../chargement-cartes.js?v=1.8.0"></script>
   <script>
-    // Données : data/manifeste.json (arrondissements) et data/arrondissements/<clé>.json, écrits par
-    // script/preparer_tiers_lieux.py. Rangée d'un lot :
-    const LOT = { GEO: 0, LOG: 1, ADR: 2, UNITES: 3, D: 4, ID: 7 };   // D + i et ID + i, i dans l'ordre de TYPES
+    const LOT = { GEO: 0, LOG: 1, ADR: 2, UNITES: 3, D: 4, ID: 7 };
     const TYPES = [
       { cle: 'ruelle', nom: 'Ruelles vertes', un: 'Ruelle verte', couleur: '#0e7490' },
       { cle: 'place', nom: 'Places publiques', un: 'Place publique', couleur: '#7c3aed' },
       { cle: 'parc', nom: 'Parcs', un: 'Parc', couleur: '#15803d' }
     ];
-    // Points d'un type selon la distance : 1 jusqu'à PLEIN m, puis linéaire jusqu'à 0 à ZERO m.
-    // ZERO = temps de marche choisi × 80 m/min (10 min par défaut) ; PLEIN = le quart.
     const M_PAR_MIN = 80, TEMPS_DEFAUT = 10;
     let minutesMax = TEMPS_DEFAUT, ZERO = minutesMax * M_PAR_MIN, PLEIN = ZERO / 4;
-    // Poids dans la note : le parc compte double (décision de Gabriel, 20 novembre 2026)
     const POIDS = { ruelle: 1, place: 1, parc: 2 };
     const DEFAUT = 'le-plateau-mont-royal';
     const RAMPE = ['#d73027', '#fc8d59', '#fee08b', '#91cf60', '#1a9850'];
-    // Classes du panneau (part des logements)
     const CLASSES = [
       { nom: 'Aucun lieu à distance de marche', test: s => s === 0, couleur: RAMPE[0] },
       { nom: 'Accès faible', sub: 'note jusqu’à 1/3', test: s => s > 0 && s <= 1 / 3, couleur: RAMPE[1] },
@@ -648,7 +627,6 @@
       { nom: 'Bon accès', sub: 'plus de 2/3', test: s => s > 2 / 3, couleur: RAMPE[4] }
     ];
 
-    // ---------- Utilitaires ----------
     function esc(s) {
       return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
@@ -661,12 +639,11 @@
     }
     function points(d) { return d == null ? 0 : d <= PLEIN ? 1 : d >= ZERO ? 0 : (ZERO - d) / (ZERO - PLEIN); }
     function hex(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
-    function couleur(s) {   // s de 0 à 1 dans la rampe
+    function couleur(s) {
       const x = Math.max(0, Math.min(1, s)) * (RAMPE.length - 1), i = Math.min(Math.floor(x), RAMPE.length - 2), f = x - i;
       const a = hex(RAMPE[i]), b = hex(RAMPE[i + 1]);
       return '#' + a.map((v, k) => Math.round(v + (b[k] - v) * f).toString(16).padStart(2, '0')).join('');
     }
-    // Géométrie compacte (voir code_anneaux du script) → coordonnées [lng, lat]
     function decoder(polys) {
       return polys.map(poly => poly.map(plat => {
         const ring = [];
@@ -682,7 +659,6 @@
     const m = d => d == null ? 'plus de 2 km' : nf.format(d) + ' m';
     const minutes = d => d == null ? '' : ' · ' + Math.max(1, Math.round(d / 80)) + ' min';
 
-    // ---------- État ----------
     const state = { cle: null, data: null, actifs: new Set(TYPES.map(t => t.cle)), lieux: true };
     let manifeste = null;
     const cache = new Map();
@@ -703,7 +679,6 @@
       return actifs.reduce((s, [t, i]) => s + POIDS[t.cle] * points(lot[LOT.D + i]), 0) / poids;
     }
 
-    // ---------- Carte ----------
     const map = L.map('map', { zoomControl: false, zoomSnap: 0.5 });
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     map.setView([45.52, -73.58], 13);
@@ -750,7 +725,6 @@
       return h;
     }
 
-    // ---------- Panneau ----------
     function renderTypes() {
       const box = document.getElementById('gfTypes');
       box.innerHTML = '';
@@ -803,8 +777,6 @@
         '<span class="gf-summary-item"><b>' + pct(parClasse[3], total) + '</b><span><i style="background:' + RAMPE[4] + '"></i>bon accès</span></span>';
     }
 
-    // ---------- Chargement d'un arrondissement ----------
-    // Attente : les lots s'allument du rouge au vert autour d'un parc (chargement-cartes.js)
     const ATTENTE = attenteCarte('tiers', 'Calcul de l’accès aux lieux…');
     let demande = 0;
     async function afficher(cle, recentrer) {
@@ -820,8 +792,6 @@
         state.data = { nom: a.nom, lots: d.lots, noms, compte };
         coucheLots.clearLayers(); coucheLieux.clearLayers(); coucheContour.clearLayers();
         coucheContour.addData({ type: 'Feature', properties: {}, geometry: geometrie(d.contour) });
-        // Lieux de l'arrondissement et des environs (1 km) ; le compteur ne garde que ceux dont le centre
-        // est dans l'arrondissement (l[3], calculé par le script)
         const b = coucheContour.getBounds();
         TYPES.forEach(t => {
           d.lieux[t.cle].forEach(l => coucheLieux.addData({ type: 'Feature', properties: { type: t.cle, nom: l[1], id: l[0] }, geometry: geometrie(l[2]) }));
@@ -846,10 +816,8 @@
       }
     }
 
-    // ---------- Contrôles ----------
     const sel = document.getElementById('arrondSelect');
     sel.addEventListener('change', function () { map.closePopup(); afficher(this.value, true); });
-    // Temps de marche : seuils, libellés, couleurs, chiffres ; gardé dans l'adresse (?temps=)
     function majUrl() {
       const url = new URL(location.href);
       if (state.cle && state.cle !== DEFAUT) url.searchParams.set('arr', state.cle); else url.searchParams.delete('arr');
@@ -878,7 +846,6 @@
       if (state.lieux) map.addLayer(coucheLieux); else map.removeLayer(coucheLieux);
     });
 
-    // ---------- Panneau latéral (ouvert par défaut sur ordinateur, fermé sur mobile) ----------
     const sidebarToggle = document.getElementById('gfSidebarToggle');
     const sidebar = document.getElementById('gfSidebar');
     const sidebarScrim = document.getElementById('gfSidebarScrim');
@@ -899,7 +866,6 @@
     new ResizeObserver(() => document.documentElement.style.setProperty('--gf-header-h', headerEl.offsetHeight + 'px')).observe(headerEl);
     sidebarScrim.addEventListener('click', () => setSidebarOpenMobile(false));
 
-    // ---------- Démarrage ----------
     renderTypes();
     chargerJSON('meta.json').then(meta => {
       if (/^\d{4}-\d{2}-\d{2}$/.test(meta.donneesMisesAJour || '')) {

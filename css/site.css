@@ -1,7 +1,4 @@
-/* Système de design partagé par toutes les pages du site.
-   Chaque page ajoute ensuite son propre <style> pour ce qui lui est spécifique. */
 
-/* POLICE : Inter (variable, 400-700) hébergée localement, licence SIL OFL (fonts/OFL.txt) */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -20,7 +17,6 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* TOKENS */
 :root {
   --bg: #f7f7f5;
   --surface: #ffffff;
@@ -35,7 +31,7 @@
   --accent-contrast: #ffffff;
   --brand: #1a9455;
   --brand-soft: rgba(26, 148, 85, 0.1);
-  --brand-text: #157a46;                 /* vert assez foncé pour du texte (contraste 5:1) */
+  --brand-text: #157a46;
   --warn: #b45309;
   --warn-soft: rgba(180, 83, 9, 0.1);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
@@ -88,7 +84,6 @@
   color-scheme: dark;
 }
 
-/* ANIMATIONS */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -98,7 +93,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* BASE */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -136,9 +130,6 @@ hr {
   stroke: none;
 }
 
-/* NAV */
-/* Grille 1fr auto 1fr : accueil à gauche, menu centré, don à droite
-   (barre commune, DESIGN-PAGES.md). Sur mobile, retour en flex. */
 nav {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -181,7 +172,6 @@ nav {
   font-weight: 600;
 }
 
-/* Marque : photo ronde + nom ; sur mobile, la photo seule (le menu a besoin de la place) */
 .nav-home img {
   width: 28px;
   height: 28px;
@@ -198,9 +188,6 @@ nav {
   color: var(--text);
 }
 
-/* Bouton « Faire un don » : hors de .nav-links pour rester visible sur
-   mobile (la liste y défile). Contour vert plutôt que fond vert : le texte
-   garde le contraste de --text. Sur mobile, le cœur seul. */
 .nav-don {
   justify-self: end;
   display: inline-flex;
@@ -234,7 +221,6 @@ nav {
   outline-offset: 3px;
 }
 
-/* HERO (sous-pages) */
 .hero {
   padding: 4.5rem 2rem 1.5rem;
 }
@@ -282,7 +268,6 @@ h1 {
   max-width: 640px;
 }
 
-/* SECTIONS */
 .section {
   max-width: 960px;
   margin: 0 auto;
@@ -293,7 +278,6 @@ h1 {
   padding-top: 2rem;
 }
 
-/* Apparition à l'entrée dans l'écran (script de l'accueil) : rien n'est caché par défaut */
 .section.apparait {
   animation: fadeInUp 0.7s var(--ease) both;
 }
@@ -315,7 +299,6 @@ h1 {
   line-height: 1.7;
 }
 
-/* CARTES (composant générique et alias des anciennes variantes) */
 .cards-grid,
 .cartes-grid,
 .donnees-grid,
@@ -454,7 +437,6 @@ a:hover .i-arrow,
   margin-bottom: 0.25rem;
 }
 
-/* BOUTONS */
 .btn-primary,
 .btn-secondary,
 .cta-link {
@@ -493,7 +475,6 @@ a:hover .i-arrow,
   border-color: var(--text);
 }
 
-/* PROSE (articles et pages de plans) */
 .article-content,
 .article {
   max-width: 760px;
@@ -609,7 +590,6 @@ a:hover .i-arrow,
   margin-bottom: 0;
 }
 
-/* MODALE (cartes en iframe et images agrandies) */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -730,7 +710,6 @@ a:hover .i-arrow,
   margin-top: 1px;
 }
 
-/* FOOTER */
 footer {
   border-top: 1px solid var(--border);
   padding: 3rem 2rem;
@@ -790,7 +769,6 @@ footer {
   height: 18px;
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
   .nav-links {
     gap: 1rem;

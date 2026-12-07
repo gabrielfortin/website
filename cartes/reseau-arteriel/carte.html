@@ -23,12 +23,11 @@
 <meta name="twitter:title" content="Réseau artériel de Montréal, par arrondissement">
 <meta name="twitter:description" content="Carte interactive du réseau artériel administratif de Montréal, classée par type de voie et filtrable par arrondissement, à partir des données ouvertes de la Ville.">
 <meta name="twitter:image" content="https://gabfortin.com/cartes/reseau-arteriel/Arteriel.jpg">
-<link rel="stylesheet" href="../../fonts/polices.css?v=1.7.4">
-<!-- Composant de carte commun (API de Leaflet dessinée par MapLibre, fond OpenFreeMap) : ../vendor/carte/ -->
-<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/chargement.css?v=1.7.4">
-<link rel="stylesheet" href="../chargement-scenes.css?v=1.7.4">
+<link rel="stylesheet" href="../../fonts/polices.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/chargement.css?v=1.8.0">
+<link rel="stylesheet" href="../chargement-scenes.css?v=1.8.0">
 <style>
   :root {
     --brand: #16a34a;
@@ -59,7 +58,6 @@
   }
   #map { position: absolute; inset: 0; background: #eef1ea; }
 
-  /* ---------- Header ---------- */
   .gf-header {
     position: fixed;
     top: var(--gap); left: var(--gap); right: var(--gap);
@@ -72,7 +70,6 @@
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
   }
-  /* Burger : en haut à droite du panneau quand il est ouvert ; bouton flottant sous le bandeau quand il est fermé */
   .gf-sidebar-toggle {
     position: fixed; z-index: 960;
     top: calc(var(--gap) * 2 + 70px); left: calc(var(--gap) + var(--sidebar-w) - 44px);
@@ -195,12 +192,11 @@
 
   @media (max-width: 760px) {
     .gf-header { top: 10px; left: 10px; right: 10px; padding: 10px 14px; gap: 8px 10px; }
-    .gf-brand { flex: 1 1 0; } .gf-header-spacer { display: none; } .gf-brand-sub { overflow: hidden; text-overflow: ellipsis; } /* titre qui rétrécit : le bouton « Faire un don » et le « i » restent sur la ligne */
+    .gf-brand { flex: 1 1 0; } .gf-header-spacer { display: none; } .gf-brand-sub { overflow: hidden; text-overflow: ellipsis; }
     .arrond-control { order: 10; flex: 1 1 100%; }
     .arrond-control select { flex: 1 1 0; width: 0; min-width: 0; max-width: none; }
   }
 
-  /* ---------- Sidebar ---------- */
   .gf-sidebar {
     position: fixed;
     top: calc(var(--gap) * 2 + 60px); left: var(--gap); bottom: var(--gap);
@@ -288,8 +284,6 @@
     .gf-sidebar-scrim.open { opacity: 1; pointer-events: auto; z-index: 1440; }
   }
 
-
-  /* ---------- Credits badge ---------- */
   .watermark {
     position: fixed; left: var(--gap); bottom: var(--gap); z-index: 1000;
     display: flex; align-items: center;
@@ -307,7 +301,6 @@
     body.gf-sidebar-collapsed .watermark { left: 14px; }
   }
 
-  /* ---------- Leaflet overrides ---------- */
   .leaflet-control-zoom {
     border: 1px solid var(--glass-border) !important; border-radius: var(--radius-sm) !important;
     background: var(--glass-strong) !important; backdrop-filter: var(--glass-blur) !important; -webkit-backdrop-filter: var(--glass-blur) !important;
@@ -322,7 +315,6 @@
     border-radius: var(--radius-sm) 0 0 0 !important;
   }
 
-  /* ---------- Popup ---------- */
   .leaflet-popup-content-wrapper {
     background: var(--glass-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border); border-radius: 16px;
@@ -357,7 +349,6 @@
   .gf-pop-focus:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .gf-pop-focus svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-  /* ---------- Mode « une seule rue » : étiquette à côté du tracé + bouton pour revenir ---------- */
   .gf-street-label-wrap { background: none; border: none; }
   .gf-street-label {
     position: relative; transform: translate(16px, -50%);
@@ -372,7 +363,6 @@
     transform: translateY(-50%) rotate(45deg);
     background: var(--glass-strong); border-left: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
   }
-  /* Écran étroit : sous le tracé, centrée (à droite, il ne resterait presque plus de place pour la rue) */
   .gf-street-label--below { transform: translate(-50%, 16px); max-width: calc(100vw - 40px); text-align: center; }
   .gf-street-label--below::before { left: 50%; top: -7px; transform: translateX(-50%) rotate(135deg); }
   .gf-street-label--below .gf-street-label-type { justify-content: center; }
@@ -406,7 +396,7 @@
     .gf-focus-exit { top: calc(20px + var(--gf-header-h, 60px)); left: auto; right: 10px; transform: none; }
   }
 </style>
-<link rel="stylesheet" href="../carte-sombre.css?v=1.7.4">
+<link rel="stylesheet" href="../carte-sombre.css?v=1.8.0">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -422,7 +412,6 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="Blogue — Gabriel Fortin" href="https://gabfortin.com/articles/feed.xml">
-<!-- Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle) -->
 <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -447,7 +436,7 @@
         <path d="M12 11v6.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
       </svg>
     </button>
-    <script src="../vendor/don.js?v=1.7.4"></script>
+    <script src="../vendor/don.js?v=1.8.0"></script>
   </div>
 
   <div class="gf-info-overlay" id="gfInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="gfInfoTitle">
@@ -505,10 +494,10 @@
     <span>Gabriel Fortin · <a href="https://donnees.montreal.ca/dataset/reseau-arteriel-administratif" target="_blank" rel="noopener">Données ouvertes, Ville de Montréal</a></span>
   </div>
 
-  <script src="../vendor/carte/maplibre-gl.js?v=1.7.4"></script>
-  <script src="../vendor/carte/carte.js?v=1.7.4"></script>
-  <script src="../vendor/chargement.js?v=1.7.4"></script>
-  <script src="../chargement-cartes.js?v=1.7.4"></script>
+  <script src="../vendor/carte/maplibre-gl.js?v=1.8.0"></script>
+  <script src="../vendor/carte/carte.js?v=1.8.0"></script>
+  <script src="../vendor/chargement.js?v=1.8.0"></script>
+  <script src="../chargement-cartes.js?v=1.8.0"></script>
   <script>
     const MANIFEST = [
       {"name": "Ahuntsic-Cartierville", "slug": "ahuntsic-cartierville"},
@@ -554,7 +543,6 @@
       5: "#3b82f6",
       6: "#f97316",
       7: "#ef4444",
-      // Autoroute : ardoise foncée en clair, ardoise très claire en sombre (invisible sinon sur le fond sombre)
       8: matchMedia("(prefers-color-scheme: dark)").matches ? "#e2e8f0" : "#1e293b",
       9: "#ec4899"
     };
@@ -563,10 +551,8 @@
     function classeColor(c) { return CLASSE_COLORS[c] || "#999999"; }
     function classeName(c) { return CLASSE_NAMES[c] || ("Classe " + c); }
 
-    // Types de voie masqués par l'utilisateur (cases décochées dans la légende)
     const hiddenClasses = new Set();
 
-    // ---------- Légende (statique, mêmes catégories partout ; chaque type se coche ou se décoche) ----------
     (function renderLegend() {
       const body = document.getElementById('gfLegendBody');
       const list = document.createElement('div');
@@ -581,13 +567,10 @@
       body.appendChild(list);
     })();
 
-    // ---------- Carte ----------
     const map = L.map('map', {
       preferCanvas: true,
-      // Zone de clic élargie autour des rues (en px de chaque côté du trait)
       renderer: L.canvas({ tolerance: L.Browser.mobile ? 12 : 8 })
     });
-    // Fond de carte : OpenFreeMap (Positron, ou Dark en mode sombre), posé par ../vendor/carte/carte.js
     map.setView([45.55, -73.6], 12);
 
     let currentLayer = null;
@@ -608,7 +591,6 @@
       document.getElementById('gfSegmentCount').textContent = n.toLocaleString('fr-CA') + ' tronçon' + (n > 1 ? 's' : '') + ' affiché' + (n > 1 ? 's' : '');
     }
 
-    // Un tronçon cliquable ; « style » remplace le style de base (mode une seule rue)
     function makeLine(row, style) {
       const [coords, classe, artere, nom] = row;
       const latlngs = coords.map(c => [c[1], c[0]]);
@@ -657,9 +639,6 @@
       return group;
     }
 
-    // ---------- Mode « une seule rue » ----------
-    // Tous les tronçons portant le même nom dans l'arrondissement affiché, sans tenir compte
-    // des filtres (légende, « Afficher toutes les rues »), pour voir la rue au complet.
     let focusLabel = null;
     let focusPrevView = null;
     const focusExitBtn = document.getElementById('gfFocusExit');
@@ -681,13 +660,10 @@
       currentLayer = group;
       setCount(rows.length);
 
-      // Types présents sur la rue, dans l'ordre de la légende
       const classes = CLASSE_ORDER.filter(c => rows.some(r => r[1] === c));
       const typeHtml = classes.map(c =>
         '<span><span class="gf-pop-dot" style="background:' + classeColor(c) + '"></span>' + classeName(c) + '</span>').join('');
 
-      // Point d'ancrage. Écran large : à la mi-hauteur de la rue, sur son bord est (étiquette à droite).
-      // Écran étroit : sous la rue, centrée sur elle (donc au centre de l'écran après le cadrage).
       const bounds = group.getBounds();
       const below = map.getSize().x < 600;
       let anchor = null;
@@ -716,7 +692,6 @@
       }).addTo(map);
       focusExitBtn.classList.add('show');
 
-      // Cadrer la rue en laissant la place à l'étiquette, à l'en-tête et au panneau latéral
       const labelEl = focusLabel.getElement().firstChild;
       const headerH = document.querySelector('.gf-header').offsetHeight;
       const sidebarOpen = !isMobile() && !document.body.classList.contains('gf-sidebar-collapsed');
@@ -752,7 +727,6 @@
         .then(rows => { dataCache.set(slug, rows); return rows; });
     }
 
-    // Attente : les rues se tracent par ordre d'importance (chargement-cartes.js)
     const ATTENTE = attenteCarte('rues', 'Tracé des rues…');
 
     function loadArrondissement(slug, fit) {
@@ -824,7 +798,6 @@
 
     loadArrondissement(DEFAULT_SLUG, true);
 
-    // ---------- Sidebar toggle (ouverte par défaut sur desktop, fermée sur mobile) ----------
     const sidebarToggle = document.getElementById('gfSidebarToggle');
     const sidebar = document.getElementById('gfSidebar');
     const sidebarScrim = document.getElementById('gfSidebarScrim');
@@ -845,7 +818,6 @@
     }
     sidebarToggle.addEventListener('click', toggleSidebar);
 
-    // Le bouton flottant se place sous le bandeau, dont la hauteur varie en mobile (contrôles sur 2 lignes)
     const headerEl = document.querySelector('.gf-header');
     const syncHeaderH = () => document.documentElement.style.setProperty('--gf-header-h', headerEl.offsetHeight + 'px');
     new ResizeObserver(syncHeaderH).observe(headerEl);

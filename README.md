@@ -76,6 +76,8 @@ La page [/confidentialite/](confidentialite/index.html) décrit ce que le site
 collecte : **la mettre à jour (avec sa date)** si on ajoute un outil ou un
 service externe (formulaire, infolettre, vidéo intégrée…).
 
+Repères dans le code : [`CODE.md`](CODE.md) (le code publié n'a pas de commentaires ; les fichiers communs sont expliqués dans `outils/communs/CODE.md`).
+
 ## Auteur
 
 Développé par Gabriel Fortin.

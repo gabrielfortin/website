@@ -1,10 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   Scènes d’attente des cartes de gabfortin.com/cartes/ (base : vendor/chargement.css, modèle outils/communs/)
-   ch-urne (élections), ch-rues (réseau artériel), ch-carrefour (collisions).
-   =========================================================================== */
 
-/* ── Urne : des bulletins tombent dans la fente, l'urne sursaute, les
-   pastilles des partis jaillissent comme des résultats ─────────────────── */
 .u-urne {
   left: 24%; right: 24%; bottom: 14%; height: 40%; border-radius: 8px;
   background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(var(--ch-rgb), .25));
@@ -30,8 +24,6 @@
 @keyframes u-jaillit { 0% { opacity: 0; transform: scale(.2); } 25% { opacity: 1; transform: scale(1.4); } 45%, 75% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.6); } }
 @media (prefers-reduced-motion: reduce) { .u-parti { opacity: 1; } .u-b2, .u-b3 { display: none; } }
 
-/* ── Rues : le plan se trace par ordre d'importance, des artères principales
-   (rouge) aux rues locales (gris), comme la légende de la carte ────────── */
 .r-plan { inset: -20%; transform: rotate(-34deg); }
 .r-plan i { position: absolute; border-radius: 3px; transform-origin: 0 50%; animation: r-trace 3s cubic-bezier(.6, 0, .2, 1) infinite; }
 .r-plan i.r-v { transform-origin: 50% 0; animation-name: r-trace-v; }
@@ -43,7 +35,7 @@
 .r-v.r-principale { width: 6px; } .r-v.r-secondaire { width: 4px; } .r-v.r-collectrice { width: 3px; } .r-v.r-locale { width: 2px; }
 .r-h1 { top: 50%; } .r-h2 { top: 30%; } .r-h3 { top: 70%; } .r-h4 { top: 40%; } .r-h5 { top: 60%; } .r-h6 { top: 20%; } .r-h7 { top: 80%; }
 .r-v1 { left: 46%; } .r-v2 { left: 28%; } .r-v3 { left: 66%; } .r-v4 { left: 37%; } .r-v5 { left: 56%; } .r-v6 { left: 76%; } .r-v7 { left: 18%; }
-.r-curseur {                                       /* crayon lumineux */
+.r-curseur {
   left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
   background: #fff; box-shadow: 0 0 0 3px var(--ch-accent), 0 0 18px var(--ch-clair);
   animation: r-curseur 3s ease-in-out infinite;
@@ -52,8 +44,6 @@
 @keyframes r-trace-v { 0% { transform: scaleY(0); opacity: 1; } 40%, 85% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 @keyframes r-curseur { 0% { transform: translate(-60px, 20px); } 25% { transform: translate(40px, -30px); } 50% { transform: translate(-20px, 40px); } 75% { transform: translate(45px, 25px); } 100% { transform: translate(-60px, 20px); } }
 
-/* ── Carrefour : deux voitures arrivent, l'impact éclate, les points de
-   collision s'allument autour comme sur la carte ─────────────────────── */
 .k-route-h, .k-route-v { background: rgba(80, 88, 96, .55); }
 .k-route-h { left: -5%; right: -5%; top: 38%; height: 24%; }
 .k-route-v { top: -5%; bottom: -5%; left: 38%; width: 24%; }
@@ -78,8 +68,6 @@
 @keyframes k-pulse { 50% { transform: scale(1.6); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .k-choc { opacity: 1; } .k-a1, .k-a2 { display: none; } }
 
-/* ── Tiers lieux : un parc au centre ; ses ondes « atteignent » les lots, qui
-   passent du rouge au vert, du plus proche au plus loin, comme sur la carte ── */
 .t-rues { inset: 0; background:
   linear-gradient(90deg, transparent 31%, rgba(80, 88, 96, .35) 31% 35%, transparent 35% 65%, rgba(80, 88, 96, .35) 65% 69%, transparent 69%),
   linear-gradient(0deg, transparent 31%, rgba(80, 88, 96, .35) 31% 35%, transparent 35% 65%, rgba(80, 88, 96, .35) 65% 69%, transparent 69%); }

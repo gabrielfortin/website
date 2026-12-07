@@ -28,10 +28,9 @@
 <meta name="twitter:image" content="https://gabfortin.com/img/og-accueil.jpg">
 <meta name="twitter:image:alt" content="Gabriel Fortin, conseiller d'arrondissement au Plateau-Mont-Royal">
 <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./css/site.css?v=1.7.4">
+<link rel="stylesheet" href="./css/site.css?v=1.8.0">
 <style>
 
-  /* HERO */
   .hero {
     padding: 6rem 2rem 4rem;
   }
@@ -89,7 +88,6 @@
     display: block;
   }
 
-  /* FEATURED */
   .featured-main {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -201,7 +199,6 @@
     line-height: 1.55;
   }
 
-  /* CARDS */
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -249,7 +246,6 @@
     gap: 16px;
   }
 
-  /* REELS */
   .reels-head {
     display: flex;
     align-items: flex-end;
@@ -378,7 +374,6 @@
     letter-spacing: -0.01em;
   }
 
-  /* DERNIERS ARTICLES */
   .recent-head {
     display: flex;
     align-items: baseline;
@@ -482,7 +477,6 @@
     }
   }
 
-  /* Reels : le titre est déjà écrit sur la vignette Instagram ; le texte reste pour les lecteurs d'écran */
   .reel-card::after {
     content: none;
   }
@@ -497,7 +491,6 @@
     white-space: nowrap;
   }
 
-  /* RESPONSIVE */
   @media (max-width: 860px) {
     .reel-card {
       flex: 0 0 calc((100% - 32px) / 3);
@@ -577,7 +570,6 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
-
     .reel-card {
       flex: 0 0 72%;
     }
@@ -607,7 +599,6 @@
     border-radius: 999px;
   }
 </style>
-  <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -655,12 +646,10 @@
   }
   </script>
   <link rel="alternate" type="application/rss+xml" title="Blogue — Gabriel Fortin" href="https://gabfortin.com/articles/feed.xml">
-  <!-- Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle) -->
   <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <a class="nav-home" href="/" aria-current="page" aria-label="Gabriel Fortin, accueil"><img src="./img/avatar.jpg" alt="" width="28" height="28"><span class="nav-home-texte">Gabriel Fortin</span></a>
   <div class="nav-links">
@@ -672,7 +661,6 @@
   <a href="./don/index.html" class="nav-don" data-goatcounter-click="clic-don/gabfortin.com" data-goatcounter-title="Faire un don"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="nav-don-texte">Me soutenir</span></a>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-grid">
     <div>
@@ -691,7 +679,6 @@
   </div>
 </section>
 
-<!-- PROJETS PHARES -->
 <section class="section" id="projets">
   <h2 class="section-label">Explorer</h2>
 
@@ -736,7 +723,6 @@
 
 </section>
 
-<!-- DERNIERS ARTICLES : les 3 plus récents de articles/index.html, sans celui à la une (voir CONTENU.md) -->
 <section class="section" id="derniers-articles">
   <div class="recent-head">
     <h2 class="section-label">Derniers articles</h2>
@@ -767,7 +753,6 @@
   </div>
 </section>
 
-<!-- ENGAGEMENTS -->
 <section class="section">
   <h2 class="section-label">Engagements</h2>
 
@@ -790,7 +775,6 @@
   </div>
 </section>
 
-<!-- REELS -->
 <section class="section">
   <div class="reels-head">
     <h2 class="section-label">Reels populaires</h2>
@@ -859,7 +843,6 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
@@ -875,7 +858,6 @@
   </div>
 </footer>
 
-<!-- EASTER EGGS -->
 <style>
   @keyframes metroRide {
     0%   { transform: translateX(0);                      opacity: 0; }
@@ -899,7 +881,6 @@
 </style>
 
 <script>
-  // --- Easter egg: Métro STM (touche M) ---
   (function () {
     let active = false;
 
@@ -919,47 +900,34 @@
       });
 
       el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 65" width="660" height="65">
-        <!-- rail -->
         <rect x="0" y="59" width="660" height="4" rx="2" fill="#999" opacity="0.6"/>
         <rect x="0" y="60" width="660" height="2" rx="1" fill="#bbb" opacity="0.4"/>
-        <!-- corps -->
         <rect x="2" y="10" width="656" height="48" rx="9" fill="#50a0c1"/>
         <rect x="2" y="10" width="656" height="5"  rx="4" fill="#5a9fd4"/>
         <rect x="2" y="32" width="656" height="7"  fill="#ffffff" opacity="0.85"/>
-        <!-- séparateurs wagons -->
         <rect x="112" y="10" width="4" height="48" fill="#5a9fd4"/>
         <rect x="222" y="10" width="4" height="48" fill="#5a9fd4"/>
         <rect x="332" y="10" width="4" height="48" fill="#5a9fd4"/>
         <rect x="442" y="10" width="4" height="48" fill="#5a9fd4"/>
         <rect x="552" y="10" width="4" height="48" fill="#5a9fd4"/>
-        <!-- cabine conducteur (avant gauche) -->
         <rect x="1"  y="10" width="42" height="48" rx="9" fill="#50a0c1"/>
-        <!-- fenêtre conducteur -->
         <rect x="5"  y="13" width="30" height="25" rx="4" fill="#4C4C61"/>
-        <!-- phares orange -->
         <circle cx="10" cy="50" r="5" fill="#FF7A00"/>
         <circle cx="10" cy="50" r="3" fill="#FFAA33" opacity="0.9"/>
         <circle cx="28" cy="50" r="5" fill="#FF7A00"/>
         <circle cx="28" cy="50" r="3" fill="#FFAA33" opacity="0.9"/>
-        <!-- wagon 1 (passagers, moitié droite) -->
         <rect x="62"  y="15" width="40" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
-        <!-- fenêtres wagon 2 -->
         <rect x="122" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
         <rect x="166" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
-        <!-- fenêtres wagon 3 -->
         <rect x="232" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
         <rect x="276" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
-        <!-- fenêtres wagon 4 -->
         <rect x="342" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
         <rect x="386" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
-        <!-- fenêtres wagon 5 -->
         <rect x="452" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
         <rect x="496" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
-        <!-- fenêtres wagon 6 -->
         <rect x="562" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
         <rect x="606" y="15" width="38" height="15" rx="3" fill="rgba(220,240,255,0.88)"/>
         
-        <!-- roues -->
         <circle cx="47"  cy="59" r="5" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
         <circle cx="82"  cy="59" r="5" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
         <circle cx="142" cy="59" r="5" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
@@ -989,7 +957,6 @@
 </script>
 
 <script>
-  // --- Easter egg: REM (touche R) ---
   (function () {
     let active = false;
 
@@ -1000,7 +967,6 @@
       const vw = window.innerWidth;
       const duration = '11s';
 
-      // --- Viaduc (plein écran, statique) ---
       const viaductEl = document.createElement('div');
       Object.assign(viaductEl.style, {
         position: 'fixed',
@@ -1030,7 +996,6 @@
 
       document.body.appendChild(viaductEl);
 
-      // --- Train (glisse de droite à gauche sur le viaduc) ---
       const trainEl = document.createElement('div');
       Object.assign(trainEl.style, {
         position: 'fixed',
@@ -1043,49 +1008,34 @@
       });
 
       trainEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 95" width="442" height="95">
-        <!-- pantographe (wagon 3, touche le fil de caténaire du viaduc) -->
         <line x1="258" y1="18" x2="270" y2="3"  stroke="#555" stroke-width="1.5"/>
         <line x1="282" y1="18" x2="270" y2="3"  stroke="#555" stroke-width="1.5"/>
         <rect x="264" y="2" width="12" height="2" rx="1" fill="#333"/>
-        <!-- pantographe (wagon 1, touche le fil de caténaire du viaduc) -->
         <line x1="58" y1="18" x2="70" y2="3"  stroke="#555" stroke-width="1.5"/>
         <line x1="82" y1="18" x2="70" y2="3"  stroke="#555" stroke-width="1.5"/>
         <rect x="64" y="2" width="12" height="2" rx="1" fill="#333"/> 
-        <!-- corps noir -->
         <rect x="2" y="18" width="438" height="54" rx="8" fill="#000000"/>
-        <!-- bande verte foncé haut -->
         <rect x="2" y="18" width="438" height="13" rx="5" fill="#007A3D"/>
         
-        <!-- bande blanche basse -->
         <rect x="2" y="58" width="438" height="6" fill="#ffffff"/>
         
-        <!-- soubassement blanc -->
         <rect x="2" y="64" width="438" height="8" rx="4" fill="#ffffff"/>
 
-        <!-- bande vert pale basse -->
         <rect x="2" y="64" width="438" height="2" rx="5" fill="#8ce900"/>
         
-        <!-- séparateurs wagons (3 séparateurs pour 4 wagons) -->
         <rect x="112" y="18" width="3" height="54" fill="#005C2E"/>
         <rect x="222" y="18" width="3" height="54" fill="#8ce900"/>
         <rect x="332" y="18" width="3" height="54" fill="#005C2E"/>
-        <!-- fenêtres wagon 1 -->
         <rect x="36"  y="33" width="36" height="21" rx="3" fill="rgba(180,225,200,0.8)"/>
         <rect x="76"  y="33" width="28" height="21" rx="3" fill="rgba(180,225,200,0.8)"/>
-        <!-- fenêtres wagon 2 -->
         <rect x="122" y="33" width="38" height="21" rx="3" fill="rgba(180,225,200,0.8)"/>
         <rect x="168" y="33" width="38" height="21" rx="3" fill="rgba(180,225,200,0.8)"/>
-        <!-- fenêtres wagon 3 -->
         <rect x="232" y="33" width="38" height="21" rx="3" fill="rgba(180,225,200,0.8)"/>
         <rect x="278" y="33" width="38" height="21" rx="3" fill="rgba(180,225,200,0.8)"/>
-        <!-- fenêtres wagon 4 -->
         <rect x="342" y="33" width="38" height="21" rx="3" fill="rgba(180,225,200,0.8)"/>
         <rect x="388" y="33" width="38" height="21" rx="3" fill="rgba(180,225,200,0.8)"/>
-        <!-- nez avant vert pale -->
         <rect x="2" y="18" width="30" height="54" rx="8" fill="#8ce900"/>
-        <!-- fenetre avant -->
         <rect x="3" y="20" width="25" height="40" rx="8" fill="#000000"/>
-        <!-- phares avant -->
         <circle cx="8" cy="65" r="3" fill="#5E5B5B"/>
         <circle cx="20" cy="65" r="3.2" fill="#5E5B5B"/>  
       
@@ -1109,11 +1059,7 @@
   })();
 </script>
 
-<!-- SCROLL ANIMATION SCRIPT -->
 <script>
-  // Apparition des sections : rien n'est caché par défaut (robots, aperçus de lien, impression,
-  // captures pleine page voient tout). Une section encore sous l'écran au chargement s'anime
-  // quand elle y entre ; pas d'animation si l'appareil demande moins de mouvement.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1128,7 +1074,6 @@
     });
   }
 
-  // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();

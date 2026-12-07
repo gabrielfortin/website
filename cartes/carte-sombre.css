@@ -1,25 +1,7 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   Mode sombre commun des cartes « verre » : gabfortin.com/cartes/ (réseau
-   artériel, collisions, modes rapides et fréquents, élections 2025) et
-   securite-plateau.
-   Modèle unique : ~/Developer/outils/communs/carte/carte-sombre.css. Ne pas
-   modifier la copie d'un site : changer le modèle, puis lancer
-   python3 ~/Developer/outils/recopier_communs.py --appliquer
-
-   Recette : ~/Developer/MAP-DESIGN-SYSTEM.md, section « Mode sombre ».
-   Valeurs du « dashboard verre » (requetes-311/docs/glass.css).
-
-   Chargé APRÈS le <style> de chaque carte : il ne contient que des règles
-   sombres, le mode clair de chaque page reste celui de son propre <style>.
-   Les sélecteurs reprennent ceux des pages (composants gf-, Leaflet, Folium) ;
-   toute nouvelle couleur claire en dur dans une carte doit être ajoutée ici
-   (dans le modèle). Une règle propre à une seule carte va dans sa page.
-   ═══════════════════════════════════════════════════════════════════════════ */
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --brand-ink: #4ade80;                     /* texte de marque lisible sur verre sombre */
+    --brand-ink: #4ade80;
     --ink-900: #e4eee8;
     --ink-700: #b4c4bb;
     --ink-500: #8b9d94;
@@ -41,7 +23,6 @@
   :root:not([data-theme="light"]) .leaflet-container { background: var(--map-bg); }
   :root:not([data-theme="light"]) .leaflet-tile-pane { filter: var(--tile-filter); }
 
-  /* Textes de marque (--brand-dark est trop foncé sur le verre sombre) */
   :root:not([data-theme="light"]) .gf-brand-word span,
   :root:not([data-theme="light"]) .gf-brand-sub a,
   :root:not([data-theme="light"]) .gf-info-panel a,
@@ -53,7 +34,6 @@
   :root:not([data-theme="light"]) .leaflet-popup-content table th,
   :root:not([data-theme="light"]) .foliumtooltip th { color: var(--brand-ink) !important; }
 
-  /* Survols et fonds blancs en dur */
   :root:not([data-theme="light"]) .gf-sidebar-item:hover,
   :root:not([data-theme="light"]) .gf-legend-row:hover { background: var(--surface-hover); }
   :root:not([data-theme="light"]) .gf-sidebar-toggle:hover { background: var(--glass-strong); }
@@ -62,7 +42,6 @@
   :root:not([data-theme="light"]) .gf-pop-row,
   :root:not([data-theme="light"]) .gf-result-row { border-bottom-color: var(--hairline); }
 
-  /* Leaflet / Folium */
   :root:not([data-theme="light"]) .leaflet-control-zoom a:hover { background: var(--surface-hover) !important; }
   :root:not([data-theme="light"]) .leaflet-control-attribution {
     background: rgba(24, 33, 29, 0.75) !important;
@@ -70,7 +49,6 @@
   }
   :root:not([data-theme="light"]) .leaflet-control-attribution a { color: var(--brand-ink) !important; }
   :root:not([data-theme="light"]) .leaflet-control-layers { color: var(--ink-900) !important; }
-  /* Leaflet impose #333 aux popups et #222 aux infobulles : illisible en sombre */
   :root:not([data-theme="light"]) .leaflet-popup-content-wrapper,
   :root:not([data-theme="light"]) .foliumtooltip,
   :root:not([data-theme="light"]) .leaflet-tooltip { color: var(--ink-900) !important; }
@@ -80,7 +58,6 @@
   :root:not([data-theme="light"]) .leaflet-tooltip-right::before { border-right-color: var(--glass-strong); }
   :root:not([data-theme="light"]) .leaflet-container a.leaflet-popup-close-button { color: var(--ink-500); }
 
-  /* Badge de crédits des cartes d'élections (fond blanc et texte #111 en dur) */
   :root:not([data-theme="light"]) .watermark {
     background: var(--glass-strong) !important;
     color: var(--ink-700) !important;

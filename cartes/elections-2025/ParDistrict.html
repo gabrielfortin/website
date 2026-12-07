@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../fonts/polices.css?v=1.7.4">
+<link rel="stylesheet" href="../../fonts/polices.css?v=1.8.0">
 <meta name="description" content="Carte interactive des résultats de l&#x27;élection municipale de Montréal 2025 par district électoral, réalisée par Gabriel Fortin à partir des résultats officiels.">
 <link rel="canonical" href="https://gabfortin.com/cartes/elections-2025/ParDistrict.html">
 <meta property="og:type" content="website">
@@ -20,7 +20,6 @@
 <meta name="twitter:description" content="Carte interactive des résultats de l&#x27;élection municipale de Montréal 2025 par district électoral, réalisée par Gabriel Fortin à partir des résultats officiels.">
 <meta name="twitter:image" content="https://gabfortin.com/cartes/elections-2025/districts.jpg">
 <link rel="alternate" type="application/rss+xml" title="Blogue — Gabriel Fortin" href="https://gabfortin.com/articles/feed.xml">
-  <!-- Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle) -->
   <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
@@ -69,15 +68,14 @@
     <meta name="theme-color" content="#eef1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1310" media="(prefers-color-scheme: dark)">
 <title>Carte des résultats par district — Élections Montréal 2025 — Gabriel Fortin</title>
-    <script src="../vendor/carte/maplibre-gl.js?v=1.7.4"></script>
-<script src="../vendor/carte/carte.js?v=1.7.4"></script>
-<script src="../vendor/chargement.js?v=1.7.4"></script>
-<script src="../chargement-cartes.js?v=1.7.4"></script>
-    <!-- Composant de carte commun (API de Leaflet dessinée par MapLibre, fond OpenFreeMap) : ../vendor/carte/ -->
-<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.7.4">
-<link rel="stylesheet" href="../vendor/chargement.css?v=1.7.4">
-<link rel="stylesheet" href="../chargement-scenes.css?v=1.7.4">
+    <script src="../vendor/carte/maplibre-gl.js?v=1.8.0"></script>
+<script src="../vendor/carte/carte.js?v=1.8.0"></script>
+<script src="../vendor/chargement.js?v=1.8.0"></script>
+<script src="../chargement-cartes.js?v=1.8.0"></script>
+<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/carte/carte.css?v=1.8.0">
+<link rel="stylesheet" href="../vendor/chargement.css?v=1.8.0">
+<link rel="stylesheet" href="../chargement-scenes.css?v=1.8.0">
     
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -136,7 +134,6 @@
     
     
 <style>
-/* Watermark bottom-left */
 .watermark {
   position: absolute; left: 10px; bottom: 10px; z-index: 1000;
   background: rgba(255,255,255,0.88); backdrop-filter: blur(2px);
@@ -284,7 +281,7 @@
 
     @media (max-width: 760px) {
       .gf-header { top: 10px; left: 10px; right: 10px; padding: 10px 14px; }
-      .gf-brand { flex: 1 1 0; } .gf-header-spacer { display: none; } .gf-brand-sub { overflow: hidden; text-overflow: ellipsis; } /* titre qui rétrécit : le bouton « Faire un don » et le « i » restent sur la ligne */
+      .gf-brand { flex: 1 1 0; } .gf-header-spacer { display: none; } .gf-brand-sub { overflow: hidden; text-overflow: ellipsis; }
       .poste-control { order: 10; flex: 1 1 100%; }
       .poste-control select { width: 100%; max-width: none; }
     }
@@ -349,7 +346,7 @@
     .foliumtooltip th { color: var(--brand-dark) !important; }
 
 </style>
-<link rel="stylesheet" href="../carte-sombre.css?v=1.7.4">
+<link rel="stylesheet" href="../carte-sombre.css?v=1.8.0">
 
 <div class="gf-header">
     <a class="gf-back" href="../index.html" aria-label="Toutes les cartes" title="Toutes les cartes"><span aria-hidden="true">←</span></a>
@@ -368,7 +365,7 @@
         <path d="M12 11v6.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
       </svg>
     </button>
-    <script src="../vendor/don.js?v=1.7.4"></script>
+    <script src="../vendor/don.js?v=1.8.0"></script>
   </div>
 
   <div class="gf-info-overlay" id="gfInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="gfInfoTitle">
@@ -436,12 +433,9 @@
 
                 }
             );
-            // Fond de carte : OpenFreeMap, posé par ../vendor/carte/carte.js
         
     
         function geo_json_228d8146bc3ccd4cc9bf1d95cb57f6c5_styler(feature) {
-            // Violet : district gagné par Ensemble Montréal ; vert : Projet Montréal.
-            // Le gagnant vient de data/gagnants-districts.json (script/genmap3.py).
             const ensemble = String(feature.properties.winner_party || '').startsWith('Ensemble Montréal');
             return {"color": "black", "fillColor": ensemble ? "#BD5EDB" : "#1b9e77", "fillOpacity": 0.6, "weight": 1};
         }
@@ -463,9 +457,6 @@
             geo_json_228d8146bc3ccd4cc9bf1d95cb57f6c5
                 .addData(data);
         }
-            // Contours (data/districts.json) + gagnant de la mairie de Montréal par
-            // district (data/gagnants-districts.json), produits par script/genmap3.py.
-            // Attente : bulletins dans l'urne (chargement-cartes.js, chargement-scenes.css)
             const attente = attenteCarte('urne', 'Dépouillement des résultats…');
             attente.montrer('Mairie de Montréal, par district');
             Promise.all(['districts.json', 'gagnants-districts.json'].map(f =>
