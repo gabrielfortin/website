@@ -1,7 +1,7 @@
 # Repères dans le code
 
-Le code publié (HTML, CSS, JS, SVG) n'a pas de commentaires : tout ce qui est
-servi se lit dans le code source (règle du 5 décembre 2026, voir
+Le code (pages et scripts) n'a pas de commentaires : tout ce qui est servi se
+lit dans le code source, et le dépôt est public (règle du 5 décembre 2026, voir
 `~/Developer/CLAUDE.md`). Les explications qui étaient en commentaires sont
 ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédait
 (entre accents graves). Les fichiers communs sont expliqués dans
@@ -10,8 +10,7 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 ## `404.html`
 
 - `<link rel="icon" href="/favicon.ico" sizes="any">` : Page servie par GitHub Pages pour toute URL introuvable : chemins absolus obligatoires
-- `<script>window.goatcounter = { path: function (p) { return '404 ' + p ` : Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle)
-- `<script>window.goatcounter = { path: function (p) { return '404 ' + p ` : Les URL introuvables sont préfixées « 404 » pour repérer les liens brisés dans le tableau de bord
+- `<script>window.goatcounter = { path: function (p) { return '404 ' + p ` : Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle) Les URL introuvables sont préfixées « 404 » pour repérer les liens brisés dans le tableau de bord
 
 ## `applications/index.html`
 
@@ -83,8 +82,7 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 - `:root {` : Gabarit : ../reseau-arteriel/carte.html (même système « verre », même carte de base)
 - `.gf-summary {` : Résumé mobile (le panneau est fermé par défaut sur téléphone)
 - `const TRONCONS_URL = '../reseau-arteriel/data/';` : Tronçons : ../reseau-arteriel/data/<slug>.json, [[[lng, lat], ...], classe, artere, nom]
-- `const COL = {` : Collisions : data/<slug>.json = { noms: [...], collisions: [rangée, ...] }, écrit par
-- `const COL = {` : script/preparer_collisions.py. Position de chaque champ dans une rangée :
+- `const COL = {` : Collisions : data/<slug>.json = { noms: [...], collisions: [rangée, ...] }, écrit par script/preparer_collisions.py. Position de chaque champ dans une rangée :
 - `NUM: 0,` : numéro de NO_SEQ_COLL (« SPVM _ AAAA _ numéro »)
 - `GRAV: 4,` : index dans meta.gravites (0 = Mortel … 4 = Dommages matériels inférieurs au seuil)
 - `CAT: 5,` : classe du tronçon retenu (0-9), -1 = détachée du réseau, -3 = aucun tronçon à 60 m
@@ -122,11 +120,8 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 - `<link rel="stylesheet" href="../vendor/carte/maplibre-gl.css?v=1.7.4">` : Composant de carte commun (API de Leaflet dessinée par MapLibre, fond OpenFreeMap) : ../vendor/carte/
 - `.gf-brand { flex: 1 1 0; } .gf-header-spacer { display: none; } .gf-br` : titre qui rétrécit : le bouton « Faire un don » et le « i » restent sur la ligne
 - `function geo_json_228d8146bc3ccd4cc9bf1d95cb57f6c5_styler(feature) {` : Fond de carte : OpenFreeMap, posé par ../vendor/carte/carte.js
-- `const ensemble = String(feature.properties.winner_party || '').startsW` : Violet : district gagné par Ensemble Montréal ; vert : Projet Montréal.
-- `const ensemble = String(feature.properties.winner_party || '').startsW` : Le gagnant vient de data/gagnants-districts.json (script/genmap3.py).
-- `const attente = attenteCarte('urne', 'Dépouillement des résultats…');` : Contours (data/districts.json) + gagnant de la mairie de Montréal par
-- `const attente = attenteCarte('urne', 'Dépouillement des résultats…');` : district (data/gagnants-districts.json), produits par script/genmap3.py.
-- `const attente = attenteCarte('urne', 'Dépouillement des résultats…');` : Attente : bulletins dans l'urne (chargement-cartes.js, chargement-scenes.css)
+- `const ensemble = String(feature.properties.winner_party || '').startsW` : Violet : district gagné par Ensemble Montréal ; vert : Projet Montréal. Le gagnant vient de data/gagnants-districts.json (script/genmap3.py).
+- `const attente = attenteCarte('urne', 'Dépouillement des résultats…');` : Contours (data/districts.json) + gagnant de la mairie de Montréal par district (data/gagnants-districts.json), produits par script/genmap3.py. Attente : bulletins dans l'urne (chargement-cartes.js, chargement-scenes.css)
 
 ## `cartes/elections-2025/ParSectionDeVote.html`
 
@@ -141,8 +136,7 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 - `map.setView([45.55, -73.6], 11);` : Fond de carte : OpenFreeMap (Positron, ou Dark en mode sombre), posé par ../vendor/carte/carte.js
 - `function catmullRomSmooth(points, segments) {` : Réseau du métro (calque optionnel), tracé adouci par une spline de Catmull-Rom
 - `const attente = attenteCarte('urne', 'Dépouillement des résultats…');` : Attente : bulletins dans l'urne (chargement-cartes.js, chargement-scenes.css)
-- `let demande = 0;` : Affiche un arrondissement : charge ses résultats et ses sections (une seule
-- `let demande = 0;` : fois), puis recolore. Un numéro de demande ignore une réponse arrivée après
+- `let demande = 0;` : Affiche un arrondissement : charge ses résultats et ses sections (une seule fois), puis recolore. Un numéro de demande ignore une réponse arrivée après
 - `const sidebarToggle = document.getElementById('gfSidebarToggle');` : Sidebar toggle (ouverte par défaut sur desktop, fermée sur mobile)
 - `const headerEl = document.querySelector('.gf-header');` : Le bouton flottant se place sous le bandeau, dont la hauteur varie en mobile (contrôles sur 2 lignes)
 - `(function initBanner() {` : Initialiser la bannière images + noms
@@ -175,11 +169,9 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 - `renderer: L.canvas({ tolerance: L.Browser.mobile ? 12 : 8 })` : Zone de clic élargie autour des rues (en px de chaque côté du trait)
 - `map.setView([45.55, -73.6], 12);` : Fond de carte : OpenFreeMap (Positron, ou Dark en mode sombre), posé par ../vendor/carte/carte.js
 - `function makeLine(row, style) {` : Un tronçon cliquable ; « style » remplace le style de base (mode une seule rue)
-- `let focusLabel = null;` : Tous les tronçons portant le même nom dans l'arrondissement affiché, sans tenir compte
-- `let focusLabel = null;` : des filtres (légende, « Afficher toutes les rues »), pour voir la rue au complet.
+- `let focusLabel = null;` : Tous les tronçons portant le même nom dans l'arrondissement affiché, sans tenir compte des filtres (légende, « Afficher toutes les rues »), pour voir la rue au complet.
 - `const classes = CLASSE_ORDER.filter(c => rows.some(r => r[1] === c));` : Types présents sur la rue, dans l'ordre de la légende
-- `const bounds = group.getBounds();` : Point d'ancrage. Écran large : à la mi-hauteur de la rue, sur son bord est (étiquette à droite).
-- `const bounds = group.getBounds();` : Écran étroit : sous la rue, centrée sur elle (donc au centre de l'écran après le cadrage).
+- `const bounds = group.getBounds();` : Point d'ancrage. Écran large : à la mi-hauteur de la rue, sur son bord est (étiquette à droite). Écran étroit : sous la rue, centrée sur elle (donc au centre de l'écran après le cadrage).
 - `const labelEl = focusLabel.getElement().firstChild;` : Cadrer la rue en laissant la place à l'étiquette, à l'en-tête et au panneau latéral
 - `const ATTENTE = attenteCarte('rues', 'Tracé des rues…');` : Attente : les rues se tracent par ordre d'importance (chargement-cartes.js)
 - `const sidebarToggle = document.getElementById('gfSidebarToggle');` : Sidebar toggle (ouverte par défaut sur desktop, fermée sur mobile)
@@ -195,18 +187,14 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 - `<script data-goatcounter="https://gabfortin.goatcounter.com/count" asy` : Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle)
 - `:root {` : Gabarit : ../collisions-reseau-arteriel/index.html (même système « verre », même carte de base)
 - `.gf-summary {` : Résumé mobile (le panneau est fermé par défaut sur téléphone)
-- `const LOT = { GEO: 0, LOG: 1, ADR: 2, UNITES: 3, D: 4, ID: 7 };   // D` : Données : data/manifeste.json (arrondissements) et data/arrondissements/<clé>.json, écrits par
-- `const LOT = { GEO: 0, LOG: 1, ADR: 2, UNITES: 3, D: 4, ID: 7 };   // D` : script/preparer_tiers_lieux.py. Rangée d'un lot :
+- `const LOT = { GEO: 0, LOG: 1, ADR: 2, UNITES: 3, D: 4, ID: 7 };   // D` : Données : data/manifeste.json (arrondissements) et data/arrondissements/<clé>.json, écrits par script/preparer_tiers_lieux.py. Rangée d'un lot :
 - `const LOT = { GEO: 0, LOG: 1, ADR: 2, UNITES: 3, D: 4, ID: 7 };` : D + i et ID + i, i dans l'ordre de TYPES
-- `const M_PAR_MIN = 80, TEMPS_DEFAUT = 10;` : Points d'un type selon la distance : 1 jusqu'à PLEIN m, puis linéaire jusqu'à 0 à ZERO m.
-- `const M_PAR_MIN = 80, TEMPS_DEFAUT = 10;` : ZERO = temps de marche choisi × 80 m/min (10 min par défaut) ; PLEIN = le quart.
+- `const M_PAR_MIN = 80, TEMPS_DEFAUT = 10;` : Points d'un type selon la distance : 1 jusqu'à PLEIN m, puis linéaire jusqu'à 0 à ZERO m. ZERO = temps de marche choisi × 80 m/min (10 min par défaut) ; PLEIN = le quart.
 - `const POIDS = { ruelle: 1, place: 1, parc: 2 };` : Poids dans la note : le parc compte double (décision de Gabriel, 20 novembre 2026)
 - `const CLASSES = [` : Classes du panneau (part des logements)
 - `function decoder(polys) {` : Géométrie compacte (voir code_anneaux du script) → coordonnées [lng, lat]
-- `const ATTENTE = attenteCarte('tiers', 'Calcul de l’accès aux lieux…');` : Chargement d'un arrondissement
-- `const ATTENTE = attenteCarte('tiers', 'Calcul de l’accès aux lieux…');` : Attente : les lots s'allument du rouge au vert autour d'un parc (chargement-cartes.js)
-- `const b = coucheContour.getBounds();` : Lieux de l'arrondissement et des environs (1 km) ; le compteur ne garde que ceux dont le centre
-- `const b = coucheContour.getBounds();` : est dans l'arrondissement (l[3], calculé par le script)
+- `const ATTENTE = attenteCarte('tiers', 'Calcul de l’accès aux lieux…');` : Chargement d'un arrondissement Attente : les lots s'allument du rouge au vert autour d'un parc (chargement-cartes.js)
+- `const b = coucheContour.getBounds();` : Lieux de l'arrondissement et des environs (1 km) ; le compteur ne garde que ceux dont le centre est dans l'arrondissement (l[3], calculé par le script)
 - `function majUrl() {` : Temps de marche : seuils, libellés, couleurs, chiffres ; gardé dans l'adresse (?temps=)
 - `const sidebarToggle = document.getElementById('gfSidebarToggle');` : Panneau latéral (ouvert par défaut sur ordinateur, fermé sur mobile)
 
@@ -216,8 +204,7 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 
 ## `css/site.css`
 
-- `@font-face {` : Système de design partagé par toutes les pages du site. Chaque page ajoute ensuite son propre <style> pour ce qui lui est spécifique.
-- `@font-face {` : POLICE : Inter (variable, 400-700) hébergée localement, licence SIL OFL (fonts/OFL.txt)
+- `@font-face {` : Système de design partagé par toutes les pages du site. Chaque page ajoute ensuite son propre <style> pour ce qui lui est spécifique. POLICE : Inter (variable, 400-700) hébergée localement, licence SIL OFL (fonts/OFL.txt)
 - `--brand-text: #157a46;` : vert assez foncé pour du texte (contraste 5:1)
 - `nav {` : Grille 1fr auto 1fr : accueil à gauche, menu centré, don à droite (barre commune, DESIGN-PAGES.md). Sur mobile, retour en flex.
 - `.nav-home img {` : Marque : photo ronde + nom ; sur mobile, la photo seule (le menu a besoin de la place)
@@ -251,72 +238,42 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 
 ## `donnees/district/js/adresse.js`
 
-- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : Lecture d'une adresse montréalaise collée telle quelle, et recherche dans
-- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : le registre « Adresse ponctuelle » préparé par scripts/preparer_district.py.
-- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : Aucune requête vers un service externe : tout se passe dans le navigateur.
-- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : Formes reconnues (exemples) :
-- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : 4801 rue Saint-Denis · 4801, St-Denis · 3-4801 Saint-Denis (app. 3)
-- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : 4843-45 Saint-Denis (plage) · 201 Laurier E., Montréal (Québec) H2T 3E6
-- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : 61 Rachel Ouest app. 2 · 1234 1ère Avenue · 5000 Sherbrooke St W
-- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : Même règle que normaliser() dans scripts/preparer_district.py.
+- `const ORDINAL = /^(\d+)(?:er|re|ere|eme|ieme|e)$/;` : Lecture d'une adresse montréalaise collée telle quelle, et recherche dans le registre « Adresse ponctuelle » préparé par scripts/preparer_district.py. Aucune requête vers un service externe : tout se passe dans le navigateur. Formes reconnues (exemples) : 4801 rue Saint-Denis · 4801, St-Denis · 3-4801 Saint-Denis (app. 3) 4843-45 Saint-Denis (plage) · 201 Laurier E., Montréal (Québec) H2T 3E6 61 Rachel Ouest app. 2 · 1234 1ère Avenue · 5000 Sherbrooke St W Même règle que normaliser() dans scripts/preparer_district.py.
 - `const GENERIQUES = {` : Mots qui ne font pas partie du nom de la rue (après normalisation).
 - `export function analyser(brut) {` : Extrait le numéro civique (avec ses autres lectures possibles) et le reste.
-- `.replace(/\b(?:appartement|app|apt|unité|unite|unit|bureau|suite|local` : appartement, bureau, local… : retiré avec son numéro
-- `.replace(/\b(?:appartement|app|apt|unité|unite|unit|bureau|suite|local` : (le mot doit finir là : « Appleton » n'est pas « app. leton »)
+- `.replace(/\b(?:appartement|app|apt|unité|unite|unit|bureau|suite|local` : appartement, bureau, local… : retiré avec son numéro (le mot doit finir là : « Appleton » n'est pas « app. leton »)
 - `const debut = texte.match(/^\s*(\d+)\s?[a-z]?\s?(?:[-–]\s?(\d+)[a-z]?)` : Numéro au début : « 4801 », « 4801A », « 4843-45 » (plage), « 3-4801 » (app. 3)
 - `else numeros.push(+a);` : 4843-45 : plage, on garde le premier
 - `const ailleurs = texte.match(/(?:^|[\s,])(\d+)(?=[\s,]|$)/);` : Numéro ailleurs (« rue Saint-Denis 4801 ») : premier nombre qui n'est pas un ordinal.
-- `const sansParticule = (cle) => cle.replace(/^(?:(?:de|du|des|la|le|les` : Nom sans sa particule de tête : dans le registre, « De Lanaudière » a pour clé
-- `const sansParticule = (cle) => cle.replace(/^(?:(?:de|du|des|la|le|les` : « de lanaudiere », mais on écrit souvent « 6800 Lanaudière ».
+- `const sansParticule = (cle) => cle.replace(/^(?:(?:de|du|des|la|le|les` : Nom sans sa particule de tête : dans le registre, « De Lanaudière » a pour clé « de lanaudiere », mais on écrit souvent « 6800 Lanaudière ».
 - `export function construireAlias(rues) {` : Forme sans particule → clés du registre. Construit une fois au chargement.
-- `export function reperer(mots, rues, alias = null) {` : Cherche dans les mots la plus longue suite qui est un nom de rue connu.
-- `export function reperer(mots, rues, alias = null) {` : À longueur égale : la première (la rue suit le numéro, la ville vient après).
-- `export function reperer(mots, rues, alias = null) {` : Un nom écrit sans sa particule (« Lanaudière ») est reconnu s'il ne désigne
+- `export function reperer(mots, rues, alias = null) {` : Cherche dans les mots la plus longue suite qui est un nom de rue connu. À longueur égale : la première (la rue suit le numéro, la ville vient après). Un nom écrit sans sa particule (« Lanaudière ») est reconnu s'il ne désigne
 - `if (morceau.every(libre)) continue;` : « avenue », « est », « montreal » seuls
 - `const orientation = apres.map((m) => ORIENTATIONS[m]).find(Boolean) ??` : L'orientation suit le nom : « Laurier Est », « Sherbrooke St W ».
 - `if (/^\d/.test(specifique) && generique) {` : Rue numérotée : « 1re Avenue », « 10e Rue »
 - `const ECART_MAX = 20;` : même règle que carte-au : numéro voisin du même côté de la rue
-- `export function position(positionsRue, [i, j]) {` : Position [latitude, longitude] d'un résultat, lue dans positions/<x>.json
-- `export function position(positionsRue, [i, j]) {` : (même ordre que les variantes et leurs plages). Entiers écrits par
-- `export function position(positionsRue, [i, j]) {` : scripts/preparer_district.py : longitude = -74 + x / 1e5, latitude = 45 + y / 1e5.
-- `export function chercherNumero(variantes, repere, numeros) {` : variantes : [[générique, lien, orientation, spécifique, [[de, a, zone], …]], …]
-- `export function chercherNumero(variantes, repere, numeros) {` : Une même variante peut exister dans plusieurs secteurs (la « 1re Avenue » de
-- `export function chercherNumero(variantes, repere, numeros) {` : Rosemont, de Lachine, de Verdun…) : on garde un résultat par territoire.
+- `export function position(positionsRue, [i, j]) {` : Position [latitude, longitude] d'un résultat, lue dans positions/<x>.json (même ordre que les variantes et leurs plages). Entiers écrits par scripts/preparer_district.py : longitude = -74 + x / 1e5, latitude = 45 + y / 1e5.
+- `export function chercherNumero(variantes, repere, numeros) {` : variantes : [[générique, lien, orientation, spécifique, [[de, a, zone], …]], …] Une même variante peut exister dans plusieurs secteurs (la « 1re Avenue » de Rosemont, de Lachine, de Verdun…) : on garde un résultat par territoire.
 - `return gardees.length ? gardees : liste;` : indication ignorée si elle n'existe pas
 - `const parZone = new Map();` : zone → indice de la première plage qui contient le numéro
 - `const n = numeros[0];` : Numéro absent du registre : le plus proche du même côté de la rue.
 - `const parZone = new Map();` : zone → voisin le plus proche
 - `export function etendue(variantes) {` : Plus petit et plus grand numéro de la rue, pour aider à corriger une faute.
-- `function distance(a, b, max) {` : Distance d'édition (insertion, suppression, substitution, inversion de deux
-- `function distance(a, b, max) {` : lettres voisines), arrêtée dès qu'elle dépasse max.
-- `export function proposer(saisie, rues, max = 8) {` : Propositions de rues pour la saisie en cours (menu de suggestions) et pour
-- `export function proposer(saisie, rues, max = 8) {` : corriger une rue introuvable. Renvoie le numéro tel qu'écrit, le générique
-- `export function proposer(saisie, rues, max = 8) {` : et l'orientation saisis, et les rues classées (meilleure d'abord) :
-- `export function proposer(saisie, rues, max = 8) {` : 0 nom exact (avec ou sans particule) · 1 nom qui commence par la saisie ·
-- `export function proposer(saisie, rues, max = 8) {` : 2 chaque mot saisi commence un mot du nom · 3 et plus : faute de frappe.
+- `function distance(a, b, max) {` : Distance d'édition (insertion, suppression, substitution, inversion de deux lettres voisines), arrêtée dès qu'elle dépasse max.
+- `export function proposer(saisie, rues, max = 8) {` : Propositions de rues pour la saisie en cours (menu de suggestions) et pour corriger une rue introuvable. Renvoie le numéro tel qu'écrit, le générique et l'orientation saisis, et les rues classées (meilleure d'abord) : 0 nom exact (avec ou sans particule) · 1 nom qui commence par la saisie · 2 chaque mot saisi commence un mot du nom · 3 et plus : faute de frappe.
 - `while (motsRue.length > 1 && motsRue.at(-1) === "saint") motsRue.pop()` : « Sherbrooke St W » : « st » (lu « saint ») après le nom veut dire « street ».
 - `export function reecrire(proposition, rue) {` : Saisie réécrite avec la rue choisie : « 6800 lanaudière e » → « 6800 De Lanaudière Est ».
 - `const nom = /^\d/.test(rue.nom) && generique` : Rue numérotée : « 1re Avenue », comme libelleRue()
-- `export function suggerer(mots, rues, max = 6) {` : Suggestions de rues quand le nom n'est pas trouvé : celles dont un mot
-- `export function suggerer(mots, rues, max = 6) {` : commence comme le mot le plus long de la saisie, moins ses 3 dernières
-- `export function suggerer(mots, rues, max = 6) {` : lettres (« Sherbroke » → « sherbr » → Sherbrooke).
+- `export function suggerer(mots, rues, max = 6) {` : Suggestions de rues quand le nom n'est pas trouvé : celles dont un mot commence comme le mot le plus long de la saisie, moins ses 3 dernières lettres (« Sherbroke » → « sherbr » → Sherbrooke).
 
 ## `donnees/district/js/district.js`
 
-- `import { analyser, reperer, chercherNumero, etendue, suggerer, fichier` : Outil « Trouver le district » : adresse collée → district, arrondissement, élu·es.
-- `import { analyser, reperer, chercherNumero, etendue, suggerer, fichier` : Données préparées par scripts/preparer_district.py (data/district/).
-- `import { analyser, reperer, chercherNumero, etendue, suggerer, fichier` : Tout le texte affiché passe par textContent.
-- `import { analyser, reperer, chercherNumero, etendue, suggerer, fichier` : pas de ?v= : le hook ne le met pas à jour ; Cloudflare revalide chaque fichier (ETag)
+- `import { analyser, reperer, chercherNumero, etendue, suggerer, fichier` : Outil « Trouver le district » : adresse collée → district, arrondissement, élu·es. Données préparées par scripts/preparer_district.py (data/district/). Tout le texte affiché passe par textContent. pas de ?v= : le hook ne le met pas à jour ; Cloudflare revalide chaque fichier (ETag)
 - `let rues = null;` : Map : nom de rue normalisé → nom affiché
 - `let alias = null;` : nom sans particule (« lanaudiere ») → clés du registre
 - `const fichiers = new Map();` : lettre → promesse du fichier de rues
 - `p.catch(() => fichiers.delete(lettre));` : réessayer à la prochaine recherche
-- `let carteActive = null;` : Petite carte à droite du résultat : épingle sur le bâtiment, pour valider
-- `let carteActive = null;` : d'un coup d'œil. Le résultat s'affiche d'abord ; la carte (composant commun
-- `let carteActive = null;` : vendor/carte/ : API de Leaflet dessinée par MapLibre) et les positions
-- `let carteActive = null;` : (positions/<x>.json) se chargent ensuite. Seul le fond de carte vient
-- `let carteActive = null;` : d'OpenFreeMap (voir /confidentialite/). Sur gabfortin.com, le composant
-- `let carteActive = null;` : est celui des cartes : cartes/vendor/carte/.
+- `let carteActive = null;` : Petite carte à droite du résultat : épingle sur le bâtiment, pour valider d'un coup d'œil. Le résultat s'affiche d'abord ; la carte (composant commun vendor/carte/ : API de Leaflet dessinée par MapLibre) et les positions (positions/<x>.json) se chargent ensuite. Seul le fond de carte vient d'OpenFreeMap (voir /confidentialite/). Sur gabfortin.com, le composant est celui des cartes : cartes/vendor/carte/.
 - `const positions = new Map();` : lettre → promesse du fichier de positions
 - `const charger = (n) => new Promise((ok, echec) => {` : Feuilles de style et scripts du composant de carte : MapLibre d'abord, puis carte.js (qui crée L)
 - `monterCarte(conteneur, resultats).catch(() => conteneur.remove());` : sans carte, le résultat reste complet
@@ -324,19 +281,13 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 - `for (const p of points) {` : Fond OpenFreeMap (données OpenStreetMap), posé par le composant ; crédit affiché par le composant
 - `const haut = (...infos) => el("div", { class: "resultat-haut" }, el("d` : Adresse et territoire à gauche, carte à droite.
 - `const pourTout = arrondissement.elus.filter((e) => !e.fonction.startsW` : Conseiller·ère de la Ville élu·e pour tout l'arrondissement (Anjou, Lachine…)
-- `let numeroRecherche = 0;` : Radar sur un plan de rues : faisceau, adresses qui s'allument, épingle qui
-- `let numeroRecherche = 0;` : tombe. Décoratif (aria-hidden) ; le lecteur d'écran entend « Recherche… ».
-- `if (!repere) {` : Rue introuvable telle quelle : on prend la meilleure proposition (faute
-- `if (!repere) {` : de frappe, nom incomplet) et on le dit.
-- `montrer(chargement(champ.value.trim()));` : Animation pendant le chargement. Si le fichier est déjà là, le résultat
-- `montrer(chargement(champ.value.trim()));` : la remplace avant le prochain affichage : elle ne clignote pas.
+- `let numeroRecherche = 0;` : Radar sur un plan de rues : faisceau, adresses qui s'allument, épingle qui tombe. Décoratif (aria-hidden) ; le lecteur d'écran entend « Recherche… ».
+- `if (!repere) {` : Rue introuvable telle quelle : on prend la meilleure proposition (faute de frappe, nom incomplet) et on le dit.
+- `montrer(chargement(champ.value.trim()));` : Animation pendant le chargement. Si le fichier est déjà là, le résultat la remplace avant le prochain affichage : elle ne clignote pas.
 - `if (recherche !== numeroRecherche) return;` : une autre recherche a été lancée
 - `for (const r of resultats) r.cle = repere.cle;` : pour retrouver la position
-- `const parZone = new Map();` : Regrouper par territoire : « 100 Notre-Dame Est » et « Ouest » dans le
-- `const parZone = new Map();` : même district donnent une seule réponse.
-- `const liste = document.getElementById("suggestions");` : Dès que la saisie contient un chiffre et une lettre : rues proposées.
-- `const liste = document.getElementById("suggestions");` : Flèches pour choisir, Entrée prend la rue en surbrillance (sinon la
-- `const liste = document.getElementById("suggestions");` : première) et lance la recherche, Échap ferme.
+- `const parZone = new Map();` : Regrouper par territoire : « 100 Notre-Dame Est » et « Ouest » dans le même district donnent une seule réponse.
+- `const liste = document.getElementById("suggestions");` : Dès que la saisie contient un chiffre et une lettre : rues proposées. Flèches pour choisir, Entrée prend la rue en surbrillance (sinon la première) et lance la recherche, Échap ferme.
 - `e.preventDefault();` : garder le focus dans le champ
 - `if (collage) { collage = false; return; }` : un collage lance la recherche directement
 - `const date = new Date(${meta.donneesMisesAJour}T12:00:00).toLocaleDa` : Midi : une date seule serait lue en UTC et reculerait d'un jour à Montréal.
@@ -410,14 +361,14 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 ## `donnees/transit-plateau/js/transit.js`
 
 - `(function () {` : Copie publique, sans carte, de la page « Transit » de securite-plateau (transit.html) : résultats de scripts/estimer_transit.py (data/resultats.json). Rien n'est recalculé ici. La section « Interprétation » et la carte des débits sont volontairement absentes de cette copie.
-- `function rendreMotorisation(M) {` : Motorisation des ménages (data/motorisation.json, recopié des fiches de l'ARTM).
-- `function rendreMotorisation(M) {` : Seul calcul : le total des 4 secteurs (sommes ; part sans auto pondérée par les ménages).
+- `function rendreMotorisation(M) {` : Motorisation des ménages (data/motorisation.json, recopié des fiches de l'ARTM). Seul calcul : le total des 4 secteurs (sommes ; part sans auto pondérée par les ménages).
 - `function rendreOD(R) {` : Origines et destinations par région d'analyse de l'ARTM (resultats.json, repartition ; calcul dans le script).
 - `function rendreVerif(V, R) {` : Fenêtre « Vérification du 82 % » : data/verification.json (scripts/verifier_transit.py, refait à part).
 - `const overlay = document.getElementById('gfInfoOverlay');` : Fenêtre « Méthode », panneau
 
 ## `index.html`
 
+- `<a href="https://mestaxes.com/" class="featured-main">` : mestaxes.com en vedette à la place de l'avenue du Parc (7 décembre 2026) ; image : l'image de partage du site (og-image-2027-v2.png), entière (`contain`) sur son jaune : en `cover`, son texte était coupé à gauche.
 - `<script data-goatcounter="https://gabfortin.goatcounter.com/count" asy` : Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle)
 - `<section class="section" id="derniers-articles">` : DERNIERS ARTICLES : les 3 plus récents de articles/index.html, sans celui à la une (voir CONTENU.md)
 - `<rect x="1"  y="10" width="42" height="48" rx="9" fill="#50a0c1"/>` : cabine conducteur (avant gauche)
@@ -426,13 +377,10 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 - `<line x1="58" y1="18" x2="70" y2="3"  stroke="#555" stroke-width="1.5"` : pantographe (wagon 1, touche le fil de caténaire du viaduc)
 - `<rect x="112" y="18" width="3" height="54" fill="#005C2E"/>` : séparateurs wagons (3 séparateurs pour 4 wagons)
 - `.reel-card::after {` : Reels : le titre est déjà écrit sur la vignette Instagram ; le texte reste pour les lecteurs d'écran
-- `(function () {` : Easter egg: Métro STM (touche M)
-- `(function () {` : Easter egg: REM (touche R)
+- `(function () {` : Easter egg: Métro STM (touche M) Easter egg: REM (touche R)
 - `const viaductEl = document.createElement('div');` : Viaduc (plein écran, statique)
 - `const trainEl = document.createElement('div');` : Train (glisse de droite à gauche sur le viaduc)
-- `if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && ` : Apparition des sections : rien n'est caché par défaut (robots, aperçus de lien, impression,
-- `if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && ` : captures pleine page voient tout). Une section encore sous l'écran au chargement s'anime
-- `if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && ` : quand elle y entre ; pas d'animation si l'appareil demande moins de mouvement.
+- `if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && ` : Apparition des sections : rien n'est caché par défaut (robots, aperçus de lien, impression, captures pleine page voient tout). Une section encore sous l'écran au chargement s'anime quand elle y entre ; pas d'animation si l'appareil demande moins de mouvement.
 - `document.querySelectorAll('a[href^="#"]').forEach(anchor => {` : Smooth scroll for anchor links
 
 ## `parcours/index.html`
@@ -541,3 +489,227 @@ Mobile : zoom au doigt, et le résumé occupe le bas de l                       
 
 /* ---------- Mobile ----------
 ```
+
+# Scripts, tests et automatisation
+
+Ancien texte d'en-tête de chaque fichier, puis les repères rattachés à une fonction
+ou à une ligne de code.
+
+## `.gitignore`
+
+- `cartes/*/script/sources/` : Sources brutes des cartes (volumineuses, retéléchargées par les scripts)
+
+## `cartes/collisions-reseau-arteriel/script/preparer_collisions.py`
+
+- `RAYON_NOM = 30` : m : tronçon du même nom préféré dans ce rayon
+- `RAYON_MAX = 60` : m : au-delà, collision non rattachée
+- `RAYON_ARRONDISSEMENT = 500` : m : pour placer une collision non rattachée
+- `GRAVITES = [` : Libellés de GRAVITE, du plus grave au moins grave (valeurs exactes de la source)
+- `NON_RATTACHEE = -3` : aucun tronçon à RAYON_MAX m ou moins
+- `LAT0 = 45.55` : Projection locale en mètres (équirectangulaire autour de Montréal : erreur négligeable à 60 m)
+- `GENERIQUES = {` : Normalisation des noms de rue ---------- RUE_ACCDN : « ST DENIS », « BD LACORDAIRE », « N-D E », « DES GDES PRAIRIES » tronçons  : « Saint-Denis », « Lacordaire », « Notre-Dame », « Grandes-Prairies »
+- `cles_nom()` : Deux clés comparables (avec et sans articles), lettres collées.
+- `troncons = []` : [coords, classe, artere, nom, [slugs]]
+- `voisins()` : [(index du tronçon, distance en m)] à `rayon` m ou moins, du plus proche au plus loin.
+- `lire_collisions()` : Une collision par ligne dans le GeoJSON de la Ville : lecture en continu.
+- `km_tous = collections.Counter()` : Kilomètres de rues par classe (tronçons dédoublonnés pour « Tous »)
+
+## `cartes/elections-2025/script/genmap3.py`
+
+```text
+genmap3.py
+
+Prépare les données des cartes des élections municipales de Montréal 2025
+(ParSectionDeVote.html et ParDistrict.html) à partir des résultats officiels.
+
+Les pages HTML ne contiennent aucune donnée : elles chargent, avec fetch(),
+seulement les fichiers de ../data/ dont elles ont besoin (architecture des
+« cartes lourdes », voir ~/Developer/MAP-DESIGN-SYSTEM.md) :
+
+  data/manifeste.json          liste des groupes (arrondissements) et de leurs fichiers
+  data/postes.json             libellé de chaque poste (clé « <arrondissement>.<poste> »)
+  data/districts.json          contours des 58 districts électoraux
+  data/metro.json              tracé du métro (calque optionnel)
+  data/gagnants-districts.json gagnant de la mairie de Montréal par district (ParDistrict)
+  data/resultats/<groupe>.json résultats de chaque section pour les postes du groupe
+  data/sections/<groupe>.json  polygones des sections de vote de l'arrondissement
+  img/gabriel.jpg, img/nicolas.jpg  photos du bandeau de crédits (84 px)
+
+Groupe « 0 » : mairie de Montréal (toutes les sections). Les autres groupes
+sont les arrondissements (code avant le point dans la clé du poste).
+
+Les valeurs sont celles du CSV, sans modification. Seule transformation : les
+coordonnées des polygones sont arrondies à 6 décimales (environ 11 cm), comme
+dans cartes/reseau-arteriel, et le JSON est écrit sans espaces.
+
+Dépendances : pandas, Pillow (photos du bandeau)
+Usage : cd script && python3 genmap3.py
+```
+
+- `CSV_PATH = Path("../resultats-detailles-2025.csv")` : Configuration des chemins
+- `normalize_str()` : Normalise une chaîne en : - convertissant en str - retirant les caractères de contrôle parasites - normalisant les accents (NFC)
+- `s = s.replace("\ufeff", "").replace("\xa0", " ")` : retirer BOM et espaces insécables fréquents
+- `s = unicodedata.normalize("NFC", s)` : normalisation unicode (accents, etc.)
+- `def build_results_index(csv_path: Path) -> Dict[str, Dict[str, Dict[st` : Construction des données à partir du CSV de résultats
+- `build_results_index()` : Construit RESULTS_INDEX[poste_code][code_section] = infos pour les popups et la couleur. - poste_code : PosteNorm (ex. "0.00", "1.00", "1.10", etc.) - code_section : "DDD-SSS" pour matcher CODE_SECTION du GeoJSON des sections (ex. "011-037")
+- `df["PosteNorm"] = df["Poste"].astype(str).str.replace(",", ".", regex=` : Normaliser Poste (0,00 -> 0.00)
+- `df["ElectoralDistrictID"] = pd.to_numeric(df["ElectoralDistrictID"], e` : Codes de district/section au format 'DDD-SSS' pour matcher CODE_SECTION du GeoJSON
+- `df["Votes"] = pd.to_numeric(df["Votes"], errors="coerce").fillna(0)` : S'assurer que Votes et totaux sont numériques
+- `group_cols = ["PosteNorm", "SectionCode"]` : Grouper par poste et section
+- `total_for_pct: Optional[float] = None` : Base de pourcentage : privilégier les votes valides, sinon total
+- `district_id = int(grp["ElectoralDistrictID"].iloc[0])` : Pour affichage dans le popup
+- `def load_poste_labels(postes_csv: Path, poste_codes: Dict[str, Any]) -` : Chargement des noms de postes
+- `load_poste_labels()` : Charge postes.csv et retourne un mapping: poste_code_norm (ex. "0.00", "1.10") -> label pour le dropdown. Format d'une entrée dans le dropdown : "<type> <poste>" Hypothèse sur postes.csv : - colonne "no" : numéro de poste (float ex. 0.0, 1.0, 1.1, etc.) - colonne "type" : type de poste ("Maire d'arrondissement", "Conseiller de ville", etc.) - colonne "poste" : libellé du poste (ex. "Jeanne-Mance") On corrige les accents et bizarreries via normalize_str().
+- `code = f"{f:.2f}"` : 1.1 → "1.10", 1.0 → "1.00", etc.
+- `final_labels: Dict[str, str] = {}` : S'assurer qu'on a un label pour tous les codes de RESULTS_INDEX
+- `final_labels[code] = code` : fallback: le code lui-même
+- `def build_district_winners(csv_path: Path) -> Dict[str, Dict[str, Any]` : Gagnant de la mairie de Montréal par district (ParDistrict.html)
+- `build_district_winners()` : Additionne les votes du poste 0,00 (mairie de Montréal) par district et retient le candidat qui en a le plus. S'arrête en cas d'égalité.
+- `def arrondir(valeur: Any) -> Any:` : Écriture des fichiers de données
+- `arrondir()` : Arrondit les coordonnées (nombres réels) à 6 décimales, récursivement.
+- `alleger()` : Copie d'une FeatureCollection, propriétés intactes, coordonnées arrondies.
+- `repartir_sections()` : Range chaque section de vote dans l'arrondissement (groupe) dont les postes en donnent les résultats. Une section sans résultat d'arrondissement suit les autres sections de son district.
+- `shutil.rmtree(DOSSIER_DONNEES)` : repartir de zéro : pas de fichier orphelin
+
+## `cartes/reseau-arteriel/script/extract_data.py`
+
+```text
+Extrait le GeoJSON embarqué dans reseau-arteriel.html (sortie Folium) et
+produit un fichier JSON compact par arrondissement, pour un chargement
+paresseux (fetch) depuis la carte reconstruite.
+
+Chaque segment de rue est encodé comme un tableau compact plutot qu'un objet
+GeoJSON complet, pour minimiser la taille des fichiers :
+
+    [ [[lng, lat], ...], classe, artere, "Nom de la voie" ]
+
+Un segment est inclus dans le fichier d'un arrondissement si celui-ci
+correspond a ARRONDISSEMENT_O_D ou ARRONDISSEMENT_O_G (les rues limitrophes
+apparaissent donc des deux cotes).
+
+Usage:
+    python3 extract_data.py
+```
+
+## `cartes/tiers-lieux/script/preparer_tiers_lieux.py`
+
+```text
+Accès aux tiers lieux : distance à pied de chaque lot résidentiel de la Ville de Montréal
+à la ruelle verte, à la place publique et au parc les plus proches. Écrit ../data/.
+
+Sources (données ouvertes de la Ville de Montréal, CC BY 4.0), dans script/sources/ (non
+versionné ; `--telecharger` les récupère) :
+  - Unités d'évaluation foncière (extrait géographique) : les lots et leur nombre de logements ;
+  - Ruelles vertes ;
+  - Grands parcs, parcs d'arrondissements et espaces publics : parcs et places publiques ;
+  - Géobase - réseau routier : le réseau de rues où l'on marche ;
+  - Limites administratives de l'agglomération : les 19 arrondissements.
+
+Règles (décisions de Gabriel, 20 novembre 2026 ; détails dans ../NOTES.md) :
+  - Lots : unités de la Ville de Montréal (MUNICIPALITE « 50 ») qui ont au moins un logement.
+    Les unités d'un même lot (copropriétés) ont la même géométrie : elles forment un seul lot,
+    dont les logements s'additionnent. Arrondissement : NO_ARROND_ILE_CUM (= CODEMAMH des limites).
+  - Parcs : TYPO1 « Grand parc », et TYPO1 « Parc d'arrondissement » avec TYPO2 « Parc de
+    quartier », « Parc de voisinage », « Parc linéaire » ou « Square ». Places publiques : TYPO2
+    « Place publique ». Ruelles vertes : toutes.
+  - Marche : tronçons de la Géobase de CLASSE 0 à 7 (sans les autoroutes, 8, ni les rues
+    projetées, 9), dans les deux sens. Un lieu est atteint par tout tronçon qui passe à moins de
+    ACCES m de son contour (ou le traverse) ; la distance compte le bout de tronçon et l'écart.
+  - Distance d'un lot : du centre du lot au tronçon le plus proche, puis par les rues jusqu'au lieu.
+    Un lot qui touche le lieu (moins de CONTACT m, ex. cour sur une ruelle verte) prend la distance
+    à vol d'oiseau de son centre au lieu, si elle est plus courte.
+  - Au-delà de MAX m, la distance n'est pas écrite (null).
+La note de couleur (points par type, de 100 à 400 m) est calculée dans la page, à partir de ces
+distances, pour que les cases à cocher fonctionnent sans recharger.
+
+Transformations : coordonnées arrondies à 6 décimales et écrites en entiers relatifs
+(millionièmes de degré, voir code_anneaux), JSON sans espaces, distances en mètres entiers. Le script vide data/ avant d'écrire et s'arrête s'il ne peut pas rattacher un lot.
+
+    python3 script/preparer_tiers_lieux.py [--telecharger]
+```
+
+- `ACCES = 30.0` : m : un tronçon à moins de 30 m du contour d'un lieu y donne accès
+- `CONTACT = 10.0` : m : lot qui touche le lieu
+- `MAX = 2000` : m : au-delà, distance non écrite
+- `SNAP = 300.0` : m : distance maximale du centre d'un lot au réseau
+- `CELLULE = 100.0` : m : maille des index spatiaux
+- `dates_sources()` : Date de mise à jour de chaque jeu (API du portail) ; vide si hors ligne.
+- `LON0, LAT0 = -73.6, 45.55` : Géométrie (mètres, projection locale équirectangulaire autour de Montréal)
+- `dist_point_seg()` : Distance du point au segment, et position t (0..1) du point le plus proche sur le segment.
+- `dedans()` : Point dans un polygone (pair-impair sur tous les anneaux : trous compris).
+- `polygones()` : Liste de polygones, chacun liste d'anneaux en coordonnées géographiques.
+- `centre()` : Centroïde d'un anneau (aire), en mètres.
+- `distance_point()` : Distance du point au lieu (0 dedans) ; None si plus loin que rayon.
+- `plus_proche()` : (écart, position le long du tronçon) du point le plus proche.
+- `acces()` : Tronçons qui donnent accès au lieu : [(tronçon, position, écart)].
+- `_, tt = dist_point_seg((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, p[0], p[1` : position du croisement : point de (p,q) le plus proche du milieu de (a,c), approché
+- `dijkstra()` : departs : {nœud: (distance, id du lieu)} ; rend (dist, lieu) par nœud, jusqu'à MAX + SNAP.
+- `meilleur = None` : centre : celui du plus grand anneau extérieur
+- `code_anneaux()` : Géométrie compacte : par polygone, par anneau, entiers en millionièmes de degré [x0, y0, dx1, dy1, …] (mêmes 6 décimales, seulement écrites autrement ; la page refait les coordonnées). Les points répétés de suite sont retirés.
+- `D, L, seeds_troncon, lieux_idx = {}, {}, {}, {}` : Accès aux lieux, puis distances par les rues
+- `if os.path.isdir(DATA):` : data/ vidé avant d'écrire
+- `pts = [proj(*pt[:2]) for poly in a["geo"] for ring in poly for pt in r` : lieux à montrer : ceux qui touchent l'arrondissement élargi de 1 km
+- `(cx, cy), _ = max((centre(poly[0]) for poly in lieu.geo), key=lambda c` : 1 si le centre du lieu est dans l'arrondissement (compteur du panneau), 0 s'il est aux environs
+- `"lots": [[code_anneaux(l["polys"]), l["log"], l["adr"], l["n"]] + [l["` : lieu : [id, nom, polygones, dans l'arrondissement (1/0)] lot : [polygones, logements, adresse, unités, d_ruelle, d_place, d_parc, id_ruelle, id_place, id_parc]
+
+## `cartes/tiers-lieux/script/verifier_tiers_lieux.py`
+
+```text
+Vérifie data/ contre les sources (à lancer après preparer_tiers_lieux.py) :
+
+  1. Recombine les fichiers des arrondissements : nombre de lots, de logements et d'unités par
+     arrondissement = sources (unités de la Ville avec au moins un logement), géométries = sources
+     arrondies à 6 décimales, aucun lot en double.
+  2. Distances : une distance à pied ne peut pas être plus courte que la distance en ligne droite
+     du centre du lot au lieu nommé, moins la marge d'accès (30 m). Compte les écarts.
+  3. Lieux nommés : chaque identifiant de lieu d'un lot existe dans le fichier de l'arrondissement.
+
+Code de sortie 1 s'il y a un écart.
+```
+
+- `cle_source()` : Même clé que decoder() : entiers en millionièmes, points répétés de suite retirés.
+- `src = defaultdict(lambda: {"log": 0, "unites": 0, "cles": {}})` : Sources : lots et logements par arrondissement
+- `cle = json.dumps(decoder(l[0]))` : tuples écrits en listes : même forme que cle_source()
+
+## `donnees/transit-plateau/scripts/compter_saaq.py`
+
+```text
+Lit un CSV SAAQ « Véhicules en circulation » sur l'entrée standard ; compte par (CLAS, REG_ADM),
+et par CLAS pour la ville de Montréal (CG_FIXE 66023). Écrit un JSON.
+```
+
+## `donnees/transit-plateau/scripts/preparer_saaq.py`
+
+```text
+Écrit data/saaq.json : autos de promenade (CLAS = PAU, « automobile ou camion léger » des particuliers)
+autorisées à circuler au 31 décembre, au Québec et dans la région administrative de Montréal (06, l'île).
+
+Étape 1 (longue, ~10 Go lus en continu, rien n'est gardé sur le disque) :
+  for an in 2011 ... 2022; do
+    curl -s https://dq-prd-bucket1.s3.ca-central-1.amazonaws.com/saaq/Vehicule_En_Circulation_$an.csv       | python3 scripts/compter_saaq.py $an scripts/saaq/c$an.json
+  done
+Étape 2 : python3 scripts/preparer_saaq.py
+
+Source : SAAQ, « Véhicules en circulation », Données Québec (CC-BY 4.0).
+Les autres régions ne sont pas publiées ici : la Montérégie perd ~97 000 autos en 2021 (limites des régions modifiées).
+```
+
+- `DERNIERE_ANNEE = 2021` : choix éditorial : 2022 exclue de la page (fichier compté, mais pas publié)
+- `assert list(d['AN']) == [d['an']], f` : une seule année par fichier
+
+## `scripts/favicon.py`
+
+```text
+Génère les icônes d'onglet du site (photo en cercle) à partir de img/Gabriel Fortin.png.
+
+Usage, depuis la racine du site (nécessite Pillow) :
+    python3 scripts/favicon.py
+
+Produit : favicon.ico (16/32/48), favicon-48.png, favicon-192.png (cercle sur fond
+transparent) et apple-touch-icon.png (180 px, carré plein : iOS arrondit les coins
+lui-même et remplace la transparence par du noir).
+favicon-96.png (logo de la barre de navigation, flux RSS) n'est pas touché.
+```
+
+- `CENTRE_X, CENTRE_Y, COTE = 375, 375, 540` : Carré centré sur le visage, en pixels de l'image source (742 × 860).
+- `cercle()` : Photo en cercle, bord adouci (masque dessiné 4× plus grand puis réduit).
