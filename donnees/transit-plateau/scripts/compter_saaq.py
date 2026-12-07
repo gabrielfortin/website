@@ -1,5 +1,3 @@
-"""Lit un CSV SAAQ « Véhicules en circulation » sur l'entrée standard ; compte par (CLAS, REG_ADM),
-et par CLAS pour la ville de Montréal (CG_FIXE 66023). Écrit un JSON."""
 import csv, sys, io, json, collections
 an = sys.argv[1]
 f = io.TextIOWrapper(sys.stdin.buffer, encoding='utf-8-sig', newline='')

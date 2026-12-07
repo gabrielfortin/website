@@ -1,34 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-genmap3.py
-
-Prépare les données des cartes des élections municipales de Montréal 2025
-(ParSectionDeVote.html et ParDistrict.html) à partir des résultats officiels.
-
-Les pages HTML ne contiennent aucune donnée : elles chargent, avec fetch(),
-seulement les fichiers de ../data/ dont elles ont besoin (architecture des
-« cartes lourdes », voir ~/Developer/MAP-DESIGN-SYSTEM.md) :
-
-  data/manifeste.json          liste des groupes (arrondissements) et de leurs fichiers
-  data/postes.json             libellé de chaque poste (clé « <arrondissement>.<poste> »)
-  data/districts.json          contours des 58 districts électoraux
-  data/metro.json              tracé du métro (calque optionnel)
-  data/gagnants-districts.json gagnant de la mairie de Montréal par district (ParDistrict)
-  data/resultats/<groupe>.json résultats de chaque section pour les postes du groupe
-  data/sections/<groupe>.json  polygones des sections de vote de l'arrondissement
-  img/gabriel.jpg, img/nicolas.jpg  photos du bandeau de crédits (84 px)
-
-Groupe « 0 » : mairie de Montréal (toutes les sections). Les autres groupes
-sont les arrondissements (code avant le point dans la clé du poste).
-
-Les valeurs sont celles du CSV, sans modification. Seule transformation : les
-coordonnées des polygones sont arrondies à 6 décimales (environ 11 cm), comme
-dans cartes/reseau-arteriel, et le JSON est écrit sans espaces.
-
-Dépendances : pandas, Pillow (photos du bandeau)
-Usage : cd script && python3 genmap3.py
-"""
 
 import json
 import shutil
@@ -38,8 +9,6 @@ from typing import Optional, Dict, Any
 
 import pandas as pd
 
-
-# --- Configuration des chemins ---
 
 CSV_PATH = Path("../resultats-detailles-2025.csv")
 POSTES_CSV_PATH = Path("postes.csv")
@@ -53,53 +22,31 @@ DOSSIER_DONNEES = Path("../data")
 DOSSIER_IMG = Path("../img")
 
 PHOTOS_BANDEAU = {"gabriel.jpg": Path("img/Gabriel.JPG"), "nicolas.jpg": Path("img/nicolas.png")}
-TAILLE_PHOTO = 84  # 3 × les 28 px affichés
+TAILLE_PHOTO = 84
 
-
-# --- Utilitaires ---
 
 
 def normalize_str(value: Any) -> str:
-    """
-    Normalise une chaîne en :
-    - convertissant en str
-    - retirant les caractères de contrôle parasites
-    - normalisant les accents (NFC)
-    """
     if value is None or (isinstance(value, float) and pd.isna(value)):
         return ""
     s = str(value)
-    # retirer BOM et espaces insécables fréquents
     s = s.replace("\ufeff", "").replace("\xa0", " ")
     s = s.strip()
-    # normalisation unicode (accents, etc.)
     s = unicodedata.normalize("NFC", s)
     return s
 
 
-# --- Construction des données à partir du CSV de résultats ---
-
 
 def build_results_index(csv_path: Path) -> Dict[str, Dict[str, Dict[str, Any]]]:
-    """
-    Construit RESULTS_INDEX[poste_code][code_section] = infos pour les popups et la couleur.
-
-    - poste_code : PosteNorm (ex. "0.00", "1.00", "1.10", etc.)
-    - code_section : "DDD-SSS" pour matcher CODE_SECTION du GeoJSON des sections
-      (ex. "011-037")
-    """
     df = pd.read_csv(csv_path, encoding="utf-8")
 
-    # Normaliser Poste (0,00 -> 0.00)
     df["PosteNorm"] = df["Poste"].astype(str).str.replace(",", ".", regex=False)
 
-    # Codes de district/section au format 'DDD-SSS' pour matcher CODE_SECTION du GeoJSON
     df["ElectoralDistrictID"] = pd.to_numeric(df["ElectoralDistrictID"], errors="coerce").astype(int)
     df["DistCode"] = df["ElectoralDistrictID"].astype(str).str.zfill(3)
     df["BureauStr"] = df["Bureau"].astype(str).str.zfill(3)
     df["SectionCode"] = df["DistCode"] + "-" + df["BureauStr"]
 
-    # S'assurer que Votes et totaux sont numériques
     df["Votes"] = pd.to_numeric(df["Votes"], errors="coerce").fillna(0)
 
     for col in ["TotalValidVotes", "TotalRejectedVotes", "TotalVotes"]:
@@ -108,19 +55,16 @@ def build_results_index(csv_path: Path) -> Dict[str, Dict[str, Dict[str, Any]]]:
 
     results_index: Dict[str, Dict[str, Dict[str, Any]]] = {}
 
-    # Grouper par poste et section
     group_cols = ["PosteNorm", "SectionCode"]
     for (poste, sec_code), grp in df.groupby(group_cols):
         section_key = sec_code
 
-        # gagnant
         winner_row = grp.sort_values("Votes", ascending=False).iloc[0]
 
         total_valid = grp["TotalValidVotes"].max() if "TotalValidVotes" in grp.columns else None
         total_rejected = grp["TotalRejectedVotes"].max() if "TotalRejectedVotes" in grp.columns else None
         total_votes = grp["TotalVotes"].max() if "TotalVotes" in grp.columns else None
 
-        # Base de pourcentage : privilégier les votes valides, sinon total
         total_for_pct: Optional[float] = None
         if total_valid is not None and not pd.isna(total_valid) and float(total_valid) > 0:
             total_for_pct = float(total_valid)
@@ -142,7 +86,6 @@ def build_results_index(csv_path: Path) -> Dict[str, Dict[str, Dict[str, Any]]]:
                 }
             )
 
-        # Pour affichage dans le popup
         district_id = int(grp["ElectoralDistrictID"].iloc[0])
         bureau = str(grp["Bureau"].iloc[0])
 
@@ -162,23 +105,8 @@ def build_results_index(csv_path: Path) -> Dict[str, Dict[str, Dict[str, Any]]]:
     return results_index
 
 
-# --- Chargement des noms de postes ---
-
 
 def load_poste_labels(postes_csv: Path, poste_codes: Dict[str, Any]) -> Dict[str, str]:
-    """
-    Charge postes.csv et retourne un mapping:
-      poste_code_norm (ex. "0.00", "1.10") -> label pour le dropdown.
-
-    Format d'une entrée dans le dropdown :
-      "<type> <poste>"
-
-    Hypothèse sur postes.csv :
-      - colonne "no" : numéro de poste (float ex. 0.0, 1.0, 1.1, etc.)
-      - colonne "type" : type de poste ("Maire d'arrondissement", "Conseiller de ville", etc.)
-      - colonne "poste" : libellé du poste (ex. "Jeanne-Mance")
-    On corrige les accents et bizarreries via normalize_str().
-    """
     if not postes_csv.exists():
         print(f"⚠️  postes.csv introuvable: {postes_csv} — les codes seront utilisés tels quels.")
         return {code: code for code in poste_codes.keys()}
@@ -194,7 +122,7 @@ def load_poste_labels(postes_csv: Path, poste_codes: Dict[str, Any]) -> Dict[str
             f = float(no_val)
         except Exception:
             continue
-        code = f"{f:.2f}"  # 1.1 → "1.10", 1.0 → "1.00", etc.
+        code = f"{f:.2f}"
 
         type_str = normalize_str(row.get("type", ""))
         poste_name = normalize_str(row.get("poste", ""))
@@ -210,24 +138,18 @@ def load_poste_labels(postes_csv: Path, poste_codes: Dict[str, Any]) -> Dict[str
 
         labels_raw[code] = label
 
-    # S'assurer qu'on a un label pour tous les codes de RESULTS_INDEX
     final_labels: Dict[str, str] = {}
     for code in poste_codes.keys():
         if code in labels_raw:
             final_labels[code] = labels_raw[code]
         else:
-            # fallback: le code lui-même
             final_labels[code] = code
 
     return final_labels
 
 
-# --- Gagnant de la mairie de Montréal par district (ParDistrict.html) ---
-
 
 def build_district_winners(csv_path: Path) -> Dict[str, Dict[str, Any]]:
-    """Additionne les votes du poste 0,00 (mairie de Montréal) par district et
-    retient le candidat qui en a le plus. S'arrête en cas d'égalité."""
     df = pd.read_csv(csv_path, encoding="utf-8")
     df = df[df["Poste"].astype(str) == "0,00"].copy()
     df["Votes"] = pd.to_numeric(df["Votes"], errors="coerce").fillna(0).astype(int)
@@ -246,11 +168,8 @@ def build_district_winners(csv_path: Path) -> Dict[str, Dict[str, Any]]:
     return gagnants
 
 
-# --- Écriture des fichiers de données ---
-
 
 def arrondir(valeur: Any) -> Any:
-    """Arrondit les coordonnées (nombres réels) à 6 décimales, récursivement."""
     if isinstance(valeur, float):
         return round(valeur, 6)
     if isinstance(valeur, list):
@@ -259,7 +178,6 @@ def arrondir(valeur: Any) -> Any:
 
 
 def alleger(fc: Dict[str, Any], features=None) -> Dict[str, Any]:
-    """Copie d'une FeatureCollection, propriétés intactes, coordonnées arrondies."""
     return {
         **{k: v for k, v in fc.items() if k != "features"},
         "features": [
@@ -281,9 +199,6 @@ def groupe_de(poste: str) -> str:
 
 
 def repartir_sections(sections_geojson, results_index) -> Dict[str, list]:
-    """Range chaque section de vote dans l'arrondissement (groupe) dont les
-    postes en donnent les résultats. Une section sans résultat d'arrondissement
-    suit les autres sections de son district."""
     groupe_section: Dict[str, str] = {}
     for poste, sections in results_index.items():
         g = groupe_de(poste)
@@ -309,7 +224,7 @@ def repartir_sections(sections_geojson, results_index) -> Dict[str, list]:
 
 def ecrire_donnees(districts_geojson, sections_geojson, results_index, poste_labels, metro, gagnants) -> None:
     if DOSSIER_DONNEES.exists():
-        shutil.rmtree(DOSSIER_DONNEES)   # repartir de zéro : pas de fichier orphelin
+        shutil.rmtree(DOSSIER_DONNEES)
     tailles: Dict[str, int] = {}
     tailles["postes.json"] = ecrire_json(DOSSIER_DONNEES / "postes.json", poste_labels)
     tailles["districts.json"] = ecrire_json(DOSSIER_DONNEES / "districts.json", alleger(districts_geojson))
@@ -351,8 +266,6 @@ def ecrire_photos() -> None:
         img.save(DOSSIER_IMG / nom, "JPEG", quality=85, optimize=True, progressive=True)
         print(f"  img/{nom} : {(DOSSIER_IMG / nom).stat().st_size // 1024} Ko")
 
-
-# --- main ---
 
 
 def main() -> None:

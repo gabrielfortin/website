@@ -52,11 +52,10 @@ TRONCONS = RACINE.parent / "reseau-arteriel" / "data"
 SORTIE = RACINE / "data"
 
 VILLE_DE_MONTREAL = 66023
-RAYON_NOM = 30        # m : tronçon du même nom préféré dans ce rayon
-RAYON_MAX = 60        # m : au-delà, collision non rattachée
-RAYON_ARRONDISSEMENT = 500  # m : pour placer une collision non rattachée
+RAYON_NOM = 30
+RAYON_MAX = 60
+RAYON_ARRONDISSEMENT = 500
 
-# Libellés de GRAVITE, du plus grave au moins grave (valeurs exactes de la source)
 GRAVITES = [
     "Mortel",
     "Grave",
@@ -64,10 +63,9 @@ GRAVITES = [
     "Dommages matériels seulement",
     "Dommages matériels inférieurs au seuil de rapportage",
 ]
-DETACHEE = -1      # LOC_DETACHEE = O
-NON_RATTACHEE = -3  # aucun tronçon à RAYON_MAX m ou moins
+DETACHEE = -1
+NON_RATTACHEE = -3
 
-# Projection locale en mètres (équirectangulaire autour de Montréal : erreur négligeable à 60 m)
 LAT0 = 45.55
 KX = 111320 * math.cos(math.radians(LAT0))
 KY = 110574
@@ -78,9 +76,6 @@ def xy(lng, lat):
     return lng * KX, lat * KY
 
 
-# ---------- Normalisation des noms de rue ----------
-# RUE_ACCDN : « ST DENIS », « BD LACORDAIRE », « N-D E », « DES GDES PRAIRIES »
-# tronçons  : « Saint-Denis », « Lacordaire », « Notre-Dame », « Grandes-Prairies »
 GENERIQUES = {
     "RUE", "BD", "BOUL", "BOULEVARD", "AV", "AVE", "AVEN", "AVENUE", "CH", "CHEMIN",
     "PL", "MONTEE", "MTEE", "TERR", "TERRASSE", "CROIS", "CROISSANT", "PROM",
@@ -95,7 +90,6 @@ ABREVIATIONS = {
 
 
 def cles_nom(nom):
-    """Deux clés comparables (avec et sans articles), lettres collées."""
     if not nom:
         return set()
     s = unicodedata.normalize("NFKD", nom).encode("ascii", "ignore").decode().upper()
@@ -107,9 +101,8 @@ def cles_nom(nom):
     return {k for k in (avec, sans) if k}
 
 
-# ---------- Tronçons ----------
 def charger_troncons():
-    troncons = []          # [coords, classe, artere, nom, [slugs]]
+    troncons = []
     index = {}
     for f in sorted(glob.glob(str(TRONCONS / "*.json"))):
         slug = Path(f).stem
@@ -143,7 +136,6 @@ def distance_segment(px, py, x1, y1, x2, y2):
 
 
 def voisins(grille, lng, lat, rayon):
-    """[(index du tronçon, distance en m)] à `rayon` m ou moins, du plus proche au plus loin."""
     px, py = xy(lng, lat)
     meilleur = {}
     r = int(rayon // CELLULE) + 1
@@ -162,9 +154,7 @@ def longueur_km(coords):
     return sum(math.hypot(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in zip(pts, pts[1:])) / 1000
 
 
-# ---------- Collisions ----------
 def lire_collisions(chemin):
-    """Une collision par ligne dans le GeoJSON de la Ville : lecture en continu."""
     with open(chemin, encoding="utf-8") as f:
         for ligne in f:
             ligne = ligne.strip().rstrip(",")
@@ -268,7 +258,6 @@ def main():
                 p["NB_VICTIMES_MOTO"] or 0,
             ])
 
-    # Kilomètres de rues par classe (tronçons dédoublonnés pour « Tous »)
     km_tous = collections.Counter()
     km_par_slug = collections.defaultdict(collections.Counter)
     km_artere_tous = 0.0

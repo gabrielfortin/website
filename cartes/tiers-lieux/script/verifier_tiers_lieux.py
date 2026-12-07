@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""Vérifie data/ contre les sources (à lancer après preparer_tiers_lieux.py) :
-
-  1. Recombine les fichiers des arrondissements : nombre de lots, de logements et d'unités par
-     arrondissement = sources (unités de la Ville avec au moins un logement), géométries = sources
-     arrondies à 6 décimales, aucun lot en double.
-  2. Distances : une distance à pied ne peut pas être plus courte que la distance en ligne droite
-     du centre du lot au lieu nommé, moins la marge d'accès (30 m). Compte les écarts.
-  3. Lieux nommés : chaque identifiant de lieu d'un lot existe dans le fichier de l'arrondissement.
-
-Code de sortie 1 s'il y a un écart.
-"""
-
 import io
 import json
 import os
@@ -41,7 +29,6 @@ def decoder(polys):
 
 
 def cle_source(polys):
-    """Même clé que decoder() : entiers en millionièmes, points répétés de suite retirés."""
     out = []
     for poly in polys:
         anneaux = []
@@ -60,7 +47,6 @@ def main():
     ecarts = 0
     man = json.load(open(os.path.join(DATA, "manifeste.json"), encoding="utf-8"))
 
-    # Sources : lots et logements par arrondissement
     src = defaultdict(lambda: {"log": 0, "unites": 0, "cles": {}})
     z = zipfile.ZipFile(P.chemin("uef"))
     nom = [n for n in z.namelist() if n.endswith(".geojson")][0]
@@ -94,7 +80,7 @@ def main():
         lieux = {t: {l[0]: l for l in d["lieux"][t]} for t in P.TYPES}
         geo_lieux = {}
         for l in lots:
-            cle = json.dumps(decoder(l[0]))   # tuples écrits en listes : même forme que cle_source()
+            cle = json.dumps(decoder(l[0]))
             if cle in vus:
                 print(f"ÉCART lot en double : {l[2]}")
                 ecarts += 1
@@ -102,7 +88,6 @@ def main():
             if cle not in s["cles"] or s["cles"][cle] != l[1]:
                 print(f"ÉCART géométrie ou logements : {l[2]} ({e['nom']})")
                 ecarts += 1
-            # distances
             (cx, cy), _ = max((P.centre([(x / 1e6, y / 1e6) for x, y in poly[0]]) for poly in decoder(l[0])), key=lambda c: c[1])
             for i, t in enumerate(P.TYPES):
                 dist, ident = l[4 + i], l[7 + i]

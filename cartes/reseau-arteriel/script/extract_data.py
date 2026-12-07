@@ -1,20 +1,4 @@
 #!/usr/bin/env python3
-"""Extrait le GeoJSON embarqué dans reseau-arteriel.html (sortie Folium) et
-produit un fichier JSON compact par arrondissement, pour un chargement
-paresseux (fetch) depuis la carte reconstruite.
-
-Chaque segment de rue est encodé comme un tableau compact plutot qu'un objet
-GeoJSON complet, pour minimiser la taille des fichiers :
-
-    [ [[lng, lat], ...], classe, artere, "Nom de la voie" ]
-
-Un segment est inclus dans le fichier d'un arrondissement si celui-ci
-correspond a ARRONDISSEMENT_O_D ou ARRONDISSEMENT_O_G (les rues limitrophes
-apparaissent donc des deux cotes).
-
-Usage:
-    python3 extract_data.py
-"""
 import json
 import re
 import unicodedata
