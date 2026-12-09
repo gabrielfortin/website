@@ -37,6 +37,7 @@ Vue d'ensemble : [README.md](README.md) ; procédures : [CONTENU.md](CONTENU.md)
 │   └── index.html                      # Projets intéressants créés par des amis
 ├── don/
 │   └── index.html                      # Faire un don
+├── noel/                              # « Joyeuses fêtes, le Plateau ! » : page cachée, voir CODE.md
 ├── confidentialite/
 │   └── index.html                      # Politique de confidentialité (Loi 25)
 ├── fichiers/                           # PDF des déclarations/résolutions

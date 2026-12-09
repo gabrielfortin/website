@@ -713,3 +713,75 @@ favicon-96.png (logo de la barre de navigation, flux RSS) n'est pas touché.
 
 - `CENTRE_X, CENTRE_Y, COTE = 375, 375, 540` : Carré centré sur le visage, en pixels de l'image source (742 × 860).
 - `cercle()` : Photo en cercle, bord adouci (masque dessiné 4× plus grand puis réduit).
+
+
+## `noel/`
+
+« Joyeuses fêtes, le Plateau ! », carte animée du Plateau illuminé et carte de vœux (sortie prévue le 24 décembre 2026). Venue du projet séparé `noel-plateau`, abandonné le 9 décembre 2026. Accessible à `/noel/`, mais **cachée** : aucun lien depuis les pages ou les sections, absente de `sitemap.xml` et `llms.txt`, et `noindex`. Reprend les polices (`../fonts/`), la confidentialité et la page de don du site ; `js/apropos.js` et `css/apropos.css` sont des fichiers communs (`.communs.json`).
+
+### Données
+
+`python3 noel/script/preparer.py` écrit `noel/data/plateau.json`.
+
+| Donnée | Source |
+|---|---|
+| Rues (géobase), parcs, limite de l'arrondissement | Ville de Montréal, `cartes/tiers-lieux/script/sources/` |
+| Pistes cyclables | `../pistes-plateau/pistes.json` |
+| Bâtiments, étang, sentiers | © contributeurs d'OpenStreetMap (ODbL), `noel/script/sources/` (non commité) |
+
+Sources OSM téléchargées par l'API Overpass le 8 décembre 2026, zone 45.508,-73.604 à 45.545,-73.552 : `osm.json` (bâtiments, requête dans `osm.ql`) ; `relations.json` (bâtiments complexes, étang (relation 14474534) et patinoire (relation 14482536) du parc La Fontaine, fontaine du square Saint-Louis (way 38781659), sentiers du parc ; requête terminée par `out geom;`, car avec `out tags geom;` les relations arrivent sans leur forme).
+
+Bâtiments manquants aux deux bouts de l'arrondissement (hors de la zone Overpass) : téléchargés le 9 décembre 2026 par l'API d'OpenStreetMap, puis convertis par `complement_osm.py` en `sources/complement.json`, lu par `preparer.py` :
+
+```bash
+cd noel/script/sources
+curl -o osm_ouest.xml "https://api.openstreetmap.org/api/0.6/map?bbox=-73.6130,45.5215,-73.6035,45.5290"
+curl -o osm_sud.xml "https://api.openstreetmap.org/api/0.6/map?bbox=-73.5790,45.5043,-73.5710,45.5085"
+cd .. && python3 complement_osm.py && python3 preparer.py
+```
+
+Ajouts du 9 décembre 2026 (demandes de Gabriel) :
+
+- `places` dans `plateau.json` : métro Mont-Royal et kiosque (coordonnées données par Gabriel), édicules du métro Laurier (bâtiments OSM 354765322 et 352575278, panneau devant), place de l'École-des-Pointerolles (géobase, tronçon 1240072 de Coloniale, Demers à Elmire), place de l'Ange-Cornu (tronçon 4018233 de De Lanaudière, entre Gilford et Saint-Joseph), cadeau de la future piscine Baldwin (au nord du chalet, seul bâtiment de la partie nord du parc), cadeau de Fullum (milieu du tronçon Mont-Royal à Laurier : piste prévue en 2027), cadeau de Laurier Est (milieu du tronçon Saint-Hubert à De Brébeuf : réaménagement en 2027).
+- Pistes tirées de la géobase (`troncon_voie` : rue coupée entre deux rues transversales) : Laurier ouest de Saint-Laurent (deux bandes), des Pins de Parc à Saint-Denis, University de Milton à Sherbrooke (côté ouest, bidirectionnelle), Bernard de Saint-Urbain à Saint-Laurent (deux bandes), Saint-Laurent au nord de Bernard (côté est, bidirectionnelle). Papineau entre les deux bouts de Laurier Est : « Papineau Laurier » de `pistes.json`.
+- Cyclistes sans piste dessinée : Milton (de University à Clark), Hutchison (tronçons 1250123 et 1250124, de Milton au Parc), des Pins de Hutchison au Parc, Clark (vers le nord seulement, toute la rue).
+- Soleil multicolore au centre de la place des Fleurs-de-Macadam (`places.macadam`, coordonnées données par Gabriel ; `soleil` dans `scene.js` : disque sur un poteau, 18 rayons de couleur qui tournent et pulsent, lueur au sol).
+- Cyclistes sur Marie-Anne, de Saint-Denis à Fullum, dans les deux sens, sans piste.
+- Cyclistes sans piste aussi sur Gilford (de Mentana, partie est du décalage, à Fullum : tronçons 1230208 à 1230218 et 1210150 à 1210157, deux sens), Mentana (vers le sud, Laurier à Rachel), Saint-André (vers le nord, Rachel à Laurier) et Villeneuve (limite ouest à Saint-Denis, deux sens).
+- Lumières limitées (filtre de `decor` dans `preparer.py`) : Mont-Royal de De Lorimier à Saint-Laurent, Saint-Denis de Gilford à Roy, Saint-Laurent de Sherbrooke à Laurier.
+- Déneigeuses : une par 1 100 m de parcours (650 m avant).
+- Logo du métro : `img/metro.webp`, même fichier que `recap-velo`.
+- Clic sur un cadeau (`Scene.ouvrir`, appelé par `app.js` sur un toucher sans glissement) : le couvercle saute, feux d'artifice, bulle de texte ; le texte va aussi dans `#legende` (lu par les lecteurs d'écran). Le cadeau reste ouvert jusqu'au clic sur le x de la bulle (`Scene.fermer`, coordonnées d'écran gardées dans `boutons` au dernier dessin). En pause, le cadeau s'affiche déjà ouvert.
+- Cyclistes sans piste : même densité que sur les pistes (un par 50 m et par sens) ; Clark, une seule file vers le nord.
+- Autobus sans numéro sur Saint-Joseph, 45 sur Papineau. Voitures (une par 260 m et par sens, 16 m entre deux voitures) sur Parc, Saint-Joseph, Papineau, De Lorimier, Sherbrooke, Saint-Denis, Frontenac, D'Iberville et Berri : tracés propres aux voitures (`autos` dans `plateau.json`, `droite()` dans `preparer.py` : aller seulement, points à virage brusque retirés, car les tronçons parallèles faisaient zigzaguer). Toutes à double sens, sans vérifier les sens uniques ; elles n'attendent pas derrière les autobus.
+- Places-écoles raccourcies à chaque bout pour ne pas déborder sur les rues transversales : 5 m (Pointerolles), 11 m (Ange-Cornu). Un seul fort de neige aux Pointerolles.
+- Voitures de Saint-Denis sur le tracé du REV (entre ses deux pistes) ; voitures de Berri au nord de Cherrier seulement (piste au sud).
+- Textes des boutons (`LIEUX` dans `app.js`) : Mont-Royal « Les lumières multicolores de la SDC Mont-Royal. », Saint-Denis « Les lumières dans les arbres de la SDC Saint-Denis. ».
+- `js/scene.js` : `places` (sol vert ou bleu, fort de neige, champignons, bonhomme de neige, enfants et balles de neige), `metros` (logo `img/metro.webp`), `godin` (gens autour du kiosque), `cadeaux`.
+
+### `data/plateau.json`
+
+Mètres, origine au centre du Plateau, pivoté pour que Saint-Denis soit vertical (nord de Montréal en haut, y vers le bas). `batiments` : hauteur (0 = inconnue), puis x, y… ; `rues` : classe de la géobase, puis x, y… ; `decor` : arbres et guirlandes, sans les intersections ; `parcours` : rues des déneigeuses.
+
+### `js/scene.js`
+
+- Vue oblique : `T` écrase l'axe y, `Z` donne la hauteur. Seuls les murs tournés vers le bas sont dessinés.
+- `fond()` : tout ce qui ne bouge pas ; sous 0,42 px/m, bâtiments à plat. `vivant()` : personnages triés par y, puis lumières en mode `lighter`. `noms()` : étiquettes.
+- Hauteur inconnue (la plupart des bâtiments) : de 7,5 à 11 m, tirée au hasard mais toujours la même.
+- Personnages et véhicules agrandis (environ 2 fois et 1,6 fois) pour rester lisibles.
+- `marches` : marché du parc Lahaie et « Noël dans le parc » sur l'avenue Calixa-Lavallée (demande de Gabriel du 8 décembre 2026), tronçon nord, entre Rachel et le centre du parc. Kiosques de chaque côté, sapin au bout (`sapin` : position y).
+
+- `bus` : autobus 97, 55, 80 et 24, arrêt de 3,5 s tous les 260 m (pas les vrais arrêts). `files` : autobus et déneigeuses d'une même rue et d'un même sens, qui gardent 40 m entre eux.
+- `pistesSki` : boucles de ski de fond écrites à la main ; les arbres les évitent.
+- Berri : vélos vers le sud seulement, de Cherrier à Sherbrooke (demande de Gabriel du 8 décembre 2026).
+
+- `sapins` et `decors` : avenue Duluth (demande de Gabriel du 8 décembre 2026).
+
+- Lueur autour du contour : traits transparents, pas `shadowBlur` (laissait des restes des vues précédentes hors de l'arrondissement).
+
+### `js/app.js`
+
+- Le fond est gardé dans un canvas 1,36 fois plus grand que l'écran, déplacé pendant le geste, redessiné après.
+- `qualite` baisse si les images sont trop lentes. Mouvement réduit : en pause dès le départ, sans traîneau ni vol de caméra.
+- `LIEUX` : centre et largeur visible (m) de chaque bouton.
+- L'adresse du site s'écrit sur la carte de vœux seulement en ligne (pas sur localhost).

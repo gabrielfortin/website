@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Joyeuses fêtes, le Plateau !</title>
+  <meta name="description" content="Le Plateau-Mont-Royal illuminé, un soir de décembre : les lumières de Mont-Royal, Saint-Denis et Saint-Laurent, le marché de Noël et les patinoires.">
+  <meta name="author" content="Gabriel Fortin">
+  <meta name="app-version" content="1.1.0">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:title" content="Joyeuses fêtes, le Plateau !">
+  <meta property="og:description" content="Promène-toi dans le Plateau illuminé, et envoie une carte de vœux.">
+  <meta property="og:url" content="https://gabfortin.com/noel/">
+  <meta property="og:image" content="https://gabfortin.com/noel/img/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Le Plateau-Mont-Royal illuminé, un soir de décembre, avec un marché de Noël.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="../fonts/polices.css">
+  <link rel="stylesheet" href="css/apropos.css?v=1.1.0">
+  <link rel="stylesheet" href="css/style.css?v=1.1.0">
+</head>
+<body>
+  <header>
+    <h1>Joyeuses fêtes, <span>le Plateau&nbsp;!</span></h1>
+    <div class="outils">
+      <button type="button" class="rond" id="pause" aria-label="Mettre en pause"><i aria-hidden="true"></i></button>
+      <button type="button" class="gf-info-btn" id="gfInfoBtn" aria-label="À propos" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 11v6M12 7h.01"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <canvas id="toile" tabindex="0" role="img" aria-label="Carte animée du Plateau-Mont-Royal un soir de décembre : rues illuminées, marché de Noël, gens qui patinent ou font du ski de fond, vélos, autobus et déneigeuses. Flèches pour se déplacer, plus et moins pour zoomer."></canvas>
+    <p id="attente" role="status">On allume les lumières…</p>
+    <div class="zoom"><button type="button" class="rond" id="plus" aria-label="Zoomer">+</button><button type="button" class="rond" id="moins" aria-label="Dézoomer">−</button></div>
+  </main>
+
+  <div class="bas">
+    <p id="legende" aria-live="polite"></p>
+    <div class="lieux" id="lieux" role="group" aria-label="Lieux à visiter">
+      <button type="button" data-lieu="tout">Tout le Plateau</button>
+      <button type="button" data-lieu="montroyal">Mont-Royal</button>
+      <button type="button" data-lieu="saintdenis">Saint-Denis</button>
+      <button type="button" data-lieu="saintlaurent">Saint-Laurent</button>
+      <button type="button" data-lieu="laurier">Laurier Ouest</button>
+      <button type="button" data-lieu="duluth">Duluth</button>
+      <button type="button" data-lieu="marche">Noël dans le parc</button>
+      <button type="button" data-lieu="lahaie">Parc Lahaie</button>
+      <button type="button" data-lieu="patinoire">Parc La Fontaine</button>
+      <button type="button" data-lieu="ski">Parc Jeanne-Mance</button>
+      <button type="button" data-lieu="carre">Square Saint-Louis</button>
+    </div>
+    <button type="button" class="principal" id="ouvrir-carte">Envoie une carte de vœux</button>
+  </div>
+
+  <dialog id="carte" aria-labelledby="carte-titre">
+    <h2 id="carte-titre">Ta carte de vœux</h2>
+    <canvas id="rendu" role="img"></canvas>
+    <label for="de">Ton message (facultatif)</label>
+    <input id="de" type="text" maxlength="60" autocomplete="off" placeholder="De la part de toute la famille">
+    <div class="actions"><button type="button" class="principal" id="partager">Partager</button><button type="button" class="second" id="telecharger">Télécharger</button></div>
+    <p id="statut" role="status"></p>
+    <button type="button" class="fermer" id="fermer-carte">Fermer</button>
+  </dialog>
+
+  <div class="gf-info-overlay" id="gfInfoOverlay">
+    <div class="gf-info-panel" role="dialog" aria-modal="true" aria-labelledby="gfInfoTitre">
+      <button type="button" class="gf-info-close" id="gfInfoClose" aria-label="Fermer">✕</button>
+      <h2 id="gfInfoTitre">Joyeuses fêtes, le Plateau&nbsp;!</h2>
+      <p>Sources : <a href="https://donnees.montreal.ca" target="_blank" rel="noopener">données ouvertes de la Ville de Montréal</a> (rues, parcs, limites) et © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (bâtiments, étang et sentiers du parc La Fontaine).</p>
+      <a class="auteur" href="../"><img src="img/gabriel-fortin.jpg" alt="" width="48" height="48"><span>Développé par <b>Gabriel Fortin</b></span></a>
+      <p class="petit"><a href="../confidentialite/">Confidentialité</a> · <a href="../don/">Me soutenir</a> · v<span data-version>1.1.0</span></p>
+    </div>
+  </div>
+
+  <noscript><p class="sans-js">Cette carte animée a besoin de JavaScript. Joyeuses fêtes quand même&nbsp;!</p></noscript>
+  <script src="js/apropos.js?v=1.1.0"></script>
+  <script src="js/scene.js?v=1.1.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
+</body>
+</html>

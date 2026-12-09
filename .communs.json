@@ -22,7 +22,9 @@
     "donnees/district/fonts/plex-sans.css": "polices/plex-sans.css",
     "donnees/district/fonts/plex-sans-latin.woff2": "polices/plex-sans-latin.woff2",
     "donnees/district/fonts/plex-sans-latin-ext.woff2": "polices/plex-sans-latin-ext.woff2",
-    "donnees/district/fonts/OFL-IBMPlexSans.txt": "polices/OFL-IBMPlexSans.txt"
+    "donnees/district/fonts/OFL-IBMPlexSans.txt": "polices/OFL-IBMPlexSans.txt",
+    "noel/js/apropos.js": "apropos.js",
+    "noel/css/apropos.css": "apropos.css"
   },
   "blocs": {
     "donnees/district/css/hybride.css": [
