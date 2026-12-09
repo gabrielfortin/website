@@ -9,13 +9,11 @@
     tout: { texte: "" },
     montroyal: { x: -60, y: -166, l: 125, texte: "Les lumières multicolores de la SDC Mont-Royal." },
     saintdenis: { x: -444, y: 225, l: 110, texte: "Les lumières dans les arbres de la SDC Saint-Denis." },
-    saintlaurent: { x: -948, y: 300, l: 100, texte: "De petites ampoules blanches suspendues au-dessus de la Main, où passe la 55." },
+    saintlaurent: { x: -948, y: 300, l: 100, texte: "La Main décorée pour les fêtes." },
     marche: { x: 378, y: 429, l: 90, h: 160, texte: "Noël dans le parc et son marché de Noël, avenue Calixa-Lavallée." },
     patinoire: { x: 170, y: 735, l: 170, texte: "On patine sur l'étang du parc La Fontaine." },
-    laurier: { x: -1180, y: -768, l: 125, texte: "Des lumières dorées dans les arbres, de Saint-Laurent à la limite ouest de l'arrondissement." },
+    laurier: { x: -1180, y: -768, l: 125, texte: "La SDC Laurier Ouest décorée pour les fêtes." },
     duluth: { x: -1283, y: 489, l: 125, texte: "Des installations de Noël entre Parc et de l'Esplanade, puis des sapins de Saint-Laurent à Saint-Hubert." },
-    lahaie: { x: -910, y: -694, l: 85, h: 110, texte: "Un marché de Noël au parc Lahaie." },
-    ski: { x: -1283, y: 75, l: 190, h: 300, texte: "On fait du ski de fond au parc Jeanne-Mance, et au parc La Fontaine aussi." },
     carre: { x: -548, y: 1100, l: 84, texte: "On patine autour de la fontaine du square Saint-Louis." },
   };
   const v = { x: 0, y: 0, s: 0.2, w: 0, h: 0 };
