@@ -18,6 +18,8 @@ Vue d'ensemble : [README.md](README.md) ; procédures : [CONTENU.md](CONTENU.md)
 │   ├── pum-2050/  metro-2025/  reb-2025/   # Plans, listés dans le blogue
 ├── articles/
 │   ├── index.html                      # Liste des articles
+│   ├── declaration-traite-alimentation-vegetale/
+│   │   └── index.html                  # Article: Déclaration en appui au Traité pour une alimentation végétale
 │   ├── payer-pour-les-rues-du-plateau/
 │   │   └── index.html                  # Article: Qui devrait payer pour les rues du Plateau ?
 │   ├── velo-hiver/
@@ -99,6 +101,7 @@ Pour ajouter une carte « à venir » (grisée, non cliquable) : utiliser un `<d
 #### Blogue (`/articles/`) : articles et plans
 
 Articles :
+- **Une déclaration en appui au Traité pour une alimentation végétale** (9 décembre 2026) — `/articles/declaration-traite-alimentation-vegetale/index.html`
 1. **Qui devrait payer pour les rues du Plateau ?** — `/articles/payer-pour-les-rues-du-plateau/index.html`
 2. **Le vélo d'hiver et les données** — `/articles/velo-hiver/index.html`
 3. **Avant / Après : voir comment l'espace public se transforme** — `/articles/avant-apres/index.html`

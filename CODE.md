@@ -24,6 +24,10 @@ ici, par fichier ; chacune est rattachée à la ligne de code qu'elle précédai
 
 - `<script data-goatcounter="https://gabfortin.goatcounter.com/count" asy` : Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle)
 
+## `articles/declaration-traite-alimentation-vegetale/index.html`
+
+- `<script data-goatcounter="https://gabfortin.goatcounter.com/count" asy` : Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle)
+
 ## `articles/declaration-reseau-cyclable/index.html`
 
 - `<script data-goatcounter="https://gabfortin.goatcounter.com/count" asy` : Statistiques de visite : GoatCounter (open source, sans cookies, aucune donnée personnelle)
