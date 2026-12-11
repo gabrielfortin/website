@@ -47,7 +47,20 @@ const G = {
   tronc: gabarit(new THREE.CylinderGeometry(0.6, 1, 1, 5, 1, true).translate(0, 0.5, 0)),
   cone: gabarit(new THREE.ConeGeometry(1, 1, 8, 1, true).translate(0, 0.5, 0)),
   boule: gabarit(new THREE.IcosahedronGeometry(1, 1)),
-  roue: gabarit(new THREE.CylinderGeometry(1, 1, 1, 12).rotateX(Math.PI / 2)),
+  roue: gabarit(new THREE.CylinderGeometry(1, 1, 1, 14).rotateX(Math.PI / 2)),
+  cone12: gabarit(new THREE.ConeGeometry(1, 1, 12, 1, true).translate(0, 0.5, 0)),
+  sphere: gabarit(new THREE.SphereGeometry(1, 12, 8)),
+  capsule: gabarit(new THREE.CapsuleGeometry(0.5, 1, 2, 8).translate(0, 1, 0).scale(1, 0.5, 1)),
+};
+const arrondi = (L, W, R) => { const s = new THREE.Shape(), x = L / 2, y = W / 2; s.moveTo(-x + R, -y); s.lineTo(x - R, -y); s.quadraticCurveTo(x, -y, x, -y + R); s.lineTo(x, y - R); s.quadraticCurveTo(x, y, x - R, y); s.lineTo(-x + R, y); s.quadraticCurveTo(-x, y, -x, y - R); s.lineTo(-x, -y + R); s.quadraticCurveTo(-x, -y, -x + R, -y); return s; };
+const caisse = (L, W, R, h, y0, b = 0.06) => gabarit(new THREE.ExtrudeGeometry(arrondi(L, W, R), { depth: h, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 4 }).rotateX(-Math.PI / 2).translate(0, y0, 0));
+const profilAuto = () => {
+  const s = new THREE.Shape();
+  s.moveTo(-2.12, 0.32); s.lineTo(-2.12, 0.8); s.quadraticCurveTo(-2.08, 0.98, -1.6, 1.0); s.lineTo(-1.12, 1.03); s.quadraticCurveTo(-0.85, 1.5, -0.35, 1.52);
+  s.lineTo(0.5, 1.52); s.quadraticCurveTo(0.95, 1.48, 1.3, 1.04); s.lineTo(1.85, 0.98); s.quadraticCurveTo(2.15, 0.92, 2.15, 0.7); s.lineTo(2.15, 0.32); s.lineTo(-2.12, 0.32);
+  const v = new THREE.Shape();
+  v.moveTo(-1.0, 1.06); v.lineTo(-0.76, 1.44); v.lineTo(0.48, 1.46); v.lineTo(1.16, 1.07); v.lineTo(-1.0, 1.06);
+  return [gabarit(new THREE.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: true, bevelThickness: 0.09, bevelSize: 0.08, bevelSegments: 2, curveSegments: 6 }).translate(0, 0, -0.8)), gabarit(new THREE.ExtrudeGeometry(v, { depth: 1.8, bevelEnabled: false }).translate(0, 0, -0.9))];
 };
 const M4 = new THREE.Matrix4(), QT = new THREE.Quaternion(), EU = new THREE.Euler(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3();
 let k0 = 1, k1 = 1, k2 = 1;
@@ -87,7 +100,7 @@ function matFeux(loin, scintille = 1) {
     fragmentShader: `${BROUILLARD} varying vec3 vC;
       void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot(q, q); if (r > 1.0) discard;
         float c = exp(-r * 30.0), h = exp(-r * 4.5) * 0.42 * (1.0 - r);
-        gl_FragColor = vec4((vC * (c * 1.3 + h) + vec3(c * 0.7)) * vF, 1.0); }`,
+        gl_FragColor = vec4(pow((vC * (c * 1.3 + h) + vec3(c * 0.7)) * vF, vec3(2.2)) * 1.6, 1.0); }`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
 }
@@ -274,11 +287,108 @@ float masqueNeige; float masqueAsph; float masqueMouille;`).replace("#include <c
   ${HQ ? `if (masqueMouille > 0.0) {
     float fres = pow(1.0 - max(vue.y, 0.0), 5.0);
     float onde = 0.8 + 0.2 * bruit(vMonde.xz * 6.0 + vec2(0.0, dist * 0.1));
-    totalEmissiveRadiance += (vec3(1.0, 0.72, 0.42) * 0.22 + vec3(0.5, 0.6, 1.0) * 0.1) * fres * onde * masqueMouille;
+    totalEmissiveRadiance += (vec3(1.0, 0.72, 0.42) * 0.06 + vec3(0.5, 0.6, 1.0) * 0.025) * fres * onde * masqueMouille;
   }` : ""}
 }`);
   };
   return mat;
+}
+function wagon(scene) {
+  const g = new THREE.Group(), MY = -60, LX = 8.6, LZ = 1.35, HZ = 2.3, portes = [-5.6, 0, 5.6], PW = 0.7;
+  const mats = new Map(), mat = (hex) => { if (!mats.has(hex)) { const c = new THREE.Color(hex); mats.set(hex, new THREE.MeshLambertMaterial({ color: c, emissive: c.clone().multiplyScalar(0.28) })); } return mats.get(hex); };
+  const boite = (x, y, z, sx, sy, sz, hex) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat(hex)); m.position.set(x, MY + y, z); g.add(m); return m; };
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(2 * LX, 2 * LZ).rotateX(-Math.PI / 2), mat("#6f747d"));
+  sol.position.set(0, MY, 0); g.add(sol);
+  boite(0, 0.004, 0, 2 * LX, 0.004, 0.5, "#7d828b");
+  boite(0, HZ + 0.05, 0, 2 * LX, 0.1, 2 * LZ, "#b9c3cf");
+  for (const z of [-0.55, 0.55]) { const l = new THREE.Mesh(new THREE.BoxGeometry(2 * LX - 0.6, 0.04, 0.24), new THREE.MeshBasicMaterial({ color: "#ffffff" })); l.position.set(0, MY + HZ - 0.02, z); g.add(l); }
+  for (const x of [-LX, LX]) boite(x, HZ / 2, 0, 0.1, HZ, 2 * LZ, "#8fb5d6");
+  for (const s of [-1, 1]) {
+    const z = s * LZ;
+    const libres = []; let x0 = -LX;
+    for (const p of portes) { libres.push([x0, p - PW]); x0 = p + PW; }
+    libres.push([x0, LX]);
+    for (const [a, b] of libres) {
+      const m = (a + b) / 2, l = b - a;
+      boite(m, 0.47, z, l, 0.94, 0.08, "#a3c7e6");
+      boite(m, 2.13, z, l, 0.34, 0.08, "#a3c7e6");
+      const n = Math.max(1, Math.round(l / 1.5)), pas = l / n;
+      for (let k = 0; k <= n; k++) boite(a + k * pas, 1.45, z, 0.16, 1.05, 0.09, "#8fb5d6");
+      boite(m, 0.22, z - s * 0.24, l - 0.1, 0.44, 0.44, "#6da5d3");
+      boite(m, 0.46, z - s * 0.24, l - 0.1, 0.06, 0.46, "#8cc0e8");
+      boite(m, 0.72, z - s * 0.06, l - 0.1, 0.5, 0.07, "#8cc0e8");
+    }
+    for (const p of portes) {
+      for (const d of [-1, 1]) {
+        boite(p + d * PW / 2, 1.0, z, PW - 0.04, 2.0, 0.05, "#c8ccd4");
+        boite(p + d * PW / 2, 1.45, z - s * 0.03, PW - 0.22, 0.8, 0.01, "#1a1f2b");
+      }
+      boite(p, 2.08, z - s * 0.04, 2 * PW, 0.12, 0.04, "#e4572e");
+      boite(p, 2.2, z - s * 0.06, 0.5, 0.08, 0.02, "#ffffff");
+    }
+    for (const p of portes) for (const d of [-1, 1]) boite(p + d * (PW + 0.15), HZ / 2, z - s * 0.55, 0.05, HZ, 0.05, "#d9dde3");
+  }
+  for (const z of [-0.6, 0.6]) boite(0, 1.95, z, 2 * LX - 0.4, 0.04, 0.04, "#d9dde3");
+  const tunnel = new THREE.Group(), feux = [];
+  for (const s of [-1, 1]) {
+    const mur = new THREE.Mesh(new THREE.PlaneGeometry(400, 7), new THREE.MeshBasicMaterial({ color: "#1d212b" }));
+    mur.position.set(0, MY + 1.2, s * 2.6); mur.rotation.y = s > 0 ? Math.PI : 0; tunnel.add(mur);
+    for (const y of [0.4, 2.6]) { const c = new THREE.Mesh(new THREE.BoxGeometry(400, 0.05, 0.05), mat("#2a2e38")); c.position.set(0, MY + y, s * 2.5); tunnel.add(c); }
+    for (let k = 0; k < 52; k++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.04), new THREE.MeshBasicMaterial({ color: k % 5 ? "#ffd9a0" : "#9fd6ff" })); l.position.set(-120 + k * 4.65, MY + 1.35 + (k % 3) * 0.2, s * 2.5); tunnel.add(l); feux.push(l); }
+  }
+  for (const y of [-0.9, 3.5]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(400, 6).rotateX(y < 0 ? -Math.PI / 2 : Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#101219" })); p.position.set(0, MY + y, 0); tunnel.add(p); }
+  g.add(tunnel); g.visible = false; scene.add(g);
+  let t = 0;
+  return {
+    g, MY, LX, LZ, portes, PW,
+    animer(dt) { t += dt; for (const l of feux) { l.position.x -= dt * 16; if (l.position.x < -122) l.position.x += 52 * 4.65; } return Math.sin(t * 2.3) * 0.012 + Math.sin(t * 5.1) * 0.006; },
+  };
+}
+function post(renderer) {
+  const ext = (n) => renderer.extensions.has(n), hdr = ext("EXT_color_buffer_float") || ext("EXT_color_buffer_half_float"), type = hdr ? THREE.HalfFloatType : THREE.UnsignedByteType;
+  const rt = new THREE.WebGLRenderTarget(1, 1, { type, samples: HQ && ext("EXT_color_buffer_float") ? 4 : 0 });
+  const NIV = HQ ? 5 : 4, mips = [], tmp = [];
+  for (let i = 0; i < NIV; i++) for (const L of [mips, tmp]) L.push(new THREE.WebGLRenderTarget(1, 1, { type, depthBuffer: false }));
+  const camO = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), geo = new THREE.BufferGeometry(), tri = new THREE.Mesh(geo), sc = new THREE.Scene();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); tri.frustumCulled = false; sc.add(tri);
+  const vs = "varying vec2 vUv; void main() { vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+  const mat = (u, fs) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: fs, depthTest: false, depthWrite: false });
+  const mClair = mat({ t: { value: null } }, "uniform sampler2D t; varying vec2 vUv; void main() { vec3 c = texture2D(t, vUv).rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); gl_FragColor = vec4(c * smoothstep(0.85, 1.9, l), 1.0); }");
+  const mFlou = mat({ t: { value: null }, dir: { value: new THREE.Vector2() } }, "uniform sampler2D t; uniform vec2 dir; varying vec2 vUv; void main() { vec3 c = texture2D(t, vUv).rgb * 0.227; c += (texture2D(t, vUv + dir * 1.385).rgb + texture2D(t, vUv - dir * 1.385).rgb) * 0.316; c += (texture2D(t, vUv + dir * 3.231).rgb + texture2D(t, vUv - dir * 3.231).rgb) * 0.07; gl_FragColor = vec4(c, 1.0); }");
+  const uF = { t: { value: rt.texture }, temps: { value: 0 }, asp: { value: 1 } };
+  for (let i = 0; i < NIV; i++) uF["m" + i] = { value: mips[i].texture };
+  const somme = Array.from({ length: NIV }, (_, i) => `texture2D(m${i}, vUv).rgb * ${[1.0, 0.85, 0.7, 0.6, 0.5][i].toFixed(2)}`).join(" + ");
+  const mFinal = mat(uF, `uniform sampler2D t; ${Array.from({ length: NIV }, (_, i) => `uniform sampler2D m${i};`).join(" ")} uniform float temps; uniform float asp; varying vec2 vUv;
+vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+vec3 srgb(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+void main() {
+  vec3 c = texture2D(t, vUv).rgb + (${somme}) * 0.55;
+  c = aces(c * 1.1);
+  float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  c = mix(vec3(l), c, 0.86);
+  c *= mix(vec3(0.94, 0.98, 1.06), vec3(1.05, 1.0, 0.93), smoothstep(0.25, 0.85, l));
+  vec2 v = (vUv - 0.5) * vec2(asp, 1.0);
+  c *= mix(0.7, 1.0, smoothstep(1.05, 0.35, length(v)));
+  c = srgb(c);
+  c += (fract(sin(dot(gl_FragCoord.xy + temps, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0;
+  gl_FragColor = vec4(c, 1.0);
+}`);
+  const passe = (m, cible) => { tri.material = m; renderer.setRenderTarget(cible); renderer.render(sc, camO); };
+  return {
+    taille(w, h) {
+      rt.setSize(w, h); uF.asp.value = w / h;
+      for (let i = 0; i < NIV; i++) { const a = Math.max(1, Math.round(w / 2 ** (i + 1))), b = Math.max(1, Math.round(h / 2 ** (i + 1))); mips[i].setSize(a, b); tmp[i].setSize(a, b); }
+    },
+    rendre(scene, camera, temps) {
+      renderer.setRenderTarget(rt); renderer.render(scene, camera);
+      mClair.uniforms.t.value = rt.texture; passe(mClair, mips[0]);
+      for (let i = 0; i < NIV; i++) {
+        mFlou.uniforms.t.value = (i ? mips[i - 1] : mips[0]).texture; mFlou.uniforms.dir.value.set(1 / mips[i].width, 0); passe(mFlou, tmp[i]);
+        mFlou.uniforms.t.value = tmp[i].texture; mFlou.uniforms.dir.value.set(0, 1 / mips[i].height); passe(mFlou, mips[i]);
+      }
+      uF.temps.value = temps % 100; passe(mFinal, null);
+    },
+  };
 }
 function toile(T) { const c = document.createElement("canvas"); c.width = c.height = T; return [c, c.getContext("2d", { willReadFrequently: true })]; }
 function textures(renderer) {
@@ -330,7 +440,7 @@ const matFlaque = () => new THREE.ShaderMaterial({
   vertexShader: `attribute vec3 teinte; ${BROUILLARD} varying vec2 vU; varying vec3 vC;
     void main() { vU = uv * 2.0 - 1.0; vC = teinte; vec4 mv = modelViewMatrix * vec4(position, 1.0); vF = 1.0 - smoothstep(loin * 0.4, loin, -mv.z); gl_Position = projectionMatrix * mv; }`,
   fragmentShader: `${BROUILLARD} varying vec2 vU; varying vec3 vC;
-    void main() { float a = max(0.0, 1.0 - dot(vU, vU)); gl_FragColor = vec4(vC * a * a * 0.42 * vF, 1.0); }`,
+    void main() { float a = max(0.0, 1.0 - dot(vU, vU)); gl_FragColor = vec4(vC * a * a * 0.27 * vF, 1.0); }`,
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2,
 });
 
@@ -341,7 +451,7 @@ function construire(S, scene, renderer) {
   const tuile = (x, z) => {
     const i = Math.floor(x / TUILE), j = Math.floor(z / TUILE), k = i * 1000 + j;
     let t = tuiles.get(k);
-    if (!t) { t = { cx: (i + 0.5) * TUILE, cz: (j + 0.5) * TUILE, sol: lot(), murs: lot(true), lueur: lot(), marques: lot(), panneaux: lot(true), pave: lot(true), pierre: lot(true), flaques: lot(true), feux: { p: [], c: [], s: [], f: [] } }; tuiles.set(k, t); }
+    if (!t) { t = { cx: (i + 0.5) * TUILE, cz: (j + 0.5) * TUILE, sol: lot(), murs: lot(true), lueur: lot(), marques: lot(), panneaux: lot(true), pave: lot(true), pierre: lot(true), facades: [], bordures: [], flaques: lot(true), feux: { p: [], c: [], s: [], f: [] } }; tuiles.set(k, t); }
     return t;
   };
   const r = alea(11);
@@ -426,6 +536,7 @@ function construire(S, scene, renderer) {
     const JN = PJ.slice(0, io + 2), JS = PJ.slice(io), SL = D.axes.saintlaurent[0], SD = D.axes.saintdenis[0], SU = D.axes.sainturbain[0], stu = [];
     const laurierEst = new Set(D.odo ? D.rues.filter((q, i) => D.odonymes[D.odo[i]] === "Avenue Laurier Est" && q.every((v, k) => k % 2 === 0 || (v > -956 && v < 268))) : []);
     const pins = new Set(D.odo ? D.rues.filter((q, i) => /^Avenue des Pins/.test(D.odonymes[D.odo[i]]) && q.every((v, k) => k % 2 === 0 || (v > -1406 && v < -443))) : []), arbresPins = [];
+    const mroyal = new Set(D.odo ? D.rues.filter((q, i) => /^Avenue du Mont-Royal/.test(D.odonymes[D.odo[i]]) && q.every((v, k) => k % 2 === 0 || (v > -953 && v < 1046))) : []);
     const fullum = new Set(D.odo ? D.rues.filter((q, i) => D.odonymes[D.odo[i]] === "Rue Fullum" && q.every((v, k) => k === 0 || k % 2 === 1 || (v > -162 && v < 608))) : []);
     const pictoVelo = (l, y0, d, dec, sens) => {
       const seg = (p, r, k) => ruban([p.x, p.y, r.x, r.y], 0, k, Math.max(y0, 0.28), blanc, false, "marques"), P = (al, u) => sur(l, d + al * sens, dec + u);
@@ -450,6 +561,7 @@ function construire(S, scene, renderer) {
       const ea = ecart(cle(q[1], q[2]), w), eb = ecart(cle(q.at(-2), q.at(-1)), w);
       const a = ea < 0 ? 1 : ea + 0.8, b = eb < 0 ? 1 : eb + 0.8;
       if (n - a - b < 8) continue;
+      for (let i = 1; i + 3 < q.length; i += 2) tuile((q[i] + q[i + 2]) / 2, (q[i + 1] + q[i + 3]) / 2).bordures.push([q[i], q[i + 1], q[i + 2], q[i + 3], w / 2, l.cum[(i - 1) / 2], n, a + 3.6, b + 3.6, i]);
       const pointilles = (dec, d0, d1) => { for (let d = d0 + 2; d < d1; d += 12) trait(d, Math.min(d + 3, d1), dec, 0.13, blanc); };
       let J = null, nord = 0, su = 0, slp = false, le = laurierEst.has(q) ? (q.at(-2) > q[1] ? 1 : -1) : fullum.has(q) ? (q.at(-1) > q[2] ? 1 : -1) : 0;
       if (c >= 5 && long(PJ, q)) {
@@ -537,7 +649,8 @@ function construire(S, scene, renderer) {
       }
       else {
         for (const dec of [-0.17, 0.17]) trait(a2, n - b2, dec, 0.12, jaune);
-        if (!long(SD, q)) for (const dec of [-w / 4, w / 4]) pointilles(dec, a2, n - b2);
+        if (mroyal.has(q)) for (const dec of [-3.6, 3.6]) trait(a2, n - b2, dec, 0.12, blanc);
+        else if (!long(SD, q)) for (const dec of [-w / 4, w / 4]) pointilles(dec, a2, n - b2);
       }
     }
     const carrefours = new Map();
@@ -564,16 +677,24 @@ function construire(S, scene, renderer) {
         for (let q = 0; q < 3; q++) { const f = 0.4 + q * 0.25; ampoule(p.x + Math.sin(inc) * lb * f * Math.sin(a), y0 + Math.cos(inc) * lb * f + 0.2, p.y + Math.sin(inc) * lb * f * Math.cos(a), "#fff1c9", 0.26); }
       }
     }
+    const CARRO = HQ ? profilAuto() : null;
     const rv = alea(9), teintes = ["#7a1f2b", "#2b3a55", "#d9d9de", "#1c1d22", "#58606e", "#8a6d3b", "#2f5d50"];
     for (const t of stu) for (const dec of t.decs) for (let d = t.a + 3; d + 3 < t.n - t.b; d += 6.4) {
       if (rv() < 0.2) continue;
       const p = sur(t.l, d, dec);
       if (!libre(p.x, p.y)) continue;
       const yaw = Math.atan2(-p.uy, p.ux) + (rv() - 0.5) * 0.04, ox = p.ux * 0.2, oz = p.uy * 0.2;
-      bloc(p.x, 0.25, p.y, yaw, 4.3, 0.75, 1.8, teintes[Math.floor(rv() * teintes.length)]);
-      bloc(p.x - ox, 1, p.y - oz, yaw, 2.3, 0.6, 1.62, "#1d2233");
-      bloc(p.x - ox, 1.6, p.y - oz, yaw, 2.2, 0.1, 1.5, "#eef3ff");
-      bloc(p.x + p.ux * 1.4, 1, p.y + p.uy * 1.4, yaw, 1.1, 0.06, 1.6, "#eef3ff");
+      const teinte = teintes[Math.floor(rv() * teintes.length)];
+      if (CARRO) {
+        const T = tuile(p.x, p.y).sol, m = poser(p.x, 0, p.y, yaw, 1, 1, 1);
+        ajouter(T, CARRO[0], m, coul(teinte)); ajouter(T, CARRO[1], poser(p.x, 0, p.y, yaw, 1, 1, 1), coul("#1d2233"));
+        bloc(p.x - ox, 1.52, p.y - oz, yaw, 1.5, 0.08, 1.5, "#eef3ff"); bloc(p.x + p.ux * 1.55, 1.0, p.y + p.uy * 1.55, yaw, 0.9, 0.05, 1.5, "#eef3ff");
+      } else {
+        bloc(p.x, 0.25, p.y, yaw, 4.3, 0.75, 1.8, teinte);
+        bloc(p.x - ox, 1, p.y - oz, yaw, 2.3, 0.6, 1.62, "#1d2233");
+        bloc(p.x - ox, 1.6, p.y - oz, yaw, 2.2, 0.1, 1.5, "#eef3ff");
+        bloc(p.x + p.ux * 1.4, 1, p.y + p.uy * 1.4, yaw, 1.1, 0.06, 1.6, "#eef3ff");
+      }
       for (const al of [-1.35, 1.35]) for (const la of [-0.82, 0.82]) bloc(p.x + p.ux * al - p.uy * la, 0.33, p.y + p.uy * al + p.ux * la, yaw, 0.33, 0.33, 0.2, "#111318", "sol", G.roue);
     }
     const rp = alea(5), feuillage = ["#24493d", "#2d5644", "#3b5f47"], arbuste = ["#3b5f47", "#4a6b4c", "#7a3a35"];
@@ -614,6 +735,7 @@ function construire(S, scene, renderer) {
 
   const grille = new Map(), CEL = 25;
   const cle = (i, j) => i * 10000 + j;
+  let porteMetro = null;
   const dansPoly = (x, z, p) => { let r = false; for (let i = 1, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < ((p[j] - p[i]) * (z - p[i + 1])) / (p[j + 1] - p[i + 1]) + p[i]) r = !r; return r; };
   const trouver = (pt) => (pt ? E.bat.find((b) => pt[0] > b.bb[0] && pt[0] < b.bb[2] && pt[1] > b.bb[1] && pt[1] < b.bb[3] && dansPoly(pt[0], pt[1], b.p)) : null);
   const edicule = trouver(D.places.edicule), kiosqueB = trouver(D.places.kiosque), eglises = (D.places.eglises || []).map(trouver).filter(Boolean);
@@ -639,6 +761,7 @@ function construire(S, scene, renderer) {
       const a = pts[i], c = pts[(i + 1) % pts.length], dx = c.x - a.x, dz = c.y - a.y, n = Math.hypot(dx, dz);
       if (n < 0.05) continue;
       const nx = -dz / n, nz = dx / n, u0 = u / 32, u1 = (u + n) / 32;
+      if (n > 3.5 && h > 5) t.facades.push([a.x, a.y, c.x, c.y, h, b.i * 7 + i]);
       som(W, a.x, 0, a.y, nx, 0, nz, brique, u0, 0); som(W, c.x, 0, c.y, nx, 0, nz, brique, u1, 0); som(W, c.x, h, c.y, nx, 0, nz, brique, u1, vh);
       som(W, a.x, 0, a.y, nx, 0, nz, brique, u0, 0); som(W, c.x, h, c.y, nx, 0, nz, brique, u1, vh); som(W, a.x, h, a.y, nx, 0, nz, brique, u0, vh);
       u += n;
@@ -724,8 +847,8 @@ function construire(S, scene, renderer) {
     if (sousV(a.x, a.y)) continue;
     if (a.c) {
       bloc(a.x, 0, a.y, 0, 0.22, 1.2, 0.22, "#3a2a24", "sol", G.cyl);
-      for (const [y, s, h, c] of [[1, 2.4, 3.6, "#1a3d3c"], [2.6, 1.9, 3.2, "#21504c"], [4.2, 1.3, 2.8, "#2b5f59"]]) bloc(a.x, y * a.h / 9, a.y, a.i, s * a.h / 9, h * a.h / 9, s * a.h / 9, c, "sol", G.cone);
-      bloc(a.x, 6.3 * a.h / 9, a.y, a.i, 0.5 * a.h / 9, 1.2 * a.h / 9, 0.5 * a.h / 9, "#e6eefc", "sol", G.cone);
+      for (const [y, s, h, c] of [[1, 2.4, 3.6, "#1a3d3c"], [2.6, 1.9, 3.2, "#21504c"], [4.2, 1.3, 2.8, "#2b5f59"]]) bloc(a.x, y * a.h / 9, a.y, a.i, s * a.h / 9, h * a.h / 9, s * a.h / 9, c, "sol", HQ ? G.cone12 : G.cone);
+      bloc(a.x, 6.3 * a.h / 9, a.y, a.i, 0.5 * a.h / 9, 1.2 * a.h / 9, 0.5 * a.h / 9, "#e6eefc", "sol", HQ ? G.cone12 : G.cone);
     } else {
       const h = a.h * 0.85;
       bloc(a.x, 0, a.y, 0, 0.22, h * 0.72, 0.22, "#2b2733", "sol", G.tronc);
@@ -758,7 +881,7 @@ function construire(S, scene, renderer) {
 
   const sapin = (x, z, h, lum, i, y0 = 0) => {
     bloc(x, y0, z, 0, 0.06 * h, 0.1 * h, 0.06 * h, "#3a2419", "sol", G.cyl);
-    for (let k = 0; k < 5; k++) bloc(x, y0 + h * (0.06 + k * 0.17), z, k, h * 0.34 * (1 - k * 0.17), h * 0.36, h * 0.34 * (1 - k * 0.17), k % 2 ? "#1c5a41" : "#174b38", "sol", G.cone);
+    for (let k = 0; k < 5; k++) bloc(x, y0 + h * (0.06 + k * 0.17), z, k, h * 0.34 * (1 - k * 0.17), h * 0.36, h * 0.34 * (1 - k * 0.17), k % 2 ? "#1c5a41" : "#174b38", "sol", HQ ? G.cone12 : G.cone);
     for (let k = 0; k < lum; k++) { const b = (k + 0.5) / lum, a = k * 2.4, R = h * 0.34 * (1 - b) + 0.15; ampoule(x + Math.cos(a) * R, y0 + h * (0.1 + b * 0.82), z + Math.sin(a) * R, MULTI[(k + i) % 6], h > 12 ? 0.42 : 0.3); }
     if (lum > 20) ampoule(x, y0 + h * 1.02, z, "#ffd23f", 2.2, -1);
   };
@@ -813,6 +936,19 @@ function construire(S, scene, renderer) {
     bloc(cx + 1.2, h + 1.2, cz - 0.8, 0, 1.6, 0.9, 1.4, "#5a9e5f", "sol", G.boule);
     flaque(cx, cz, 14, "#bfe6ff");
     enGrille(b);
+    const cible = D.places.metros && D.places.metros[0];
+    if (cible) {
+      let best = null;
+      for (let i = 0; i < pts.length; i++) { const a = pts[i], c = pts[(i + 1) % pts.length], n = Math.hypot(c.x - a.x, c.y - a.y); if (n < 3) continue; const mx = (a.x + c.x) / 2, mz = (a.y + c.y) / 2, d = Math.hypot(mx - cible[0], mz - cible[1]); if (!best || d < best.d) best = { d, mx, mz, ux: (c.x - a.x) / n, uz: (c.y - a.y) / n }; }
+      const { mx, mz, ux, uz } = best, nx = -uz, nz = ux, yaw = Math.atan2(-uz, ux);
+      bloc(mx + nx * 0.08, 0, mz + nz * 0.08, yaw, 2.6, 2.75, 0.12, "#2a3140");
+      bloc(mx + nx * 0.15, 0, mz + nz * 0.15, yaw, 2.3, 2.55, 0.02, "#fff4dc", "lueur");
+      bloc(mx + nx * 0.17, 0, mz + nz * 0.17, yaw, 0.06, 2.55, 0.03, "#2a3140");
+      bloc(mx + nx * 0.2, 2.85, mz + nz * 0.2, yaw, 1.1, 0.6, 0.1, "#2d6fdd", "lueur");
+      bloc(mx + nx * 0.26, 2.95, mz + nz * 0.26, yaw, 0.5, 0.4, 0.02, "#ffffff", "lueur");
+      flaque(mx + nx * 2, mz + nz * 2, 6, "#fff4dc");
+      porteMetro = { x: mx + nx * 0.9, z: mz + nz * 0.9, nx, nz };
+    }
   }
   if (kiosqueB) {
     const pts = contour(kiosqueB), b = kiosqueB, cx = (b.bb[0] + b.bb[2]) / 2, cz = (b.bb[1] + b.bb[3]) / 2, t = tuile(cx, cz), rk = alea(55);
@@ -1007,7 +1143,7 @@ function construire(S, scene, renderer) {
   const statique = new THREE.Group();
   const [tFen, tLum, tRel] = textures(renderer);
   const mSol = enrichir(new THREE.MeshLambertMaterial({ vertexColors: true }), false);
-  const mMurs = new THREE.MeshLambertMaterial({ vertexColors: true, map: tFen, emissiveMap: tLum, emissive: 0xffffff, normalMap: tRel });
+  const mMurs = new THREE.MeshLambertMaterial({ vertexColors: true, map: tFen, emissiveMap: tLum, emissive: 0xffffff, emissiveIntensity: 1.7, normalMap: tRel });
   const mLueur = new THREE.MeshBasicMaterial({ vertexColors: true });
   const tPave = paves(renderer), tPierre = pierres(renderer);
   const mPave = new THREE.MeshLambertMaterial({ map: tPave.map, normalMap: tPave.normal, vertexColors: true });
@@ -1018,7 +1154,7 @@ function construire(S, scene, renderer) {
   const groupes = [];
   for (const t of tuiles.values()) {
     const g = new THREE.Group();
-    g.userData = { cx: t.cx, cz: t.cz };
+    g.userData = { cx: t.cx, cz: t.cz, t };
     if (t.sol.p.length) g.add(new THREE.Mesh(geo(t.sol), mSol));
     if (t.murs.p.length) g.add(new THREE.Mesh(geo(t.murs), mMurs));
     if (t.lueur.p.length) g.add(new THREE.Mesh(geo(t.lueur), mLueur));
@@ -1040,15 +1176,20 @@ function construire(S, scene, renderer) {
     const L = lot(), N = 96, x0 = -3800, x1 = -1440, z0 = -1500, z1 = 2000;
     const foret = [new THREE.Color("#143528"), new THREE.Color("#1f5038"), new THREE.Color("#2a6648")], blancN = new THREE.Color("#eef3ff"), bas = new THREE.Color("#2b3550");
     const neigeF = (y, n) => { const t = Math.min(1, Math.max(0, (y - 130 + (n - 0.5) * 40) / 55)); return t * t * (3 - 2 * t); };
-    const P = (i, j) => { const x = x0 + ((x1 - x0) * i) / N, z = z0 + ((z1 - z0) * j) / N; return [x, haut(x, z) + (hash(i * 31 + j) - 0.5) * 4, z]; };
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-      const a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), d = P(i, j + 1);
-      for (const [p, q, s] of [[a, d, c], [a, c, b]]) {
-        V1.set(q[0] - p[0], q[1] - p[1], q[2] - p[2]); V2.set(s[0] - p[0], s[1] - p[1], s[2] - p[2]); V1.cross(V2).normalize();
-        if (V1.y < 0) V1.negate();
-        const t = new THREE.Color().copy(foret[Math.floor(hash(i * 7 + j * 13) * 3)]).lerp(bas, Math.max(0, 1 - p[1] / 14)).lerp(blancN, neigeF(p[1], hash(i * 5 + j * 11)));
-        for (const v of [p, q, s]) som(L, v[0], v[1], v[2], V1.x, V1.y, V1.z, t);
+    {
+      const M2 = 160, pos = [], col = [], idx = [], t = new THREE.Color(), f1 = new THREE.Color();
+      for (let j = 0; j <= M2; j++) for (let i = 0; i <= M2; i++) {
+        const x = x0 + ((x1 - x0) * i) / M2, z = z0 + ((z1 - z0) * j) / M2, y = haut(x, z) + (Math.sin(x * 0.02) * Math.cos(z * 0.017) + Math.sin(x * 0.053 + z * 0.041)) * 2.2;
+        pos.push(x, y, z);
+        const v = 0.5 + 0.5 * Math.sin(x * 0.011 + Math.cos(z * 0.013) * 2.0);
+        f1.copy(foret[0]).lerp(foret[2], v);
+        t.copy(f1).lerp(bas, Math.max(0, 1 - y / 14)).lerp(blancN, neigeF(y, 0.5 + 0.5 * Math.sin(x * 0.03 + z * 0.021)));
+        col.push(t.r, t.g, t.b);
       }
+      for (let j = 0; j < M2; j++) for (let i = 0; i < M2; i++) { const a = j * (M2 + 1) + i, b = a + 1, c = a + M2 + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+      const gT = new THREE.BufferGeometry();
+      gT.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); gT.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); gT.setIndex(idx); gT.computeVertexNormals();
+      scene.add(new THREE.Mesh(gT, new THREE.MeshLambertMaterial({ vertexColors: true, fog: false })));
     }
     for (let k = 0; k < 4200; k++) {
       const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0), y = haut(x, z);
@@ -1097,14 +1238,81 @@ function construire(S, scene, renderer) {
     const mm = matFeux(1e5, 0.6); scene.add(nuageFeux(F, mm)); horloges.push(mm);
   }
 
-  return { groupes, grille, CEL, horloges, viaduc: V };
+  const mDetail = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const BOIS = ["#5b4a42", "#3f4a5a", "#6a3b36", "#2f4d45", "#54504a", "#4b3f55"], CORN = ["#2f2a33", "#4a3b33", "#3a3f4a", "#5a2f2c"], FER = "#1e1c22", NEIGE = "#eef3ff";
+  const neigeBanc = coul("#e3eafa"), neigeOmbre = coul("#c9d3ec");
+  const bancs = (t) => {
+    const L = lot();
+    for (const [ax, az, bx, bz, h, d0, n, a, b, gr] of t.bordures) {
+      const len = Math.hypot(bx - ax, bz - az);
+      if (len < 0.5) continue;
+      const ux = (bx - ax) / len, uz = (bz - az) / len, nx = -uz, nz = ux, s0 = Math.max(0, a - d0), s1 = Math.min(len, n - b - d0);
+      if (s1 - s0 < 1) continue;
+      for (const sg of [-1, 1]) {
+        const rb = alea(gr * 13 + (sg > 0 ? 7 : 3)), prof = [[0.12, 0.02], [0.4, 0.42], [0.75, 0.55], [1.05, 0.38], [1.3, 0.02]];
+        let prev = null;
+        for (let s = s0; s <= s1 + 1e-6; s += 1.2) {
+          const ss = Math.min(s, s1), amp = 0.7 + rb() * 0.6, tap = Math.min(1, (ss - s0) / 1.5, (s1 - ss) / 1.5);
+          const sec = prof.map(([o, y]) => [ax + ux * ss + nx * sg * (h + o), y * amp * tap + 0.02, az + uz * ss + nz * sg * (h + o)]);
+          if (prev) for (let k = 0; k + 1 < sec.length; k++) {
+            const p0 = prev[k], p1 = sec[k], p2 = sec[k + 1], p3 = prev[k + 1], dy = prof[k + 1][1] - prof[k][1], dl = prof[k + 1][0] - prof[k][0], ln = Math.hypot(dy, dl);
+            quadL(L, p0, p1, p2, p3, [nx * sg * (-dy / ln), dl / ln, nz * sg * (-dy / ln)], k === 0 ? neigeOmbre : neigeBanc);
+          }
+          prev = sec;
+          if (ss >= s1) break;
+        }
+      }
+    }
+    return L.p.length ? new THREE.Mesh(geo(L), mSol) : null;
+  };
+  const detailler = (t) => {
+    const grp = new THREE.Group(), nb = HQ || t.bordures.length < 40 ? bancs(t) : null;
+    if (nb) grp.add(nb);
+    const mf = facadesDe(t);
+    if (mf) grp.add(mf);
+    return grp.children.length ? grp : null;
+  };
+  const facadesDe = (t) => {
+    if (!t.facades.length) return null;
+    const L = lot(), B = (x, y, z, yaw, sx, sy, sz, hex, rz = 0) => ajouter(L, G.boite, poser(x, y, z, yaw, sx, sy, sz, 0, rz), coul(hex));
+    for (const [ax, az, cx, cz, h, graine] of t.facades) {
+      const dx = cx - ax, dz = cz - az, n = Math.hypot(dx, dz), ux = dx / n, uz = dz / n, nx = -uz, nz = ux, mx = (ax + cx) / 2, mz = (az + cz) / 2;
+      if (distRue(mx + nx * 1.5, mz + nz * 1.5) > 6.5) continue;
+      const rr = alea(graine), yaw = Math.atan2(-uz, ux), P = (al, d) => [mx + ux * al + nx * d, mz + uz * al + nz * d];
+      const cc = CORN[Math.floor(rr() * CORN.length)];
+      let [x, z] = P(0, 0.2);
+      B(x, h - 0.62, z, yaw, n + 0.3, 0.62, 0.45, cc); [x, z] = P(0, 0.22); B(x, h, z, yaw, n + 0.3, 0.07, 0.47, NEIGE);
+      for (let al = -n / 2 + 0.5; al < n / 2 - 0.3; al += 1.3) { [x, z] = P(al, 0.15); B(x, h - 0.98, z, yaw, 0.14, 0.36, 0.3, cc); }
+      const etages = Math.floor(h / 3.2);
+      if (h > 14 || etages < 2 || n < 5 || rr() > 0.6) continue;
+      const bois = BOIS[Math.floor(rr() * BOIS.length)], lb = n - 0.6;
+      for (let f = 1; f < Math.min(3, etages); f++) {
+        const y = f * 3.2;
+        [x, z] = P(0, 0.55); B(x, y - 0.14, z, yaw, lb, 0.14, 1.1, bois); B(x, y, z, yaw, lb - 0.1, 0.04, 1.0, NEIGE);
+        [x, z] = P(0, 1.08); for (const yy of [0.5, 0.95]) B(x, y + yy, z, yaw, lb, 0.05, 0.05, FER);
+        for (const s of [-1, 1]) { [x, z] = P(s * lb / 2, 0.55); B(x, y + 0.95, z, yaw, 0.05, 0.05, 1.1, FER); }
+        for (let al = -lb / 2; al <= lb / 2 + 0.01; al += 0.9) { [x, z] = P(al, 1.08); B(x, y, z, yaw, 0.04, 0.95, 0.04, FER); }
+        for (let al = -lb / 2 + 0.1; al <= lb / 2; al += Math.max(2.5, lb / 3)) { [x, z] = P(al, 1.0); B(x, y - 3.2, z, yaw, 0.11, 3.06, 0.11, FER); }
+      }
+      if (n >= 6.5 && rr() < 0.75) {
+        const sens = rr() < 0.5 ? 1 : -1, haut = lb / 2 - 0.4, run = 3.9, th = Math.atan2(3.2, run), lg = Math.hypot(3.2, run);
+        for (let k = 0; k < 12; k++) { const al = sens * (haut - (k + 0.5) * run / 12), y = 3.2 - (k + 1) * 3.2 / 12; [x, z] = P(al, 1.55); B(x, y, z, yaw, 0.34, 0.05, 0.9, k % 2 ? FER : "#2a2730"); }
+        for (const d of [1.1, 2.0]) { const al = sens * (haut - run / 2); [x, z] = P(al, d); B(x, 1.6 - 0.06, z, yaw, lg, 0.08, 0.05, FER, sens * th); B(x, 2.5, z, yaw, lg, 0.05, 0.05, FER, sens * th); }
+        [x, z] = P(sens * (haut - run), 1.55); B(x, 0, z, yaw, 0.1, 0.9, 0.9, FER);
+      }
+    }
+    if (!L.p.length) return null;
+    return new THREE.Mesh(geo(L), mDetail);
+  };
+
+  return { groupes, grille, CEL, horloges, viaduc: V, porteMetro, detailler };
 }
 
 function ciel(scene, lent) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(5000, 32, 16), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: `varying vec3 vD; void main() { vD = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }`,
-    fragmentShader: `varying vec3 vD; void main() { float h = max(vD.y, 0.0); vec3 c = mix(vec3(0.12, 0.135, 0.27), vec3(0.016, 0.024, 0.07), pow(h, 0.55)); c += vec3(0.045, 0.04, 0.045) * exp(-h * 14.0); gl_FragColor = vec4(c, 1.0); }`,
+    fragmentShader: `varying vec3 vD; void main() { float h = max(vD.y, 0.0); vec3 c = mix(vec3(0.12, 0.135, 0.27), vec3(0.016, 0.024, 0.07), pow(h, 0.55)); c += vec3(0.045, 0.04, 0.045) * exp(-h * 14.0) + vec3(0.09, 0.05, 0.035) * exp(-h * 9.0); gl_FragColor = vec4(pow(c, vec3(2.2)), 1.0); }`,
   }));
   m.renderOrder = -1; m.frustumCulled = false;
   scene.add(m);
@@ -1134,7 +1342,27 @@ function ciel(scene, lent) {
   astre.position.z = 1; lune.add(halo, astre); lune.position.copy(dir).multiplyScalar(4300);
   for (const o of [halo, astre]) o.frustumCulled = false;
   scene.add(lune);
-  return { mat: etoiles.material, lune, dir };
+  const nuages = new THREE.ShaderMaterial({
+    uniforms: { temps: { value: 0 }, echelle: { value: 1 }, lune: { value: dir } },
+    transparent: true, depthWrite: false, fog: false, side: THREE.BackSide,
+    vertexShader: `varying vec3 vD; void main() { vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }`,
+    fragmentShader: `varying vec3 vD; uniform float temps; uniform vec3 lune;
+float h21(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float bruit(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + 1.0), f.x), f.y); }
+float fbm(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * bruit(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
+void main() {
+  vec3 d = normalize(vD);
+  if (d.y < 0.01) discard;
+  vec2 uv = d.xz / (d.y + 0.12) * 1.4 + vec2(temps * 0.006, temps * 0.0022);
+  float f = fbm(uv), a = smoothstep(0.48, 0.78, f) * smoothstep(0.01, 0.22, d.y) * 0.8;
+  float m = max(dot(d, lune), 0.0);
+  vec3 c = mix(vec3(0.08, 0.09, 0.15), vec3(0.62, 0.66, 0.8), pow(m, 5.0) * 0.85 + 0.1) * (0.7 + 0.5 * f);
+  gl_FragColor = vec4(pow(c, vec3(2.2)), a);
+}`,
+  });
+  const voile = new THREE.Mesh(new THREE.SphereGeometry(4900, 32, 16), nuages);
+  voile.renderOrder = 5; voile.frustumCulled = false; scene.add(voile);
+  return { mat: etoiles.material, lune, dir, nuages };
 }
 
 function neige(scene) {
@@ -1147,12 +1375,13 @@ function neige(scene) {
       void main() { vec3 q = position * 50.0; q.y -= temps * (0.8 + position.x * 0.7); q.x += sin(temps * 0.6 + position.z * 30.0) * 1.2; q.z += cos(temps * 0.5 + position.y * 20.0) * 0.8;
         vec3 w = mod(q - cam + 25.0, 50.0) - 25.0 + cam; vec4 mv = modelViewMatrix * vec4(w, 1.0); float d = max(0.1, -mv.z);
         vA = 1.0 - smoothstep(12.0, 25.0, length(w - cam)); gl_PointSize = clamp(0.07 * echelle / d, 1.0, 9.0); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `varying float vA; void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot(q, q); if (r > 1.0) discard; gl_FragColor = vec4(vec3(0.95, 0.97, 1.0) * (1.0 - r) * vA * 0.85, 1.0); }`,
+    fragmentShader: `varying float vA; void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot(q, q); if (r > 1.0) discard; gl_FragColor = vec4(pow(vec3(0.95, 0.97, 1.0) * (1.0 - r) * vA * 0.85, vec3(2.2)), 1.0); }`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
   const o = new THREE.Points(g, m);
   o.frustumCulled = false;
   scene.add(o);
+  m.objet = o;
   return m;
 }
 
@@ -1166,25 +1395,36 @@ function acteurs(scene) {
     o.frustumCulled = false; o.count = 0; scene.add(o);
     return o;
   };
+  const [carrosserie, vitrage] = HQ ? profilAuto() : [null, null];
   const corps = inst(modele((a) => {
-    a(G.boite, 0, 0, -0.09, 0.22, 0.82, 0.16, "#1d1f2e"); a(G.boite, 0, 0, 0.09, 0.22, 0.82, 0.16, "#1d1f2e");
-    a(G.boite, 0, 0.78, 0, 0.32, 0.66, 0.46, "#ffffff"); a(G.boite, 0, 0.84, -0.29, 0.13, 0.56, 0.12, "#e8e8e8"); a(G.boite, 0, 0.84, 0.29, 0.13, 0.56, 0.12, "#e8e8e8");
+    if (HQ) {
+      for (const z of [-0.09, 0.09]) a(G.capsule, 0, 0, z, 0.17, 0.86, 0.17, "#1d1f2e");
+      a(G.capsule, 0, 0.7, 0, 0.36, 0.8, 0.48, "#ffffff");
+      for (const z of [-0.29, 0.29]) a(G.capsule, 0, 0.8, z, 0.13, 0.62, 0.13, "#e8e8e8");
+    } else {
+      a(G.boite, 0, 0, -0.09, 0.22, 0.82, 0.16, "#1d1f2e"); a(G.boite, 0, 0, 0.09, 0.22, 0.82, 0.16, "#1d1f2e");
+      a(G.boite, 0, 0.78, 0, 0.32, 0.66, 0.46, "#ffffff"); a(G.boite, 0, 0.84, -0.29, 0.13, 0.56, 0.12, "#e8e8e8"); a(G.boite, 0, 0.84, 0.29, 0.13, 0.56, 0.12, "#e8e8e8");
+    }
   }), mL, 3000, true);
-  const tete = inst(modele((a) => { a(G.boule, 0, 1.58, 0, 0.14, 0.15, 0.14, "#f0c3a0"); a(G.boite, 0, 1.36, 0, 0.18, 0.1, 0.3, "#d7dbe6"); }), mL, 3000);
-  const tuque = inst(modele((a) => { a(G.cone, 0, 1.62, 0, 0.15, 0.26, 0.15, "#ffffff"); a(G.boule, 0, 1.9, 0, 0.06, 0.06, 0.06, "#ffffff"); }), mL, 3000, true);
+  const tete = inst(modele((a) => { a(HQ ? G.sphere : G.boule, 0, 1.58, 0, 0.14, 0.15, 0.14, "#f0c3a0"); a(HQ ? G.capsule : G.boite, 0, HQ ? 1.33 : 1.36, 0, 0.22, HQ ? 0.16 : 0.1, 0.3, "#d7dbe6"); }), mL, 3000);
+  const tuque = inst(modele((a) => { a(HQ ? G.cone12 : G.cone, 0, 1.62, 0, 0.15, 0.26, 0.15, "#ffffff"); a(HQ ? G.sphere : G.boule, 0, 1.9, 0, 0.06, 0.06, 0.06, "#ffffff"); }), mL, 3000, true);
   const velo = inst(modele((a) => {
     for (const x of [-0.52, 0.52]) a(G.roue, x, 0.34, 0, 0.34, 0.34, 0.05, "#16171f");
     a(G.boite, 0, 0.5, 0, 0.95, 0.05, 0.05, "#c7ccd8", 0, -0.35); a(G.boite, 0.05, 0.78, 0, 0.75, 0.05, 0.05, "#c7ccd8"); a(G.boite, 0.42, 0.86, 0, 0.06, 0.1, 0.5, "#c7ccd8");
   }), mL, 900);
   const auto = inst(modele((a) => {
-    a(G.boite, 0, 0.28, 0, 4.3, 0.74, 1.8, "#ffffff"); a(G.boite, -0.25, 1.02, 0, 2.3, 0.6, 1.66, "#1c2438"); a(G.boite, -0.25, 1.6, 0, 2.1, 0.06, 1.6, "#ffffff");
+    if (HQ) {
+      a(carrosserie, 0, 0, 0, 1, 1, 1, "#ffffff"); a(vitrage, 0, 0, 0, 1, 1, 1, "#1c2438");
+      for (const x of [-2.2, 2.22]) a(G.boite, x, 0.3, 0, 0.12, 0.22, 1.7, "#2a2c33");
+    } else { a(G.boite, 0, 0.28, 0, 4.3, 0.74, 1.8, "#ffffff"); a(G.boite, -0.25, 1.02, 0, 2.3, 0.6, 1.66, "#1c2438"); a(G.boite, -0.25, 1.6, 0, 2.1, 0.06, 1.6, "#ffffff"); }
     for (const x of [-1.35, 1.35]) for (const z of [-0.82, 0.82]) a(G.roue, x, 0.34, z, 0.34, 0.34, 0.24, "#111218");
   }), mL, 500, true);
   const autobus = inst(modele((a) => {
-    a(G.boite, 0, 0.35, 0, 12, 1.35, 2.55, "#0b6bbf"); a(G.boite, 0, 2.75, 0, 12, 0.5, 2.55, "#f1f5ff");
+    if (HQ) { a(caisse(11.9, 2.45, 0.5, 1.12, 0.35), 0, 0, 0, 1, 1, 1, "#0b6bbf"); a(caisse(11.9, 2.45, 0.5, 0.42, 2.66), 0, 0, 0, 1, 1, 1, "#f1f5ff"); }
+    else { a(G.boite, 0, 0.35, 0, 12, 1.35, 2.55, "#0b6bbf"); a(G.boite, 0, 2.75, 0, 12, 0.5, 2.55, "#f1f5ff"); }
     for (const x of [-3.6, 3.8]) for (const z of [-1.2, 1.2]) a(G.roue, x, 0.5, z, 0.5, 0.5, 0.3, "#111218");
   }), mL, 120);
-  const vitres = inst(modele((a) => { a(G.boite, 0, 1.7, 0, 11.6, 1.05, 2.58, "#ffe2a0"); a(G.boite, 6.01, 1.6, 0, 0.02, 1.4, 2.2, "#bfe0ff"); }), mB, 120);
+  const vitres = inst(modele((a) => { if (HQ) a(caisse(11.8, 2.4, 0.48, 1.2, 1.5, 0.08), 0, 0, 0, 1, 1, 1, "#ffe2a0"); else a(G.boite, 0, 1.7, 0, 11.6, 1.05, 2.58, "#ffe2a0"); a(G.boite, 6.06, 1.55, 0, 0.02, 1.3, 2.1, "#bfe0ff"); }), mB, 120);
   const souffleuse = inst(modele((a) => {
     a(G.boite, 2.6, 0.6, 0, 2.4, 2, 2.4, "#ffa21f"); a(G.boite, 2.9, 1.6, 0, 1.4, 0.9, 2.2, "#24304a"); a(G.boite, -1.4, 0.6, 0, 5.4, 2.2, 2.5, "#eaf1ff");
     a(G.boite, 4.4, 0.1, 0, 0.3, 1.1, 3.6, "#ffcf33", 0, 0.3); for (const x of [-2.8, -0.6, 2.6]) for (const z of [-1.1, 1.1]) a(G.roue, x, 0.55, z, 0.55, 0.55, 0.35, "#111218");
@@ -1202,7 +1442,8 @@ function acteurs(scene) {
 }
 
 export function creer(S, { canvas, pause, lent, sortir }) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: (devicePixelRatio || 1) < 2, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+  const P = post(renderer);
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog("#2a2d50", 25, LOIN);
   const camera = new THREE.PerspectiveCamera(70, 1, 0.4, 9000);
@@ -1214,7 +1455,7 @@ export function creer(S, { canvas, pause, lent, sortir }) {
   lune.position.copy(CIEL.dir); scene.add(lune);
   const flocons = lent ? null : neige(scene);
   const A = acteurs(scene);
-  const horloges = [...M.horloges, mEtoiles, A.mat], echelles = flocons ? [...horloges, flocons] : horloges;
+  const horloges = [...M.horloges, mEtoiles, A.mat, CIEL.nuages], echelles = flocons ? [...horloges, flocons] : horloges;
   const E = S.etat(), sur = S.sur;
 
   let actif = false, raf = 0, avant = 0, temps = 0, yaw = 0, pitch = 0, pas = 0, ratio = Math.min(1.5, devicePixelRatio || 1), lentes = 0, rapides = 0;
@@ -1247,6 +1488,18 @@ export function creer(S, { canvas, pause, lent, sortir }) {
     return V.hs(m.s, m.t) + (m.s > V.P0 - 2 && m.s < V.P1 + 2 && Math.abs(m.t) < m.w - 1 ? 0.33 : 0);
   }
   const ok = (x, z) => libre(x, z) && niveau(x, z) !== null;
+  const WG = wagon(scene);
+  let metro = false, balance = 0;
+  function entrerMetro() {
+    changerMode("pieton"); metro = true; WG.g.visible = true;
+    pos.set(0, 0, 0); yaw = -Math.PI / 2; pitch = -0.05; pied = 0;
+    montrer("Dans le métro : passe une des portes du wagon pour ressortir à la station Mont-Royal.");
+  }
+  function sortirMetro() {
+    metro = false; WG.g.visible = false;
+    const pm = M.porteMetro;
+    pos.set(pm.x + pm.nx * 2.4, 0, pm.z + pm.nz * 2.4); yaw = Math.atan2(-pm.nx, -pm.nz); pied = 0;
+  }
   const zoneSkate = () => { if (!V) return false; const m = V.proj(pos.x, pos.z); return m.s > V.P0 - 2 && m.s < V.P1 + 2 && Math.abs(m.t) < m.w && pied < 3; };
   const skateurs = [], flaneurs = [], LD = S.ligne(S.etat().D.parcours.Duluth);
   let dMin = Infinity, dMax = -Infinity;
@@ -1256,7 +1509,7 @@ export function creer(S, { canvas, pause, lent, sortir }) {
 
   function taille() {
     const w = innerWidth, h = innerHeight;
-    renderer.setPixelRatio(ratio); renderer.setSize(w, h, false);
+    renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); P.taille(Math.round(w * ratio), Math.round(h * ratio));
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const e = (h * ratio) / (2 * Math.tan((camera.fov * Math.PI) / 360));
     for (const m of echelles) m.uniforms.echelle.value = e;
@@ -1279,6 +1532,7 @@ export function creer(S, { canvas, pause, lent, sortir }) {
     for (const p of E.skieurs) { const b = sur(p.l, p.d, p.dec); if (proche(b.x, b.y)) gens(b.x, 0.05, b.y, cap(b.ux * p.s, b.uy * p.s), p.m, p.t, 1, -0.2); }
     for (const p of E.patineurs) if (proche(p.x, p.y)) gens(p.x, 0.12, p.y, -p.a, p.m, p.t, 1, Math.sin(p.f) * 0.12);
     for (const m of E.marches) for (const p of m.gens) { const x = p.x + Math.cos(p.f) * p.r, z = p.y + Math.sin(p.f) * p.r * 3; if (proche(x, z)) gens(x, 0, z, p.f * 3, p.m, p.t); }
+    if (metro) for (const [k, x, z] of [[0, -3.2, 0.4], [1, 2.6, -0.5], [2, 3.4, 0.3], [3, -6.6, -0.3], [4, 6.9, 0.45]]) gens(x, WG.MY, z, k * 1.3 + Math.sin(temps * 0.7 + k) * 0.2, MANTEAUX_RUE[k % MANTEAUX_RUE.length], MANTEAUX_RUE[(k + 2) % MANTEAUX_RUE.length]);
     if (V) for (const k of skateurs) { const [x, z, ux, uz] = V.point(k.s, k.t), sg = Math.sign(k.v); if (proche(x, z)) gens(x, 0.43 + V.hs(k.s, k.t), z, cap(ux * sg, uz * sg), k.m, k.tq, 1, Math.sin(k.f) * 0.18); }
     for (const p of flaneurs) { const b = sur(LD, p.d, p.dec), sg = Math.sign(p.v); if (proche(b.x, b.y)) gens(b.x, Math.abs(Math.sin(p.f)) * 0.05, b.y, cap(b.ux * sg, b.uy * sg), p.m, p.t); }
     for (const p of E.godin) if (proche(p.x, p.y)) gens(p.x + Math.cos(p.f) * p.r, 0, p.y + Math.sin(p.f) * p.r, p.f * 2, p.m, p.t);
@@ -1348,7 +1602,7 @@ export function creer(S, { canvas, pause, lent, sortir }) {
     clearTimeout(minuterie); minuterie = setTimeout(() => { aideMode = false; cacherAide(); }, 5000);
   }
   function changerMode(m) {
-    if (m === mode) return;
+    if (m === mode || (metro && m !== "pieton")) return;
     mode = m; vit = 0; yaw += regardCote; regardCote = 0; saut = 0; vy = 0;
     for (const [k, c] of Object.entries(cabines)) c.visible = k === mode;
     camera.fov = 70; camera.updateProjectionMatrix();
@@ -1404,6 +1658,15 @@ export function creer(S, { canvas, pause, lent, sortir }) {
     if (mode !== "pieton") { conduire(dt, av, la); return; }
     const v = (touches.has("ShiftLeft") || touches.has("ShiftRight") ? 13 : 4.6) * dt, sy = Math.sin(yaw), cy = Math.cos(yaw);
     const dx = (-sy * av + cy * la) * v, dz = (-cy * av - sy * la) * v;
+    if (metro) {
+      const nx = pos.x + dx, nz = pos.z + dz, bz = WG.LZ - 0.5;
+      if (Math.abs(nz) > bz && WG.portes.some((p) => Math.abs(nx - p) < WG.PW - 0.15)) { sortirMetro(); return; }
+      pos.x = Math.max(-WG.LX + 0.4, Math.min(WG.LX - 0.4, nx)); pos.z = Math.max(-bz, Math.min(bz, nz));
+      if (dx || dz) pas += Math.hypot(dx, dz) * 1.9;
+      camera.position.set(pos.x, WG.MY + OEIL + balance + (lent ? 0 : Math.sin(pas) * 0.03), pos.z);
+      camera.rotation.set(pitch, yaw, 0);
+      return;
+    }
     if (dx || dz) {
       if (ok(pos.x + dx, pos.z + dz)) { pos.x += dx; pos.z += dz; }
       else if (ok(pos.x + dx, pos.z)) pos.x += dx;
@@ -1426,14 +1689,24 @@ export function creer(S, { canvas, pause, lent, sortir }) {
     CIEL.lune.lookAt(camera.position);
     for (const p of flaneurs) { p.d += p.v * dt; p.f += dt * 6; if (p.d < dMin || p.d > dMax) { p.v = -p.v; p.d = Math.max(dMin, Math.min(dMax, p.d)); } }
     if (V) for (const k of skateurs) { k.s += k.v * dt; k.f += dt * 2; if (k.s < V.P0 + 2.2 || k.s > V.P1 - 2.2) { k.v = -k.v; k.s = Math.max(V.P0 + 2.2, Math.min(V.P1 - 2.2, k.s)); } }
-    const z = mode === "pieton" && zoneSkate();
+    if (flocons) flocons.objet.visible = !metro;
+    if (metro) balance = WG.animer(dt);
+    else if (M.porteMetro && mode === "pieton" && pied < 0.5 && Math.hypot(pos.x - M.porteMetro.x, pos.z - M.porteMetro.z) < 1.1) entrerMetro();
+    const z = mode === "pieton" && !metro && zoneSkate();
     if (z !== inviteVu) { inviteVu = z; invite.hidden = !z; }
     remplir();
     for (const m of horloges) m.uniforms.temps.value = temps;
     if (flocons) { flocons.uniforms.temps.value += dt; flocons.uniforms.cam.value.copy(camera.position); }
     const L2 = (LOIN + TUILE) ** 2;
-    for (const g of M.groupes) g.visible = (g.userData.cx - pos.x) ** 2 + (g.userData.cz - pos.z) ** 2 < L2;
-    renderer.render(scene, camera);
+    let budget = 1;
+    const RD = HQ ? 290 : 190;
+    for (const g of M.groupes) {
+      const d2 = (g.userData.cx - pos.x) ** 2 + (g.userData.cz - pos.z) ** 2, u = g.userData;
+      g.visible = !metro && d2 < L2;
+      if (!metro && d2 < RD * RD && u.det === undefined && budget > 0) { budget--; u.det = M.detailler(u.t); if (u.det) g.add(u.det); }
+      else if (d2 > (RD + 160) ** 2 && u.det !== undefined) { if (u.det) { g.remove(u.det); u.det.traverse((o) => o.geometry && o.geometry.dispose()); } u.det = undefined; }
+    }
+    P.rendre(scene, camera, temps);
     if (brut > 0 && brut < 0.4) {
       if (brut > 0.028) { lentes++; rapides = 0; } else if (brut < 0.0175) { rapides++; lentes = 0; }
       if (lentes > 40 && ratio > 0.6) { ratio = Math.max(0.6, ratio - 0.25); lentes = 0; taille(); }
@@ -1504,6 +1777,7 @@ export function creer(S, { canvas, pause, lent, sortir }) {
     actif = false; cancelAnimationFrame(raf); touches.clear();
     if (document.pointerLockElement === canvas) document.exitPointerLock();
     canvas.hidden = true; ui.hidden = true;
+    if (metro) sortirMetro();
     sortir({ x: pos.x, y: pos.z });
   }
 
