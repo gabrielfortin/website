@@ -789,3 +789,16 @@ Mètres, origine au centre du Plateau, pivoté pour que Saint-Denis soit vertica
 - `qualite` baisse si les images sont trop lentes. Mouvement réduit : en pause dès le départ, sans traîneau ni vol de caméra.
 - `LIEUX` : centre et largeur visible (m) de chaque bouton.
 - L'adresse du site s'écrit sur la carte de vœux seulement en ligne (pas sur localhost).
+- Clic ou toucher sur la carte, hors cadeau (attente de 320 ms pour laisser passer un double-clic), ou Entrée : vue de rue (`descendre`). Échap ou « Retour à la carte » : retour centré sur l'endroit atteint (`remonter`).
+
+### `js/rue.js` (vue de rue, 10 décembre 2026, demande de Gabriel)
+
+- Module chargé seulement au premier passage en vue de rue, avec Three.js r169 (`js/three.module.min.js`, téléchargé de unpkg et hébergé avec le site ; avis de licence MIT gardé).
+- Lit l'état de `scene.js` (`Scene.etat()`, `Scene.sur`, `Scene.ligne`) : mêmes bâtiments, hauteurs, rues, lumières et personnages que la carte ; `Scene.avancer` fait bouger le monde (sauf en pause).
+- Décor fixe découpé en tuiles de 200 m ; par tuile, une géométrie fusionnée par matériau (sol et objets, murs à fenêtres, parties lumineuses, flaques de lumière, ampoules en points). Tuiles à plus de 840 m masquées, brouillard à 640 m.
+- Fenêtres : texture de 8 × 8 fenêtres dessinée au canvas (allumées au hasard, 9 % avec des lumières de Noël), répétée tous les 32 m de mur et 25,6 m de haut.
+- Personnages et véhicules : maillages instanciés remplis à chaque image pour ce qui est à moins de 230 m ; phares et gyrophares dans un seul nuage de points.
+- Lampadaires (un par 34 ou 42 m, en alternance), arbres des rues lumineuses, sapins, marchés, cadeaux, édicules, place des Fleurs-de-Macadam et places-écoles : formes simples à l'échelle réelle (pas agrandies comme sur la carte).
+- Mont Royal et croix au loin : forme approximative (deux bosses), pas de données d'élévation.
+- Collisions : bâtiments de plus de 4 m, grille de 25 m. Départ déplacé hors d'un bâtiment si besoin.
+- Résolution réduite (jusqu'à 0,6) si les images sont lentes, remontée ensuite. Mouvement réduit : pas de neige, pas de balancement de la tête, étoiles fixes.

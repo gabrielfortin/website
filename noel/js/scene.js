@@ -858,5 +858,6 @@ window.Scene = (() => {
       ecrire("Square Saint-Louis", X(carre.x), Y(carre.y + 30) + t, 0); }
   }
 
-  return { preparer, avancer, fond, vivant, noms, ouvrir, fermer, T, emprise: () => boite(D.contour) };
+  const etat = () => ({ D, bat, arbres, feux, velos, pietons, bus, autos, convois, skieurs, patineurs, marches, sapins, decors, carre, cadeaux, metros, kiosqueGodin, godin, places, pistesSki });
+  return { preparer, avancer, fond, vivant, noms, ouvrir, fermer, etat, sur, ligne, T, emprise: () => boite(D.contour) };
 })();

@@ -6,7 +6,7 @@
   const lent = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S = window.Scene;
   const LIEUX = {
-    tout: { texte: "" },
+    tout: { texte: (matchMedia("(pointer: coarse)").matches ? "Touche" : "Clique sur") + " un point de la carte pour te promener dans la rue." },
     montroyal: { x: -60, y: -166, l: 125, texte: "Les lumières multicolores de la SDC Mont-Royal." },
     saintdenis: { x: -444, y: 225, l: 110, texte: "Les lumières dans les arbres de la SDC Saint-Denis." },
     saintlaurent: { x: -948, y: 300, l: 100, texte: "La Main décorée pour les fêtes." },
@@ -17,6 +17,8 @@
     carre: { x: -548, y: 1100, l: 84, texte: "On patine autour de la fontaine du square Saint-Louis." },
   };
   const v = { x: 0, y: 0, s: 0.2, w: 0, h: 0 };
+  const ICI = document.currentScript.src;
+  let enRue = false, rue = null, descenteT = 0;
   let dpr = 1, min = 0.1, cv = null, aRefaire = 0, dernierFond = 0, pause = lent, t = 0, avant = 0, allume = lent ? 1 : 0, vol = null, pret = false, qualite = 1, lentes = 0, sale = true, lieu = "tout";
   const MAX = 8, MARGE = 1.36;
   const HAUT = 76;
@@ -115,7 +117,7 @@
 
   function image(now) {
     requestAnimationFrame(image);
-    if (!pret || document.hidden) { avant = now; return; }
+    if (!pret || document.hidden || enRue) { avant = now; return; }
     const brut = (now - avant) / 1000, dt = Math.min(0.05, brut); avant = now;
     if (vol) pasVol(dt);
     if (!pause) {
@@ -145,7 +147,7 @@
   }
   function libre() { if (lieu) { lieu = ""; marquer(); } }
   let tape = null;
-  toile.addEventListener("pointerdown", (e) => { tape = doigts.size ? null : [e.clientX, e.clientY]; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, [e.clientX, e.clientY]); ecart = 0; gele(); toile.classList.add("tire"); });
+  toile.addEventListener("pointerdown", (e) => { clearTimeout(descenteT); tape = doigts.size ? null : [e.clientX, e.clientY]; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, [e.clientX, e.clientY]); ecart = 0; gele(); toile.classList.add("tire"); });
   toile.addEventListener("pointermove", (e) => {
     const a = doigts.get(e.pointerId);
     if (!a || !pret) return;
@@ -163,19 +165,36 @@
     if (!tape || !pret || doigts.size > 1 || Math.hypot(e.clientX - tape[0], e.clientY - tape[1]) > 8) return;
     const r = toile.getBoundingClientRect();
     if (S.fermer(e.clientX - r.left, e.clientY - r.top, t, pause)) { $("legende").textContent = ""; sale = true; return; }
-    const texte = S.ouvrir(v.x + (e.clientX - r.left - v.w / 2) / v.s, v.y + (e.clientY - r.top - v.h / 2) / v.s / S.T, pause ? t - 1.2 : t, v.s);
-    if (texte) { $("legende").textContent = texte; sale = true; }
+    const wx = v.x + (e.clientX - r.left - v.w / 2) / v.s, wy = v.y + (e.clientY - r.top - v.h / 2) / v.s / S.T;
+    const texte = S.ouvrir(wx, wy, pause ? t - 1.2 : t, v.s);
+    if (texte) { $("legende").textContent = texte; sale = true; } else descenteT = setTimeout(() => descendre(wx, wy), 320);
   });
   for (const n of ["pointerup", "pointercancel"]) toile.addEventListener(n, (e) => { doigts.delete(e.pointerId); ecart = 0; if (!doigts.size) toile.classList.remove("tire"); });
   toile.addEventListener("wheel", (e) => { e.preventDefault(); if (pret) zoomer(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), e.clientX, e.clientY); }, { passive: false });
   toile.addEventListener("dblclick", (e) => { if (pret) zoomer(1.8, e.clientX, e.clientY); });
   toile.addEventListener("keydown", (e) => {
     const p = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-    if (p) { v.x += (p[0] * 70) / v.s; v.y += (p[1] * 70) / v.s; borner(); libre(); } else if (e.key === "+" || e.key === "=") zoomer(1.3, v.w / 2, v.h / 2); else if (e.key === "-") zoomer(1 / 1.3, v.w / 2, v.h / 2); else return;
+    if (e.key === "Enter") descendre(v.x, v.y);
+    else if (p) { v.x += (p[0] * 70) / v.s; v.y += (p[1] * 70) / v.s; borner(); libre(); } else if (e.key === "+" || e.key === "=") zoomer(1.3, v.w / 2, v.h / 2); else if (e.key === "-") zoomer(1 / 1.3, v.w / 2, v.h / 2); else return;
     e.preventDefault();
   });
   $("plus").addEventListener("click", () => zoomer(1.5, v.w / 2, v.h / 2));
   $("moins").addEventListener("click", () => zoomer(1 / 1.5, v.w / 2, v.h / 2));
+
+  function descendre(x, y) {
+    if (!pret || enRue || $("descente").textContent) return;
+    vol = null; $("descente").textContent = "On descend dans la rue…";
+    import(new URL("rue.js?v=1.2.0", ICI).href).then((m) => new Promise((ok) => setTimeout(() => ok(m), 30))).then((m) => {
+      rue ??= m.creer(S, { canvas: $("rue"), pause: () => pause, lent, sortir: remonter });
+      enRue = true; document.body.classList.add("en-rue"); $("descente").textContent = "";
+      rue.entrer(x, y);
+    }).catch(() => { $("descente").textContent = ""; $("legende").textContent = "La vue de rue n'a pas pu s'ouvrir sur cet appareil."; });
+  }
+  function remonter(p) {
+    enRue = false; document.body.classList.remove("en-rue");
+    v.x = p.x; v.y = p.y; v.s = Math.max(v.s, 2.4); borner(); cv = null; sale = true; lieu = ""; marquer();
+    toile.focus({ preventScroll: true });
+  }
 
   function marquer() {
     document.querySelectorAll("[data-lieu]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lieu === lieu)));
