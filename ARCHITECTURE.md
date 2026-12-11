@@ -55,7 +55,7 @@ Vue d'ensemble : [README.md](README.md) ; procédures : [CONTENU.md](CONTENU.md)
 
 ### Accueil (`/index.html`)
 Page principale : présentation, puis
-- **Explorer** : l'article à la une (`featured-main`), **Compteurs Vélo Montréal** → https://compteurvelo.com et **Avant / Après** → https://avant-apres.ca ;
+- **Explorer** : les outils à la une (`featured-main` : bloquerlataxe.com depuis le 11 décembre 2026, Notre année à vélo, mestaxes.com), **Compteurs Vélo Montréal** → https://compteurvelo.com et **Avant / Après** → https://avant-apres.ca ;
 - **Derniers articles** : les 3 articles les plus récents de `articles/index.html`, sans celui qui est à la une (écrits à la main : voir CONTENU.md, « Nouvel article ») ; les cartes Blogue, Cartes, Données et Parcours, qui répétaient le menu, ont été retirées en novembre 2026 ;
 - **Engagements** (Projet Montréal, conseil d'arrondissement) et **Reels populaires** (le titre de chaque reel est déjà sur sa vignette : il reste dans la page pour les lecteurs d'écran seulement).
 
@@ -101,6 +101,9 @@ Pour ajouter une carte « à venir » (grisée, non cliquable) : utiliser un `<d
 #### Blogue (`/articles/`) : articles et plans
 
 Articles :
+- **Bloquer la taxe : écrivez à vos élu·es avant le 16 décembre** (11 décembre 2026) — `/articles/bloquer-la-taxe/index.html`
+- **Notre année à vélo 2026, le récap** (7 décembre 2026) — `/articles/recap-velo-2026/index.html`
+- **Combien va vous coûter la hausse de taxes ?** (25 novembre 2026, avec une mise à jour sur le 6,5 %) — `/articles/mestaxes/index.html`
 - **Une déclaration en appui au Traité pour une alimentation végétale** (9 décembre 2026) — `/articles/declaration-traite-alimentation-vegetale/index.html`
 1. **Qui devrait payer pour les rues du Plateau ?** — `/articles/payer-pour-les-rues-du-plateau/index.html`
 2. **Le vélo d'hiver et les données** — `/articles/velo-hiver/index.html`
@@ -116,7 +119,7 @@ Plans (catégorie « Plan ») :
 
 Les plans gardent leurs adresses sous `/plans/`, mais sont listés dans le blogue et le flux RSS, et leur fil d'Ariane pointe vers le Blogue. L'ancienne page `/plans/` redirige vers `/articles/` (redirection HTML, GitHub Pages ne permettant pas les redirections serveur). Pour un nouveau plan : le créer sous `/plans/NOM/` et l'ajouter au blogue comme un article.
 
-**Recherche et filtre par catégorie** : `articles/index.html` a une barre de recherche (filtre en direct sur le titre, le texte et la catégorie de chaque article, via JS vanilla, pas de dépendance) et des « chips » de filtre par catégorie (Tous, Vélo, Espace public, Mobilité, Environnement, Transport, Élections, Plan). Les deux filtres se combinent. Pour une nouvelle catégorie d'article : ajouter un bouton `<button class="filter-chip" data-category="nom-en-minuscules">Nom</button>` dans `#articles-filters`, la valeur de `data-category` doit correspondre (en minuscules) au texte de `.article-category` de l'article.
+**Recherche et filtre par catégorie** : `articles/index.html` a une barre de recherche (filtre en direct sur le titre, le texte et la catégorie de chaque article, via JS vanilla, pas de dépendance) et des « chips » de filtre par catégorie (Tous, Vélo, Espace public, Mobilité, Environnement, Transport, Élections, Budget, Plan). Les deux filtres se combinent. Pour une nouvelle catégorie d'article : ajouter un bouton `<button class="filter-chip" data-category="nom-en-minuscules">Nom</button>` dans `#articles-filters`, la valeur de `data-category` doit correspondre (en minuscules) au texte de `.article-category` de l'article.
 
 #### Parcours (`/parcours/`)
 

@@ -6,7 +6,7 @@
     <atom:link href="https://gabfortin.com/articles/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Analyses de Gabriel Fortin, conseiller d'arrondissement au Plateau-Mont-Royal, sur le vélo, le transport en commun et l'urbanisme à Montréal.</description>
     <language>fr-CA</language>
-    <lastBuildDate>Wed, 09 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 -0500</lastBuildDate>
     <image>
       <url>https://gabfortin.com/favicon-96.png</url>
       <width>96</width>
@@ -14,6 +14,17 @@
       <title>Blogue — Gabriel Fortin</title>
       <link>https://gabfortin.com/articles/</link>
     </image>
+
+    <item>
+      <title>Bloquer la taxe : écrivez à vos élu·es avant le 16 décembre</title>
+      <link>https://gabfortin.com/articles/bloquer-la-taxe/</link>
+      <guid isPermaLink="true">https://gabfortin.com/articles/bloquer-la-taxe/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 -0500</pubDate>
+      <dc:creator>Gabriel Fortin</dc:creator>
+      <category>Budget</category>
+      <description>Le 16 décembre, le conseil municipal vote le budget 2027 et sa hausse de taxes de 6,5 %. Sur bloquerlataxe.com, entrez votre adresse : les coupes dans votre arrondissement, le vote de vos élu·es et un courriel prêt à envoyer.</description>
+      <enclosure url="https://gabfortin.com/articles/bloquer-la-taxe/partage.jpg" type="image/jpeg" length="59629"/>
+    </item>
 
     <item>
       <title>Une déclaration en appui au Traité pour une alimentation végétale</title>
@@ -27,6 +38,17 @@
     </item>
 
     <item>
+      <title>Notre année à vélo 2026, le récap</title>
+      <link>https://gabfortin.com/articles/recap-velo-2026/</link>
+      <guid isPermaLink="true">https://gabfortin.com/articles/recap-velo-2026/</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 -0500</pubDate>
+      <dc:creator>Gabriel Fortin</dc:creator>
+      <category>Vélo</category>
+      <description>21 737 048 passages de vélo aux compteurs de Montréal en 2026 : les compteurs les plus achalandés, la journée et le mois records, l'hiver, et les coupes du budget 2027 dans le vélo.</description>
+      <enclosure url="https://gabfortin.com/articles/recap-velo-2026/partage.jpg" type="image/jpeg" length="78497"/>
+    </item>
+
+    <item>
       <title>Qui devrait payer pour les rues du Plateau ?</title>
       <link>https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/</link>
       <guid isPermaLink="true">https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/</guid>
@@ -35,6 +57,17 @@
       <category>Mobilité</category>
       <description>Les taxes augmentent et des projets de quartier reculent, alors qu’une grande partie de la circulation sur nos rues ne vient pas d’ici. Selon mon calcul, 82 % des kilomètres parcourus sur nos rues un jour de semaine sont attribuables au transit.</description>
       <enclosure url="https://gabfortin.com/articles/payer-pour-les-rues-du-plateau/graph-auto.jpg" type="image/jpeg" length="271800"/>
+    </item>
+
+    <item>
+      <title>Combien va vous coûter la hausse de taxes ?</title>
+      <link>https://gabfortin.com/articles/mestaxes/</link>
+      <guid isPermaLink="true">https://gabfortin.com/articles/mestaxes/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0500</pubDate>
+      <dc:creator>Gabriel Fortin</dc:creator>
+      <category>Budget</category>
+      <description>Le budget 2027 de Montréal augmente les taxes. Sur mestaxes.com, entrez votre adresse pour voir ce que la hausse représente en dollars sur un compte de taxes comme le vôtre, que vous soyez propriétaire ou locataire.</description>
+      <enclosure url="https://gabfortin.com/articles/mestaxes/partage.jpg" type="image/jpeg" length="85075"/>
     </item>
 
     <item>

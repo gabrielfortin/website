@@ -11,7 +11,7 @@ Montréal. C'est aussi la porte d'entrée vers tous ses autres sites.
 
 | Section | Ce qu'elle montre |
 |---|---|
-| **Accueil** (`/`) | Présentation, projets en vedette (Compteurs Vélo Montréal, Avant / Après), déclaration « à la une » si besoin, accès aux sections |
+| **Accueil** (`/`) | Présentation, projets en vedette (bloquerlataxe.com, Notre année à vélo, mestaxes.com, Compteurs Vélo Montréal, Avant / Après), déclaration « à la une » si besoin, accès aux sections |
 | **Blogue** (`/articles/`) | Articles et plans, avec recherche et filtre par catégorie ; flux RSS (`articles/feed.xml`) |
 | **Cartes** (`/cartes/`) | Cartes hébergées ici (réseau artériel, élections 2025, modes rapides et fréquents) et liens vers les cartes autonomes |
 | **Données** (`/donnees/`) | Tableaux de bord (Compteurs Vélo Montréal, ARTM, Déchets) et résultats des élections 2025 |
