@@ -166,32 +166,32 @@ function quadL(L, a, b, c, d, n, col, uv) {
   for (const k of [0, 1, 2, 0, 2, 3]) som(L, P[k][0], P[k][1], P[k][2], n[0], n[1], n[2], col, U[k][0], U[k][1]);
 }
 function pierres(renderer) {
-  const T = 256, cv = document.createElement("canvas"), x = cv.getContext("2d"), r = alea(67), teintes = ["#8f9299", "#9da0a7", "#85888f", "#a7aab0", "#959aa3"];
-  cv.width = cv.height = T;
-  x.fillStyle = "#62656c"; x.fillRect(0, 0, T, T);
-  for (let j = 0; j < T / 32; j++) for (let i = -1; i < T / 64; i++) {
-    const px = i * 64 + (j % 2 ? 32 : 0);
-    x.fillStyle = teintes[Math.floor(r() * teintes.length)]; x.fillRect(px + 2, j * 32 + 2, 60, 28);
-    x.fillStyle = `rgba(0,0,0,${r() * 0.12})`; x.fillRect(px + 2 + r() * 40, j * 32 + 2 + r() * 18, 6 + r() * 14, 4 + r() * 8);
+  const T = HQ ? 512 : 256, k = T / 256, [cv, x] = toile(T), [hc, h] = toile(T), r = alea(67), teintes = [143, 157, 133, 167, 150, 138];
+  x.fillStyle = "#62656c"; x.fillRect(0, 0, T, T); h.fillStyle = "#3c3c3c"; h.fillRect(0, 0, T, T);
+  for (let j = 0; j < 8; j++) for (let i = -1; i < 4; i++) {
+    const px = (i * 64 + (j % 2 ? 32 : 0)) * k, py = j * 32 * k, w = 60 * k, hh = 28 * k, v = teintes[Math.floor(r() * teintes.length)];
+    x.fillStyle = `rgb(${v},${v + 2},${v + 7})`; x.fillRect(px + 2 * k, py + 2 * k, w, hh);
+    const g = h.createRadialGradient(px + w / 2, py + hh / 2, 2, px + w / 2, py + hh / 2, w * 0.7); g.addColorStop(0, "#e0e0e0"); g.addColorStop(1, "#9a9a9a");
+    h.fillStyle = g; h.fillRect(px + 2 * k, py + 2 * k, w, hh);
+    for (let m = 0; m < 30; m++) { const sx = px + 2 * k + r() * w, sy = py + 2 * k + r() * hh, sz = (1 + r() * 3) * k, c = Math.round(v * (0.85 + r() * 0.3)); x.fillStyle = `rgba(${c},${c},${c + 6},0.6)`; x.fillRect(sx, sy, sz, sz); }
+    for (let m = 0; m < 6; m++) { const sx = px + 2 * k + r() * w, sy = py + 2 * k + r() * hh; h.fillStyle = `rgba(80,80,80,0.5)`; h.fillRect(sx, sy, (3 + r() * 8) * k, (1 + r() * 2) * k); }
   }
-  const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  return t;
+  x.fillStyle = "rgba(255,255,255,0.55)"; for (let j = 0; j < 8; j++) x.fillRect(0, j * 32 * k + 1, T, 1.5 * k);
+  return { map: texture(cv, renderer), normal: texture(relief(h, T, 3), renderer, false) };
 }
 function paves(renderer) {
-  const T = 256, cv = document.createElement("canvas"), x = cv.getContext("2d"), r = alea(61), teintes = ["#8a4b3a", "#7a3f30", "#94553f", "#6e3a2e", "#85483a", "#9a5a45"];
-  cv.width = cv.height = T;
-  x.fillStyle = "#4a3934"; x.fillRect(0, 0, T, T);
-  const lw = 32, lh = 16;
+  const T = HQ ? 512 : 256, k = T / 256, [cv, x] = toile(T), [hc, h] = toile(T), r = alea(61), teintes = ["#8a4b3a", "#7a3f30", "#94553f", "#6e3a2e", "#85483a", "#9a5a45"];
+  x.fillStyle = "#4a3934"; x.fillRect(0, 0, T, T); h.fillStyle = "#303030"; h.fillRect(0, 0, T, T);
+  const lw = 32 * k, lh = 16 * k;
   for (let j = 0; j < T / lh; j++) for (let i = -1; i < T / lw; i++) {
     const px = i * lw + (j % 2 ? lw / 2 : 0);
-    x.fillStyle = teintes[Math.floor(r() * teintes.length)]; x.fillRect(px + 1.5, j * lh + 1.5, lw - 3, lh - 3);
-    x.fillStyle = `rgba(255,255,255,${r() * 0.08})`; x.fillRect(px + 1.5, j * lh + 1.5, lw - 3, 3);
+    x.fillStyle = teintes[Math.floor(r() * teintes.length)]; x.fillRect(px + 1.5 * k, j * lh + 1.5 * k, lw - 3 * k, lh - 3 * k);
+    x.fillStyle = `rgba(255,255,255,${r() * 0.08})`; x.fillRect(px + 1.5 * k, j * lh + 1.5 * k, lw - 3 * k, 3 * k);
+    const g = h.createRadialGradient(px + lw / 2, j * lh + lh / 2, 1, px + lw / 2, j * lh + lh / 2, lw * 0.6); g.addColorStop(0, "#e8e8e8"); g.addColorStop(1, "#a0a0a0");
+    h.fillStyle = g; h.fillRect(px + 1.5 * k, j * lh + 1.5 * k, lw - 3 * k, lh - 3 * k);
   }
-  for (let k = 0; k < 260; k++) { x.fillStyle = `rgba(235,240,255,${0.15 + r() * 0.3})`; x.fillRect(r() * T, r() * T, 1 + r() * 2, 1 + r() * 2); }
-  const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  return t;
+  for (let m = 0; m < 140 * k; m++) { const px = r() * T, py = r() * T; x.fillStyle = `rgba(235,240,255,${0.12 + r() * 0.22})`; x.fillRect(px, py, (1 + r()) * k, (1 + r()) * k); }
+  return { map: texture(cv, renderer), normal: texture(relief(h, T, 3), renderer, false) };
 }
 function panneaux(noms, renderer) {
   const C = 8, w = 256, h = 48, H = 2 ** Math.ceil(Math.log2(Math.max(64, Math.ceil(noms.length / C) * h))), cv = document.createElement("canvas");
@@ -210,34 +210,119 @@ function panneaux(noms, renderer) {
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   return { tex, uv: (i) => { const c = i % C, r = Math.floor(i / C); return [c / C, 1 - ((r + 1) * h) / H, (c + 1) / C, 1 - (r * h) / H]; } };
 }
+const HQ = !(typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
+function relief(h, T, k) {
+  const src = h.getImageData(0, 0, T, T).data, cv = document.createElement("canvas"), x = cv.getContext("2d"), out = x.createImageData(T, T), d = out.data;
+  cv.width = cv.height = T;
+  const H = (i, j) => src[((((j % T) + T) % T) * T + (((i % T) + T) % T)) * 4] / 255;
+  for (let j = 0; j < T; j++) for (let i = 0; i < T; i++) {
+    const dx = (H(i + 1, j) - H(i - 1, j)) * k, dy = (H(i, j + 1) - H(i, j - 1)) * k, n = Math.hypot(dx, dy, 1), o = (j * T + i) * 4;
+    d[o] = (-dx / n * 0.5 + 0.5) * 255; d[o + 1] = (dy / n * 0.5 + 0.5) * 255; d[o + 2] = (1 / n * 0.5 + 0.5) * 255; d[o + 3] = 255;
+  }
+  x.putImageData(out, 0, 0);
+  return cv;
+}
+function texture(cv, renderer, couleur = true) {
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  if (couleur) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function enrichir(mat, neige) {
+  const ecorces = ["#2b2733", "#2a2430", "#3a2a24", "#3a2419"].map((h) => new THREE.Color(h));
+  mat.customProgramCacheKey = () => "rue-sol-" + (neige ? 1 : 0) + (HQ ? 1 : 0);
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.ecorces = { value: ecorces };
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vMonde;\nvarying vec3 vNM;").replace("#include <project_vertex>", "#include <project_vertex>\nvMonde = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvNM = normalize(mat3(modelMatrix) * objectNormal);");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+varying vec3 vMonde;
+varying vec3 vNM;
+uniform vec3 ecorces[4];
+float h21(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float bruit(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + 1.0), f.x), f.y); }
+float masqueNeige; float masqueAsph; float masqueMouille;`).replace("#include <color_fragment>", `#include <color_fragment>
+{
+  vec2 p = vMonde.xz;
+  float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)), haut = step(0.9, vNM.y);
+  masqueNeige = ${neige ? "1.0" : "smoothstep(0.22, 0.42, lum) * step(0.5, vNM.y)"};
+  masqueAsph = ${neige ? "0.0" : "(1.0 - smoothstep(0.05, 0.11, lum)) * haut * step(vMonde.y, 9.0)"};
+  masqueMouille = 0.0;
+  float n1 = bruit(p * 0.35), n2 = bruit(p * 2.3), n3 = bruit(p * 11.0);
+  diffuseColor.rgb *= mix(1.0, 0.9 + 0.1 * n2 + 0.06 * n3, masqueNeige);
+  if (masqueAsph > 0.0) {
+    float grain = 0.8 + 0.28 * n3 + 0.14 * (bruit(p * 37.0) - 0.5) + 0.12 * (n2 - 0.5);
+    ${HQ ? "float f = abs(bruit(p * 0.8 + 13.0) - 0.5); grain *= mix(0.55, 1.0, smoothstep(0.004, 0.018, f + 0.03 * n2));" : ""}
+    masqueMouille = smoothstep(0.68, 0.74, n1 + 0.08 * n2) * masqueAsph;
+    diffuseColor.rgb *= mix(1.0, grain * mix(1.0, 0.62, masqueMouille), masqueAsph);
+  }
+  float ec = 0.0;
+#ifdef USE_COLOR
+  for (int i = 0; i < 4; i++) ec = max(ec, 1.0 - step(0.004, distance(vColor.rgb, ecorces[i])));
+#endif
+  if (ec > 0.0) {
+    float st = bruit(vec2((vMonde.x + vMonde.z) * 9.0, vMonde.y * 1.4)) * 0.6 + bruit(vec2((vMonde.x - vMonde.z) * 23.0, vMonde.y * 4.0)) * 0.4;
+    diffuseColor.rgb *= 0.55 + 0.9 * st;
+  }
+}`).replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+{
+  vec3 vue = cameraPosition - vMonde; float dist = length(vue); vue /= dist;
+  if (masqueNeige > 0.0) {
+    vec2 g = vMonde.xz * 11.0, c = floor(g); float h = h21(c), pt = 1.0 - smoothstep(0.04, 0.12, length(fract(g) - 0.25 - 0.5 * vec2(h21(c + 17.3), h21(c + 41.9))));
+    float tw = step(0.62, fract(h * 91.7 + dot(cameraPosition.xz, vec2(0.37, 0.29)) + cameraPosition.y * 0.5));
+    totalEmissiveRadiance += vec3(0.85, 0.92, 1.0) * step(0.985, h) * pt * tw * (1.0 - smoothstep(4.0, 26.0, dist)) * masqueNeige * 2.4;
+  }
+  ${HQ ? `if (masqueMouille > 0.0) {
+    float fres = pow(1.0 - max(vue.y, 0.0), 5.0);
+    float onde = 0.8 + 0.2 * bruit(vMonde.xz * 6.0 + vec2(0.0, dist * 0.1));
+    totalEmissiveRadiance += (vec3(1.0, 0.72, 0.42) * 0.22 + vec3(0.5, 0.6, 1.0) * 0.1) * fres * onde * masqueMouille;
+  }` : ""}
+}`);
+  };
+  return mat;
+}
+function toile(T) { const c = document.createElement("canvas"); c.width = c.height = T; return [c, c.getContext("2d", { willReadFrequently: true })]; }
 function textures(renderer) {
-  const N = 8, C = 64, W = N * C, a = document.createElement("canvas"), b = document.createElement("canvas");
-  a.width = a.height = b.width = b.height = W;
-  const x = a.getContext("2d"), y = b.getContext("2d"), r = alea(7);
-  x.fillStyle = "#d9d6d2"; x.fillRect(0, 0, W, W);
-  for (let k = 0; k < W; k += 4) { x.fillStyle = k % 8 ? "rgba(0,0,0,.07)" : "rgba(255,255,255,.05)"; x.fillRect(0, k, W, 1); }
+  const N = 8, C = HQ ? 128 : 64, W = N * C, k = C / 64, r = alea(7);
+  const [a, x] = toile(W), [b, y] = toile(W), [hc, h] = toile(W);
+  const gris = (v) => `rgb(${v},${v},${v})`;
+  x.fillStyle = "#e9e5df"; x.fillRect(0, 0, W, W);
+  h.fillStyle = gris(95); h.fillRect(0, 0, W, W);
+  const bh = 2 * k, bw = 4.5 * k;
+  for (let j = 0, py = 0; py < W; j++, py += bh) for (let px = j % 2 ? -bw / 2 : 0; px < W; px += bw) {
+    const v = 0.74 + r() * 0.2 - (r() < 0.06 ? 0.14 : 0), c = Math.round(v * 255);
+    x.fillStyle = `rgb(${c},${Math.round(c * 0.98)},${Math.round(c * 0.97)})`; x.fillRect(px + 0.5, py + 0.5, bw - 1, bh - 1);
+    h.fillStyle = gris(150 + Math.round(r() * 40)); h.fillRect(px + 0.5, py + 0.5, bw - 1, bh - 1);
+  }
+  const suie = x.createLinearGradient(0, 0, 0, W);
+  for (let j = 0; j < N; j++) { suie.addColorStop(j / N, "rgba(30,25,30,0.10)"); suie.addColorStop((j + 0.12) / N, "rgba(30,25,30,0)"); }
+  x.fillStyle = suie; x.fillRect(0, 0, W, W);
   y.fillStyle = "#000"; y.fillRect(0, 0, W, W);
   const tons = ["#ffc56e", "#ffb45c", "#ffd9a0", "#ffe4b8", "#ffa94d", "#fff0d0"];
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-    const wx = i * C + 19, wy = j * C + 14, ww = 26, wh = 34;
-    x.fillStyle = "#efe9df"; x.fillRect(wx - 3, wy - 3, ww + 6, wh + 7);
-    x.fillStyle = "#283048"; x.fillRect(wx, wy, ww, wh);
-    x.fillStyle = "#efe9df"; x.fillRect(wx + ww / 2 - 1, wy, 2, wh); x.fillRect(wx, wy + wh * 0.42, ww, 2);
+    const wx = i * C + 19 * k, wy = j * C + 14 * k, ww = 26 * k, wh = 34 * k;
+    x.fillStyle = "#f1ede6"; x.fillRect(wx - 4 * k, wy - 8 * k, ww + 8 * k, 5 * k); h.fillStyle = gris(215); h.fillRect(wx - 4 * k, wy - 8 * k, ww + 8 * k, 5 * k);
+    x.fillStyle = "#efe9df"; x.fillRect(wx - 2 * k, wy - 2 * k, ww + 4 * k, wh + 4 * k); h.fillStyle = gris(200); h.fillRect(wx - 2 * k, wy - 2 * k, ww + 4 * k, wh + 4 * k);
+    const g = x.createLinearGradient(wx, wy, wx + ww, wy + wh); g.addColorStop(0, "#3a4566"); g.addColorStop(0.5, "#222a40"); g.addColorStop(1, "#1a2032");
+    x.fillStyle = g; x.fillRect(wx, wy, ww, wh); h.fillStyle = gris(45); h.fillRect(wx, wy, ww, wh);
+    x.fillStyle = "#efe9df"; h.fillStyle = gris(190);
+    for (const [px, py, pw, ph] of [[wx + ww / 2 - k, wy, 2 * k, wh], [wx, wy + wh * 0.42, ww, 2 * k]]) { x.fillRect(px, py, pw, ph); h.fillRect(px, py, pw, ph); }
+    x.fillStyle = "#e3ddd2"; x.fillRect(wx - 5 * k, wy + wh + 2 * k, ww + 10 * k, 3 * k); h.fillStyle = gris(240); h.fillRect(wx - 5 * k, wy + wh + 2 * k, ww + 10 * k, 3 * k);
+    x.fillStyle = "#ffffff"; x.fillRect(wx - 5 * k, wy + wh + 1.2 * k, ww + 10 * k, 1.4 * k);
+    x.fillStyle = "rgba(40,30,30,0.08)"; x.fillRect(wx - 3 * k, wy + wh + 5 * k, 2 * k, 14 * k); x.fillRect(wx + ww + k, wy + wh + 5 * k, 2 * k, 10 * k);
     const q = r();
     if (q < 0.4) {
-      const g = y.createLinearGradient(0, wy, 0, wy + wh), t = tons[Math.floor(r() * tons.length)];
-      g.addColorStop(0, t); g.addColorStop(1, "#7a4a1c");
-      y.fillStyle = g; y.fillRect(wx, wy, ww, wh);
-      y.fillStyle = "#000"; y.fillRect(wx + ww / 2 - 1, wy, 2, wh); y.fillRect(wx, wy + wh * 0.42, ww, 2);
+      const gg = y.createLinearGradient(0, wy, 0, wy + wh), t = tons[Math.floor(r() * tons.length)];
+      gg.addColorStop(0, t); gg.addColorStop(1, "#7a4a1c");
+      y.fillStyle = gg; y.fillRect(wx, wy, ww, wh);
+      y.fillStyle = "#000"; y.fillRect(wx + ww / 2 - k, wy, 2 * k, wh); y.fillRect(wx, wy + wh * 0.42, ww, 2 * k);
       if (r() < 0.4) { y.fillStyle = "rgba(0,0,0,.55)"; y.fillRect(wx, wy, ww, wh * (0.2 + r() * 0.5)); }
     }
-    if (q < 0.09 || (q > 0.9 && q < 0.95)) for (let k = 0; k < 16; k++) {
-      const p = k / 16, px = p < 0.5 ? wx - 2 + p * 2 * (ww + 4) : wx + ww + 2 - (p - 0.5) * 2 * (ww + 4), py = wy - 3 + Math.sin(p * TAU * 2) * 2.5;
-      y.fillStyle = q > 0.9 ? "#fff0d2" : MULTI[k % 6]; y.beginPath(); y.arc(px, py, 2.2, 0, TAU); y.fill();
+    if (q < 0.09 || (q > 0.9 && q < 0.95)) for (let m = 0; m < 16; m++) {
+      const p = m / 16, px = p < 0.5 ? wx - 2 * k + p * 2 * (ww + 4 * k) : wx + ww + 2 * k - (p - 0.5) * 2 * (ww + 4 * k), py = wy - 3 * k + Math.sin(p * TAU * 2) * 2.5 * k;
+      y.fillStyle = q > 0.9 ? "#fff0d2" : MULTI[m % 6]; y.beginPath(); y.arc(px, py, 2.2 * k, 0, TAU); y.fill();
     }
   }
-  const tex = (c) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; };
-  return [tex(a), tex(b)];
+  return [texture(a, renderer), texture(b, renderer), texture(relief(h, W, 2.2), renderer, false)];
 }
 
 const matFlaque = () => new THREE.ShaderMaterial({
@@ -920,12 +1005,13 @@ function construire(S, scene, renderer) {
   }
 
   const statique = new THREE.Group();
-  const [tFen, tLum] = textures(renderer);
-  const mSol = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const mMurs = new THREE.MeshLambertMaterial({ vertexColors: true, map: tFen, emissiveMap: tLum, emissive: 0xffffff });
+  const [tFen, tLum, tRel] = textures(renderer);
+  const mSol = enrichir(new THREE.MeshLambertMaterial({ vertexColors: true }), false);
+  const mMurs = new THREE.MeshLambertMaterial({ vertexColors: true, map: tFen, emissiveMap: tLum, emissive: 0xffffff, normalMap: tRel });
   const mLueur = new THREE.MeshBasicMaterial({ vertexColors: true });
-  const mPave = new THREE.MeshLambertMaterial({ map: paves(renderer), vertexColors: true });
-  const mPierre = new THREE.MeshLambertMaterial({ map: pierres(renderer), vertexColors: true });
+  const tPave = paves(renderer), tPierre = pierres(renderer);
+  const mPave = new THREE.MeshLambertMaterial({ map: tPave.map, normalMap: tPave.normal, vertexColors: true });
+  const mPierre = new THREE.MeshLambertMaterial({ map: tPierre.map, normalMap: tPierre.normal, vertexColors: true });
   const mPanneaux = new THREE.MeshBasicMaterial({ map: atlas ? atlas.tex : null, color: "#c9ccd6", side: THREE.DoubleSide });
   const mMarques = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
   const mFlaque = matFlaque(), mFeux = matFeux(LOIN), horloges = [mFeux];
@@ -946,7 +1032,7 @@ function construire(S, scene, renderer) {
   }
   scene.add(statique);
 
-  const sol = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: "#8796c2" }));
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000).rotateX(-Math.PI / 2), enrichir(new THREE.MeshLambertMaterial({ color: "#8796c2" }), true));
   scene.add(sol);
 
   const haut = (x, z) => { const e = Math.min(1, Math.max(0, (-1450 - x) / 320)); return 1.5 * e * e * (3 - 2 * e) * (170 * Math.exp(-(((x + 2350) / 640) ** 2) - (((z - 250) / 1000) ** 2)) + 120 * Math.exp(-(((x + 2800) / 520) ** 2) - (((z + 750) / 560) ** 2))); };

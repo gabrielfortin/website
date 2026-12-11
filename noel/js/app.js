@@ -184,7 +184,7 @@
   function descendre(x, y) {
     if (!pret || enRue || $("descente").textContent) return;
     vol = null; $("descente").textContent = "On descend dans la rue…";
-    import(new URL("rue.js?v=1.2.10", ICI).href).then((m) => new Promise((ok) => setTimeout(() => ok(m), 30))).then((m) => {
+    import(new URL("rue.js?v=1.3.0", ICI).href).then((m) => new Promise((ok) => setTimeout(() => ok(m), 30))).then((m) => {
       rue ??= m.creer(S, { canvas: $("rue"), pause: () => pause, lent, sortir: remonter });
       enRue = true; document.body.classList.add("en-rue"); $("descente").textContent = "";
       rue.entrer(x, y);
