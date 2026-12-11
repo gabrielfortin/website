@@ -259,6 +259,38 @@ function texture(cv, renderer, couleur = true) {
   if (couleur) t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+function interieurs(mat) {
+  mat.customProgramCacheKey = () => "rue-murs";
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vMondeM; varying vec3 vNM2;").replace("#include <project_vertex>", "#include <project_vertex>\nvMondeM = (modelMatrix * vec4(transformed, 1.0)).xyz; vNM2 = normalize(mat3(modelMatrix) * objectNormal);");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+varying vec3 vMondeM; varying vec3 vNM2;
+float hI(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }`).replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+{
+  vec2 cellule = fract(vEmissiveMapUv * 8.0), idc = floor(vEmissiveMapUv * 8.0) + floor(vMondeM.xz * 0.11) * 13.0;
+  float lumiere = dot(totalEmissiveRadiance, vec3(0.333));
+  if (cellule.x > 0.297 && cellule.x < 0.703 && cellule.y > 0.25 && cellule.y < 0.78 && lumiere > 0.04) {
+    vec2 f = vec2((cellule.x - 0.297) / 0.406, (cellule.y - 0.25) / 0.53);
+    vec3 n = normalize(vNM2), tg = vec3(n.z, 0.0, -n.x), V = normalize(vMondeM - cameraPosition);
+    vec3 rd = vec3(dot(V, tg), V.y, -dot(V, n)) / vec3(1.6, 1.7, 2.8), ro = vec3(f, 0.0);
+    float tx = rd.x > 0.0 ? (1.0 - ro.x) / rd.x : -ro.x / min(rd.x, -1e-4), ty = rd.y > 0.0 ? (1.0 - ro.y) / rd.y : -ro.y / min(rd.y, -1e-4), tz = (1.0 - ro.z) / max(rd.z, 1e-4);
+    float tm = min(min(tx, ty), tz);
+    vec3 h = ro + rd * tm, col;
+    float graine = hI(idc);
+    vec3 mur = mix(vec3(1.0, 0.78, 0.5), vec3(0.85, 0.9, 1.0), step(0.8, graine)) * (0.75 + 0.25 * hI(idc + 7.0));
+    if (tm == tz) {
+      col = mur * (0.8 + 0.2 * h.y);
+      if (graine < 0.35) { float larg = (0.88 - h.y) * 0.32; if (h.y > 0.08 && h.y < 0.88 && abs(h.x - 0.5) < larg) { col = vec3(0.08, 0.3, 0.16); if (hI(floor(h.xy * 22.0) + idc) > 0.86) col = vec3(1.4, 0.9, 0.4) * (0.6 + 0.6 * hI(floor(h.xy * 22.0))); } if (h.y > 0.88 && h.y < 0.95 && abs(h.x - 0.5) < 0.03) col = vec3(2.0, 1.6, 0.5); }
+      else if (graine < 0.6) { float d = length((h.xy - vec2(0.75, 0.62)) * vec2(1.0, 1.4)); col += vec3(1.6, 1.1, 0.6) * smoothstep(0.12, 0.0, d); if (h.x > 0.12 && h.x < 0.42 && h.y > 0.45 && h.y < 0.7) col = vec3(0.25, 0.32, 0.45); }
+    } else if (tm == ty) col = rd.y < 0.0 ? vec3(0.45, 0.28, 0.16) * (0.7 + 0.3 * fract(h.z * 8.0)) : mur * 1.1;
+    else col = mur * 0.7;
+    col *= 1.0 - h.z * 0.35;
+    totalEmissiveRadiance = col * lumiere * 1.25;
+  }
+}`);
+  };
+  return mat;
+}
 function enrichir(mat, neige) {
   const ecorces = ["#2b2733", "#2a2430", "#3a2a24", "#3a2419"].map((h) => new THREE.Color(h));
   mat.customProgramCacheKey = () => "rue-sol-" + (neige ? 1 : 0) + (HQ ? 1 : 0);
@@ -313,14 +345,36 @@ float masqueNeige; float masqueAsph; float masqueMouille;`).replace("#include <c
 }
 function wagon(scene) {
   const g = new THREE.Group(), MY = -60, LX = 8.6, LZ = 1.35, HZ = 2.3, portes = [-5.6, 0, 5.6], PW = 0.7;
-  const mats = new Map(), mat = (hex) => { if (!mats.has(hex)) { const c = new THREE.Color(hex); mats.set(hex, new THREE.MeshLambertMaterial({ color: c, emissive: c.clone().multiplyScalar(0.28) })); } return mats.get(hex); };
+  const salir = (m) => {
+    m.customProgramCacheKey = () => "rue-wagon";
+    m.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vW; varying vec3 vNw;").replace("#include <project_vertex>", "#include <project_vertex>\nvW = (modelMatrix * vec4(transformed, 1.0)).xyz; vNw = normalize(mat3(modelMatrix) * objectNormal);");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+varying vec3 vW; varying vec3 vNw;
+float hW(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float nW(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hW(i), hW(i + vec2(1.0, 0.0)), f.x), mix(hW(i + vec2(0.0, 1.0)), hW(i + 1.0), f.x), f.y); }`).replace("#include <color_fragment>", `#include <color_fragment>
+{
+  float y = vW.y + 60.0;
+  vec2 p = abs(vNw.y) > 0.5 ? vW.xz : (abs(vNw.x) > 0.5 ? vW.zy : vW.xy);
+  float grain = 0.96 + 0.04 * nW(p * 40.0) + 0.03 * (nW(p * 6.0) - 0.5);
+  float joint = abs(vNw.y) < 0.5 ? 1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.012, abs(fract(vW.x / 1.48) - 0.5) - 0.49)) : 1.0;
+  float bas = (1.0 - smoothstep(0.0, 0.7, y)) * (0.5 + 0.5 * nW(p * 3.0));
+  float taches = smoothstep(0.82, 0.9, nW(p * 9.0 + 3.7)) * 0.08 + step(0.993, hW(floor(p * 60.0))) * 0.07;
+  float traces = abs(vNw.y) < 0.5 ? smoothstep(0.6, 0.9, nW(vec2(p.x * 14.0, p.y * 1.5))) * smoothstep(1.2, 0.2, y) * 0.05 : 0.0;
+  diffuseColor.rgb *= grain * joint * (1.0 - 0.1 * bas) * (1.0 - taches - traces);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.29, 0.25) * diffuseColor.rgb * 2.0, bas * 0.05);
+}`);
+    };
+    return m;
+  };
+  const mats = new Map(), eclat = { "#ffd400": 0.75, "#86ccff": 0.45, "#5fb6f7": 0.45 }, mat = (hex) => { if (!mats.has(hex)) { const c = new THREE.Color(hex); mats.set(hex, salir(new THREE.MeshLambertMaterial({ color: c, emissive: c.clone().multiplyScalar(eclat[hex] || 0.28) }))); } return mats.get(hex); };
   const boite = (x, y, z, sx, sy, sz, hex) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat(hex)); m.position.set(x, MY + y, z); g.add(m); return m; };
   const sol = new THREE.Mesh(new THREE.PlaneGeometry(2 * LX, 2 * LZ).rotateX(-Math.PI / 2), mat("#6f747d"));
   sol.position.set(0, MY, 0); g.add(sol);
   boite(0, 0.004, 0, 2 * LX, 0.004, 0.5, "#7d828b");
   boite(0, HZ + 0.05, 0, 2 * LX, 0.1, 2 * LZ, "#b9c3cf");
   for (const z of [-0.55, 0.55]) { const l = new THREE.Mesh(new THREE.BoxGeometry(2 * LX - 0.6, 0.04, 0.24), new THREE.MeshBasicMaterial({ color: "#ffffff" })); l.position.set(0, MY + HZ - 0.02, z); g.add(l); }
-  for (const x of [-LX, LX]) boite(x, HZ / 2, 0, 0.1, HZ, 2 * LZ, "#8fb5d6");
+  for (const x of [-LX, LX]) boite(x, HZ / 2, 0, 0.1, HZ, 2 * LZ, "#223c60");
   for (const s of [-1, 1]) {
     const z = s * LZ;
     const libres = []; let x0 = -LX;
@@ -328,25 +382,25 @@ function wagon(scene) {
     libres.push([x0, LX]);
     for (const [a, b] of libres) {
       const m = (a + b) / 2, l = b - a;
-      boite(m, 0.47, z, l, 0.94, 0.08, "#a3c7e6");
-      boite(m, 2.13, z, l, 0.34, 0.08, "#a3c7e6");
+      boite(m, 0.47, z, l, 0.94, 0.08, "#2c4a73");
+      boite(m, 2.13, z, l, 0.34, 0.08, "#2c4a73");
       const n = Math.max(1, Math.round(l / 1.5)), pas = l / n;
-      for (let k = 0; k <= n; k++) boite(a + k * pas, 1.45, z, 0.16, 1.05, 0.09, "#8fb5d6");
-      boite(m, 0.22, z - s * 0.24, l - 0.1, 0.44, 0.44, "#6da5d3");
-      boite(m, 0.46, z - s * 0.24, l - 0.1, 0.06, 0.46, "#8cc0e8");
-      boite(m, 0.72, z - s * 0.06, l - 0.1, 0.5, 0.07, "#8cc0e8");
+      for (let k = 0; k <= n; k++) boite(a + k * pas, 1.45, z, 0.16, 1.05, 0.09, "#223c60");
+      boite(m, 0.22, z - s * 0.24, l - 0.1, 0.44, 0.44, "#5fb6f7");
+      boite(m, 0.46, z - s * 0.24, l - 0.1, 0.06, 0.46, "#86ccff");
+      boite(m, 0.72, z - s * 0.06, l - 0.1, 0.5, 0.07, "#86ccff");
     }
     for (const p of portes) {
       for (const d of [-1, 1]) {
-        boite(p + d * PW / 2, 1.0, z, PW - 0.04, 2.0, 0.05, "#c8ccd4");
+        boite(p + d * PW / 2, 1.0, z, PW - 0.04, 2.0, 0.05, "#86ccff");
         boite(p + d * PW / 2, 1.45, z - s * 0.03, PW - 0.22, 0.8, 0.01, "#1a1f2b");
       }
       boite(p, 2.08, z - s * 0.04, 2 * PW, 0.12, 0.04, "#e4572e");
       boite(p, 2.2, z - s * 0.06, 0.5, 0.08, 0.02, "#ffffff");
     }
-    for (const p of portes) for (const d of [-1, 1]) boite(p + d * (PW + 0.15), HZ / 2, z - s * 0.55, 0.05, HZ, 0.05, "#d9dde3");
+    for (const p of portes) for (const d of [-1, 1]) boite(p + d * (PW + 0.15), HZ / 2, z - s * 0.55, 0.05, HZ, 0.05, "#ffd400");
   }
-  for (const z of [-0.6, 0.6]) boite(0, 1.95, z, 2 * LX - 0.4, 0.04, 0.04, "#d9dde3");
+  for (const z of [-0.6, 0.6]) boite(0, 1.95, z, 2 * LX - 0.4, 0.04, 0.04, "#ffd400");
   const tunnel = new THREE.Group(), feux = [];
   for (const s of [-1, 1]) {
     const mur = new THREE.Mesh(new THREE.PlaneGeometry(400, 7), new THREE.MeshBasicMaterial({ color: "#1d212b" }));
@@ -445,7 +499,7 @@ function son() {
     carillon() {
       if (!ctx || !actif) return;
       const q = 0.32, t0 = ctx.currentTime + 0.05;
-      for (const [f, d, t] of [[174.61, q, 0], [233.08, q, q], [349.23, q * 4, 2 * q]]) {
+      for (const [f, d, t] of [[174.61, q * 1.5, 0], [233.08, q * 1.5, q * 1.5], [349.23, q * 4, q * 3]]) {
         {
           const o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), g = ctx.createGain(), s = t0 + t;
           o.type = "square"; o.frequency.value = f; fl.type = "lowpass"; fl.frequency.value = 1600;
@@ -1328,6 +1382,7 @@ function construire(S, scene, renderer) {
   const [tFen, tLum, tRel] = textures(renderer);
   const mSol = enrichir(new THREE.MeshLambertMaterial({ vertexColors: true }), false);
   const mMurs = new THREE.MeshLambertMaterial({ vertexColors: true, map: tFen, emissiveMap: tLum, emissive: 0xffffff, emissiveIntensity: 1.7, normalMap: tRel });
+  if (HQ) interieurs(mMurs);
   const mLueur = new THREE.MeshBasicMaterial({ vertexColors: true });
   const tPave = paves(renderer), tPierre = pierres(renderer);
   const mPave = new THREE.MeshLambertMaterial({ map: tPave.map, normalMap: tPave.normal, vertexColors: true });
@@ -1552,14 +1607,32 @@ function construire(S, scene, renderer) {
     if (HQ) grp.traverse((o) => { if (o.isMesh && o.material !== mCone && o.material !== mLueurSol) { o.castShadow = true; o.receiveShadow = true; } });
     return grp.children.length ? grp : null;
   };
+  const mFumee = new THREE.ShaderMaterial({
+    uniforms: { temps: { value: 0 }, echelle: { value: 600 } }, transparent: true, depthWrite: false, fog: false,
+    vertexShader: `attribute float phase; uniform float temps, echelle; varying float vA;
+      void main() { float t = fract(temps * 0.12 + phase), h = t * 9.0; vec3 p = position + vec3(h * 0.9 + sin(temps * 0.7 + phase * 9.0 + h) * 0.4, h, h * 0.35 + cos(temps * 0.5 + phase * 7.0) * 0.3);
+        vec4 mv = modelViewMatrix * vec4(p, 1.0); vA = smoothstep(0.0, 0.12, t) * (1.0 - t); gl_PointSize = clamp((0.6 + t * 2.6) * echelle / max(0.1, -mv.z), 1.0, 220.0); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying float vA; void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot(q, q); if (r > 1.0) discard; gl_FragColor = vec4(pow(vec3(0.55, 0.58, 0.68), vec3(2.2)), (1.0 - r) * vA * 0.22); }`,
+  });
+  horloges.push(mFumee);
+  let fumees = [];
+  const nuageFumee = (liste) => {
+    if (!liste.length) return null;
+    const p = [], f = [];
+    for (const [x, y, z] of liste) for (let k = 0; k < 30; k++) { p.push(x, y, z); f.push(k / 30 + hash(x + z) * 0.3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("phase", new THREE.Float32BufferAttribute(f, 1));
+    const o = new THREE.Points(g, mFumee); o.frustumCulled = false; o.renderOrder = 6; return o;
+  };
   const facadesDe = (t) => {
     if (!t.facades.length) return null;
+    fumees = [];
     const L = lot(), B = (x, y, z, yaw, sx, sy, sz, hex, rz = 0) => ajouter(L, G.boite, poser(x, y, z, yaw, sx, sy, sz, 0, rz), coul(hex));
     for (const [ax, az, cx, cz, h, graine] of t.facades) {
       const dx = cx - ax, dz = cz - az, n = Math.hypot(dx, dz), ux = dx / n, uz = dz / n, nx = -uz, nz = ux, mx = (ax + cx) / 2, mz = (az + cz) / 2;
       if (distRue(mx + nx * 1.5, mz + nz * 1.5) > 6.5) continue;
       const rr = alea(graine), yaw = Math.atan2(-uz, ux), P = (al, d) => [mx + ux * al + nx * d, mz + uz * al + nz * d];
       const cc = CORN[Math.floor(rr() * CORN.length)];
+      if (rr() < 0.35) { const al = (rr() - 0.5) * (n - 2), [qx, qz] = P(al, -2.5 - rr() * 3); B(qx, h - 0.3, qz, yaw, 0.65, 1.5, 0.65, "#5a3a32"); B(qx, h + 1.2, qz, yaw, 0.78, 0.12, 0.78, "#3a2a26"); B(qx, h + 1.32, qz, yaw, 0.6, 0.06, 0.6, NEIGE); if (rr() < 0.7) fumees.push([qx, h + 1.4, qz]); }
       let [x, z] = P(0, 0.2);
       B(x, h - 0.62, z, yaw, n + 0.3, 0.62, 0.45, cc); [x, z] = P(0, 0.22); B(x, h, z, yaw, n + 0.3, 0.07, 0.47, NEIGE);
       for (let al = -n / 2 + 0.5; al < n / 2 - 0.3; al += 1.3) { [x, z] = P(al, 0.15); B(x, h - 0.98, z, yaw, 0.14, 0.36, 0.3, cc); }
@@ -1582,7 +1655,9 @@ function construire(S, scene, renderer) {
       }
     }
     if (!L.p.length) return null;
-    return new THREE.Mesh(geo(L), mDetail);
+    const m = new THREE.Mesh(geo(L), mDetail), fu = nuageFumee(fumees);
+    if (!fu) return m;
+    const g = new THREE.Group(); g.add(m, fu); return g;
   };
 
   return { groupes, grille, CEL, horloges, viaduc: V, porteMetro, detailler, lampes, signaux };
@@ -1701,9 +1776,23 @@ function acteurs(scene) {
       a(G.boite, 0, 0.78, 0, 0.32, 0.66, 0.46, "#ffffff"); a(G.boite, 0, 0.84, -0.29, 0.13, 0.56, 0.12, "#e8e8e8"); a(G.boite, 0, 0.84, 0.29, 0.13, 0.56, 0.12, "#e8e8e8");
     }
   }), mL, 3000, true);
-  const jambe = HQ ? inst(modele((a) => a(G.capsule, 0, -0.86, 0, 0.17, 0.88, 0.17, "#1d1f2e")), mL, 6000) : null;
-  const bras = HQ ? inst(modele((a) => a(G.capsule, 0, -0.62, 0, 0.13, 0.64, 0.13, "#e8e8e8")), mL, 6000, true) : null;
-  const tete = inst(modele((a) => { a(HQ ? G.sphere : G.boule, 0, 1.58, 0, 0.14, 0.15, 0.14, "#f0c3a0"); a(HQ ? G.capsule : G.boite, 0, HQ ? 1.33 : 1.36, 0, 0.22, HQ ? 0.16 : 0.1, 0.3, "#d7dbe6"); }), mL, 3000);
+  const tour = (pts) => gabarit(new THREE.LatheGeometry(pts.map(([y, r]) => new THREE.Vector2(r, y)), 16).scale(0.82, 1, 1.18));
+  const doudoune = HQ ? tour([[0.64, 0], [0.64, 0.22], [0.7, 0.255], [0.78, 0.24], [0.86, 0.258], [0.94, 0.238], [1.02, 0.255], [1.1, 0.24], [1.18, 0.258], [1.27, 0.252], [1.35, 0.225], [1.41, 0.14], [1.46, 0.085], [1.47, 0]]) : null;
+  const manteau = HQ ? tour([[0.4, 0], [0.4, 0.275], [0.55, 0.258], [0.72, 0.238], [0.88, 0.215], [0.95, 0.205], [1.0, 0.222], [1.14, 0.245], [1.27, 0.25], [1.35, 0.225], [1.41, 0.14], [1.46, 0.085], [1.47, 0]]) : null;
+  if (HQ) { corps.geometry.dispose(); corps.geometry = (() => { const L = lot(); ajouter(L, doudoune, poser(0, 0, 0, 0, 1, 1, 1), coul("#ffffff")); return geo(L); })(); }
+  const corpsL = HQ ? inst(modele((a) => { a(manteau, 0, 0, 0, 1, 1, 1, "#ffffff"); a(G.boite, 0.2, 0.92, 0, 0.04, 0.05, 0.36, "#2a2422"); }), mL, 3000, true) : null;
+  const capuche = HQ ? inst(modele((a) => { a(gabarit(new THREE.TorusGeometry(0.16, 0.055, 6, 16).rotateY(Math.PI / 2)), -0.05, 1.57, 0, 1, 1, 1, "#d8c7a8"); }), mL, 3000) : null;
+  const cuisse = HQ ? inst(modele((a) => a(G.capsule, 0, -0.47, 0, 0.17, 0.48, 0.17, "#23263a")), mL, 6000) : null;
+  const tibia = HQ ? inst(modele((a) => { a(G.capsule, 0, -0.42, 0, 0.15, 0.42, 0.15, "#23263a"); a(G.capsule, 0.02, -0.45, 0, 0.2, 0.22, 0.18, "#2a211c"); a(G.sphere, 0.09, -0.41, 0, 0.11, 0.07, 0.085, "#2a211c"); }), mL, 6000) : null;
+  const brasH = HQ ? inst(modele((a) => a(G.capsule, 0, -0.33, 0, 0.13, 0.35, 0.13, "#ffffff")), mL, 6000, true) : null;
+  const avantBras = HQ ? inst(modele((a) => { a(G.capsule, 0, -0.3, 0, 0.12, 0.31, 0.12, "#ffffff"); a(G.sphere, 0, -0.33, 0, 0.066, 0.078, 0.062, "#a9a9a9"); }), mL, 6000, true) : null;
+  const cheveux = HQ ? inst(modele((a) => { a(G.sphere, -0.045, 1.575, 0, 0.148, 0.13, 0.152, "#ffffff"); a(G.sphere, -0.09, 1.47, 0, 0.09, 0.08, 0.12, "#ffffff"); }), mL, 3000, true) : null;
+  const foulard = HQ ? inst(modele((a) => { a(gabarit(new THREE.TorusGeometry(0.105, 0.045, 6, 14).rotateX(Math.PI / 2)), 0, 1.44, 0, 1, 1, 1, "#ffffff"); a(G.capsule, 0.11, 1.12, 0.07, 0.07, 0.32, 0.03, "#ffffff", 0, 0.12); }), mL, 3000, true) : null;
+  const tete = inst(modele((a) => {
+    a(HQ ? G.sphere : G.boule, 0, 1.58, 0, 0.14, 0.15, 0.14, "#f0c3a0");
+    if (HQ) { for (const z of [-0.047, 0.047]) { a(G.sphere, 0.128, 1.605, z, 0.017, 0.022, 0.017, "#1a1a22"); a(G.sphere, 0.112, 1.552, z * 1.55, 0.03, 0.022, 0.02, "#f2918a"); } a(G.sphere, 0.145, 1.572, 0, 0.026, 0.026, 0.022, "#e3a284"); }
+    else a(G.boite, 0, 1.36, 0, 0.22, 0.1, 0.3, "#d7dbe6");
+  }), mL, 3000);
   const tuque = inst(modele((a) => { a(HQ ? G.cone12 : G.cone, 0, 1.62, 0, 0.15, 0.26, 0.15, "#ffffff"); a(HQ ? G.sphere : G.boule, 0, 1.9, 0, 0.06, 0.06, 0.06, "#ffffff"); }), mL, 3000, true);
   const velo = inst(modele((a) => {
     for (const x of [-0.52, 0.52]) a(G.roue, x, 0.34, 0, 0.34, 0.34, 0.05, "#16171f");
@@ -1801,7 +1890,7 @@ function acteurs(scene) {
   const mat = matFeux(LOIN);
   const feux = new THREE.Points(g, mat);
   feux.frustumCulled = false; feux.renderOrder = 3; scene.add(feux);
-  return { corps, tete, tuque, jambe, bras, velo, auto, autobus, vitres, souffleuse, roues, vis, chien, ecureuil, faisceaux, feux, mat, P, C, T, N };
+  return { corps, corpsL, capuche, cuisse, tibia, brasH, avantBras, cheveux, foulard, tete, tuque, velo, auto, autobus, vitres, souffleuse, roues, vis, chien, ecureuil, faisceaux, feux, mat, P, C, T, N };
 }
 
 export function creer(S, { canvas, pause, lent, sortir }) {
@@ -1884,6 +1973,8 @@ export function creer(S, { canvas, pause, lent, sortir }) {
   const skateurs = [], flaneurs = [], LD = S.ligne(S.etat().D.parcours.Duluth);
   let dMin = Infinity, dMax = -Infinity;
   for (let d = 0; d < LD.n; d += 2) { const p = sur(LD, d, 0); if (p.x > -940 && p.x < -224) { dMin = Math.min(dMin, d); dMax = Math.max(dMax, d); } }
+  const groupes = [];
+  if (dMax > dMin) { const rg = alea(93); for (let k = 0; k < 10; k++) groupes.push({ d: dMin + rg() * (dMax - dMin), dec: (rg() < 0.5 ? -1 : 1) * (3.2 + rg() * 0.4), a: rg() * TAU, m: [0, 1, 2].map(() => MANTEAUX_RUE[Math.floor(rg() * MANTEAUX_RUE.length)]), t: [0, 1, 2].map(() => MANTEAUX_RUE[Math.floor(rg() * MANTEAUX_RUE.length)]) }); }
   if (dMax > dMin) { const rf = alea(91); for (let k = 0; k < 90; k++) { const bord = rf() < 0.3; flaneurs.push({ d: dMin + rf() * (dMax - dMin), dec: bord ? (rf() < 0.5 ? -1 : 1) * (3.4 + rf() * 0.6) : (rf() - 0.5) * 3, v: (rf() < 0.5 ? -1 : 1) * (0.8 + rf() * 0.7), m: MANTEAUX_RUE[Math.floor(rf() * MANTEAUX_RUE.length)], t: MANTEAUX_RUE[Math.floor(rf() * MANTEAUX_RUE.length)], f: rf() * 9 }); } }
   if (V) { const rs = alea(31); for (let k = 0; k < 6; k++) skateurs.push({ s: V.P0 + 6 + rs() * (V.P1 - V.P0 - 12), t: (rs() - 0.5) * V.WP * 1.4, v: (rs() < 0.5 ? -1 : 1) * (3 + rs() * 2.5), m: MANTEAUX_RUE[k % MANTEAUX_RUE.length], tq: MANTEAUX_RUE[(k + 3) % MANTEAUX_RUE.length], f: rs() * 9 }); }
 
@@ -1895,27 +1986,46 @@ export function creer(S, { canvas, pause, lent, sortir }) {
     for (const m of echelles) m.uniforms.echelle.value = e;
   }
 
+  const PROFILS = new Map(), CHEVEUX = ["#3b2a20", "#1c1714", "#7a4b2a", "#c9a46a", "#a8432a", "#8c8a88", "#5a3d2b"], FOULARDS = ["#c8323a", "#2d6fdd", "#f2c14e", "#3bb273", "#9c6ade", "#f4f1e8", "#e4572e", "#1f2a44"];
+  const profil = (m, t) => { const k0 = m + t; let p = PROFILS.get(k0); if (!p) { let h = 0; for (let i = 0; i < k0.length; i++) h = (h * 31 + k0.charCodeAt(i)) >>> 0; const r = alea(h); p = { long: r() < 0.4, k: 0.9 + r() * 0.17, ch: CHEVEUX[Math.floor(r() * CHEVEUX.length)], fo: FOULARDS[Math.floor(r() * FOULARDS.length)] }; PROFILS.set(k0, p); } return p; };
+  const MC = new THREE.Matrix4();
   const MO = new THREE.Object3D(), MB = new THREE.Matrix4(), ML = new THREE.Matrix4(), QZ = new THREE.Quaternion(), EZ = new THREE.Euler(), V3a = new THREE.Vector3(), V3b = new THREE.Vector3();
   const ROUES_AUTO = [[-1.35, 0.36, 0.9, 0.34, 0.22], [1.35, 0.36, 0.9, 0.34, 0.22]], ROUES_BUS = [[-3.6, 0.5, 1.16, 0.5, 0.32], [3.8, 0.5, 1.16, 0.5, 0.32]], ROUES_SOUF = [[-3.0, 0.58, 1.27, 0.46, 0.3], [-0.6, 0.58, 1.27, 0.46, 0.3], [2.6, 0.58, 1.27, 0.46, 0.3]];
   const GYRO = HQ ? [0, 1].map(() => { const l = new THREE.PointLight("#ff8a1a", 0, 26, 2); scene.add(l); return { l, pris: false }; }) : null;
   function placer(o, i, x, y, z, a, s = 1, rz = 0) { MO.position.set(x, y, z); MO.rotation.set(0, a, rz); MO.scale.setScalar(s); MO.updateMatrix(); o.setMatrixAt(i, MO.matrix); }
   function remplir() {
     const R2 = RAYON * RAYON, cx = pos.x, cz = pos.z;
-    let np = 0, nv = 0, na = 0, nb = 0, ns = 0, nf = 0, nr = 0, nvis = 0, nd = 0, ne = 0, nh = 0;
+    let np = 0, nv = 0, na = 0, nb = 0, ns = 0, nf = 0, nr = 0, nvis = 0, nd = 0, ne = 0, nh = 0, nD = 0, nL = 0;
     const proche = (x, z) => (x - cx) ** 2 + (z - cz) ** 2 < R2;
     const lum = (x, y, z, h, s) => { if (nf >= A.N) return; const c = srgb(h), k = nf * 3; A.P[k] = x; A.P[k + 1] = y; A.P[k + 2] = z; A.C[k] = c[0]; A.C[k + 1] = c[1]; A.C[k + 2] = c[2]; A.T[nf++] = s; };
-    const gens = (x, y, z, a, m, t, s = 1, rz = 0, ph = null) => {
+    const gens = (x, y, z, a, m, t, s = 1, rz = 0, ph = null, geste = 0) => {
       if (np >= 3000) return;
-      placer(A.corps, np, x, y, z, a, s, rz); A.tete.setMatrixAt(np, MO.matrix); A.tuque.setMatrixAt(np, MO.matrix);
-      if (A.jambe) {
-        MB.copy(MO.matrix); const sw = ph === null ? 0 : Math.sin(ph) * 0.42, cm = coul(m);
-        for (const sz of [-1, 1]) {
-          EZ.set(0, 0, sz * sw); QZ.setFromEuler(EZ); ML.compose(V3a.set(0, 0.86, sz * 0.09), QZ, V3b.set(1, 1, 1)); A.jambe.setMatrixAt(np * 2 + (sz > 0 ? 1 : 0), ML.premultiply(MB));
-          EZ.set(0, 0, -sz * sw * 0.8); QZ.setFromEuler(EZ); ML.compose(V3a.set(0, 1.42, sz * 0.29), QZ, V3b.set(1, 1, 1)); A.bras.setMatrixAt(np * 2 + (sz > 0 ? 1 : 0), ML.premultiply(MB)); A.bras.setColorAt(np * 2 + (sz > 0 ? 1 : 0), cm);
-        }
+      const pr = profil(m, t), ss = s * pr.k;
+      if (!HQ) {
+        placer(A.corps, np, x, y, z, a, s, rz); A.tete.setMatrixAt(np, MO.matrix); A.tuque.setMatrixAt(np, MO.matrix);
+        A.corps.setColorAt(np, coul(m)); A.tuque.setColorAt(np, coul(t)); np++;
+        return;
       }
-      A.corps.setColorAt(np, coul(m)); A.tuque.setColorAt(np, coul(t)); np++;
-      if (HQ && (x - cx) ** 2 + (z - cz) ** 2 < 400) { const souffle = Math.pow(Math.max(0, Math.sin(temps * 1.4 + x * 3.1 + z * 1.7)), 4); if (souffle > 0.05) lum(x + Math.cos(a) * 0.3 * s, y + 1.6 * s, z - Math.sin(a) * 0.3 * s, "#6f7787", 0.3 * souffle * s); }
+      placer(A.tete, np, x, y, z, a, ss, rz + (ph === null ? 0 : Math.sin(ph) * 0.025));
+      MB.copy(MO.matrix);
+      A.tuque.setMatrixAt(np, MB); A.tuque.setColorAt(np, coul(t));
+      A.cheveux.setMatrixAt(np, MB); A.cheveux.setColorAt(np, coul(pr.ch));
+      EZ.set(0, 0, Math.sin(temps * 2.2 + x) * 0.05); QZ.setFromEuler(EZ); ML.compose(V3a.set(0, 0, 0), QZ, V3b.set(1, 1, 1)); A.foulard.setMatrixAt(np, ML.premultiply(MB)); A.foulard.setColorAt(np, coul(pr.fo));
+      if (pr.long) { A.corpsL.setMatrixAt(nL, MB); A.corpsL.setColorAt(nL, coul(m)); A.capuche.setMatrixAt(nL, MB); nL++; }
+      else { A.corps.setMatrixAt(nD, MB); A.corps.setColorAt(nD, coul(m)); nD++; }
+      const cm = coul(m);
+      for (const sz of [-1, 1]) {
+        const k = np * 2 + (sz > 0 ? 1 : 0), phj = ph === null ? null : ph + (sz > 0 ? Math.PI : 0);
+        const sw = phj === null ? 0 : Math.sin(phj) * 0.42, genou = phj === null ? 0.06 : 0.1 + 0.62 * Math.max(0, Math.sin(phj + 1.1));
+        EZ.set(0, 0, sw); QZ.setFromEuler(EZ); ML.compose(V3a.set(0, 0.88, sz * 0.095), QZ, V3b.set(1, 1, 1)); ML.premultiply(MB); A.cuisse.setMatrixAt(k, ML);
+        EZ.set(0, 0, -genou); QZ.setFromEuler(EZ); MC.compose(V3a.set(0, -0.46, 0), QZ, V3b.set(1, 1, 1)); MC.premultiply(ML); A.tibia.setMatrixAt(k, MC);
+        let ep = -sw * 0.8, cou = 0.28 + (phj === null ? 0 : 0.2 * Math.max(0, Math.sin(phj + Math.PI)));
+        if (geste && sz > 0) { ep = 0.35 + 0.25 * Math.sin(temps * 2.1 + x * 3); cou = 1.0 + 0.45 * Math.sin(temps * 3.3 + z * 2); }
+        EZ.set(sz * 0.08, 0, ep); QZ.setFromEuler(EZ); ML.compose(V3a.set(0, 1.37, sz * 0.27), QZ, V3b.set(1, 1, 1)); ML.premultiply(MB); A.brasH.setMatrixAt(k, ML); A.brasH.setColorAt(k, cm);
+        EZ.set(0, 0, cou); QZ.setFromEuler(EZ); MC.compose(V3a.set(0, -0.34, 0), QZ, V3b.set(1, 1, 1)); MC.premultiply(ML); A.avantBras.setMatrixAt(k, MC); A.avantBras.setColorAt(k, cm);
+      }
+      np++;
+      if ((x - cx) ** 2 + (z - cz) ** 2 < 400) { const souffle = Math.pow(Math.max(0, Math.sin(temps * 1.4 + x * 3.1 + z * 1.7)), 4); if (souffle > 0.05) lum(x + Math.cos(a) * 0.3 * ss, y + 1.6 * ss, z - Math.sin(a) * 0.3 * ss, "#6f7787", 0.3 * souffle * ss); }
     };
     const cap = (ux, uz) => Math.atan2(-uz, ux);
     const promener = (b, ux, uz, f, k) => { if (nd >= 300) return; const x = b.x + ux * 0.75 - uz * 0.45, z = b.y + uz * 0.75 + ux * 0.45; placer(A.chien, nd, x, Math.abs(Math.sin(f * 1.6)) * 0.05, z, cap(ux, uz)); A.chien.setColorAt(nd++, coul(ROBES[k % ROBES.length])); };
@@ -1926,7 +2036,11 @@ export function creer(S, { canvas, pause, lent, sortir }) {
     for (const m of E.marches) for (const p of m.gens) { const x = p.x + Math.cos(p.f) * p.r, z = p.y + Math.sin(p.f) * p.r * 3; if (proche(x, z)) gens(x, 0, z, p.f * 3, p.m, p.t); }
     if (metro) for (const [k, x, z] of [[0, -3.2, 0.4], [1, 2.6, -0.5], [2, 3.4, 0.3], [3, -6.6, -0.3], [4, 6.9, 0.45]]) gens(x, WG.MY, z, k * 1.3 + Math.sin(temps * 0.7 + k) * 0.2, MANTEAUX_RUE[k % MANTEAUX_RUE.length], MANTEAUX_RUE[(k + 2) % MANTEAUX_RUE.length]);
     if (V) for (const k of skateurs) { const [x, z, ux, uz] = V.point(k.s, k.t), sg = Math.sign(k.v); if (proche(x, z)) gens(x, 0.43 + V.hs(k.s, k.t), z, cap(ux * sg, uz * sg), k.m, k.tq, 1, Math.sin(k.f) * 0.18); }
-    flaneurs.forEach((p, i) => { const b = sur(LD, p.d, p.dec), sg = Math.sign(p.v); if (proche(b.x, b.y)) { gens(b.x, Math.abs(Math.sin(p.f)) * 0.05, b.y, cap(b.ux * sg, b.uy * sg), p.m, p.t, 1, 0, p.f); if (i % 6 === 2) promener(b, b.ux * sg, b.uy * sg, p.f, i); } });
+    for (const g of groupes) for (let k = 0; k < 3; k++) {
+      const c = sur(LD, g.d, g.dec), an = g.a + (k * TAU) / 3, x = c.x + Math.cos(an) * 0.6, z = c.y + Math.sin(an) * 0.6;
+      if (proche(x, z)) gens(x, 0, z, Math.atan2(Math.sin(an), -Math.cos(an)), g.m[k], g.t[k], 1, 0, null, Math.floor(temps / 3 + g.a) % 3 === k ? 1 : 0);
+    }
+    flaneurs.forEach((p, i) => { const b = sur(LD, p.d, p.dec), sg = Math.sign(p.v); if (p.pause > 0) { if (proche(b.x, b.y)) gens(b.x, 0, b.y, cap(-b.uy * Math.sign(p.dec), b.ux * Math.sign(p.dec)), p.m, p.t); return; } if (proche(b.x, b.y)) { gens(b.x, Math.abs(Math.sin(p.f)) * 0.05, b.y, cap(b.ux * sg, b.uy * sg), p.m, p.t, 1, 0, p.f); if (i % 6 === 2) promener(b, b.ux * sg, b.uy * sg, p.f, i); } });
     for (const p of E.godin) if (proche(p.x, p.y)) gens(p.x + Math.cos(p.f) * p.r, 0, p.y + Math.sin(p.f) * p.r, p.f * 2, p.m, p.t);
     for (const q of E.places) for (const p of q.enfants) if (proche(p.x, p.y)) gens(p.x, p.pelle ? Math.abs(Math.sin(p.f)) * 0.05 : 0, p.y, p.f, p.m, p.t, 0.7);
     for (const p of E.velos) {
@@ -1977,8 +2091,11 @@ export function creer(S, { canvas, pause, lent, sortir }) {
       const c = (temps + sg.ph) % 30, k = c < 13 ? 2 : c < 16 ? 1 : 0, l = sg.lentilles[k];
       lum(l[0], l[1], l[2], ["#ff2a2a", "#ffb000", "#2dff7a"][k], 1.1);
     }
-    if (A.jambe) { A.jambe.count = A.bras.count = np * 2; A.jambe.instanceMatrix.needsUpdate = A.bras.instanceMatrix.needsUpdate = true; A.bras.instanceColor.needsUpdate = true; }
-    A.corps.count = A.tete.count = A.tuque.count = np; A.velo.count = nv; A.auto.count = na; A.autobus.count = A.vitres.count = nb; A.souffleuse.count = ns;
+    if (HQ) {
+      A.corps.count = nD; A.corpsL.count = A.capuche.count = nL; A.tete.count = A.tuque.count = A.cheveux.count = A.foulard.count = np;
+      A.cuisse.count = A.tibia.count = A.brasH.count = A.avantBras.count = np * 2;
+      for (const o of [A.corpsL, A.capuche, A.cuisse, A.tibia, A.brasH, A.avantBras, A.cheveux, A.foulard]) { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }
+    } else A.corps.count = A.tete.count = A.tuque.count = np; A.velo.count = nv; A.auto.count = na; A.autobus.count = A.vitres.count = nb; A.souffleuse.count = ns;
     for (const o of [A.corps, A.tete, A.tuque, A.velo, A.auto, A.autobus, A.vitres, A.souffleuse]) { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }
     const g = A.feux.geometry;
     g.setDrawRange(0, nf);
@@ -2121,7 +2238,11 @@ export function creer(S, { canvas, pause, lent, sortir }) {
       const proches = M.lampes.map((l) => [(l[0] - pos.x) ** 2 + (l[2] - pos.z) ** 2, l]).filter((e) => e[0] < 900).sort((a, b) => a[0] - b[0]).slice(0, 8);
       flocons.uniforms.lampes.value.forEach((v, i) => (proches[i] ? v.set(proches[i][1][0], proches[i][1][1], proches[i][1][2]) : v.set(0, -999, 0)));
     }
-    for (const p of flaneurs) { p.d += p.v * dt; p.f += dt * 6; if (p.d < dMin || p.d > dMax) { p.v = -p.v; p.d = Math.max(dMin, Math.min(dMax, p.d)); } }
+    for (const p of flaneurs) {
+      if (p.pause > 0) { p.pause -= dt; continue; }
+      p.d += p.v * dt; p.f += dt * 6; if (p.d < dMin || p.d > dMax) { p.v = -p.v; p.d = Math.max(dMin, Math.min(dMax, p.d)); }
+      if (Math.abs(p.dec) > 3 && Math.random() < dt * 0.05) p.pause = 3 + Math.random() * 5;
+    }
     if (V) for (const k of skateurs) { k.s += k.v * dt; k.f += dt * 2; if (k.s < V.P0 + 2.2 || k.s > V.P1 - 2.2) { k.v = -k.v; k.s = Math.max(V.P0 + 2.2, Math.min(V.P1 - 2.2, k.s)); } }
     if (flocons) { flocons.objet.visible = !metro && !abord; if (flocons.poudre) flocons.poudre.visible = !metro && !abord; }
     if (metro) { balance = WG.animer(dt); clacs += dt; if (clacs > 0.9) { clacs = 0; SON.clac(); setTimeout(() => SON.clac(), 140); } }
