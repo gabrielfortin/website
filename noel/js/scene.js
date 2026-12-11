@@ -142,7 +142,7 @@ window.Scene = (() => {
     const inter = boite(D.contour);
     murets = D.rues.map((q) => ({ c: q[0], p: q, bb: boite(q, 1) })).filter((q) => q.bb[2] > inter[0]);
 
-    const pistes = { "Saint-Denis": [[6.4, 1], [-6.4, -1]], Rachel: [[1.3, 1], [-1.3, -1]], Laurier: [[3.4, 1], [-3.4, -1]], "Saint-Urbain": [[4, 1]], Fullum: [[3.6, 1], [-3.6, -1]], Cherrier: [[1.3, 1], [-1.3, -1]], "Parc-La Fontaine": [[1.3, 1], [-1.3, -1]], Berri: [[-0.9, 1], [0.9, 1]], Papineau: [[1.3, 1], [-1.3, -1]], Pins: [[5, 1], [-5, -1]], University: [[-6.3, 1], [-4.7, -1]], Bernard: [[3.2, 1], [-3.2, -1]], "Saint-Laurent nord": [[6.8, 1], [5.2, -1]], Milton: [[1.5, 1], [-1.5, -1]], Hutchison: [[1.5, 1], [-1.5, -1]], Clark: [[0.6, 1]], "Pins ouest": [[2, 1], [-2, -1]], "Marie-Anne": [[1.5, 1], [-1.5, -1]], Gilford: [[1.5, 1], [-1.5, -1]], Mentana: [[-0.6, -1]], "Saint-André": [[0.6, 1]], Villeneuve: [[1.5, 1], [-1.5, -1]] };
+    const pistes = { "Saint-Denis": [[6.4, 1], [-6.4, -1]], Rachel: [[1.3, 1], [-1.3, -1]], Laurier: [[3.4, 1], [-3.4, -1]], "Saint-Urbain": [[6.25, 1]], Fullum: [[3.6, 1], [-3.6, -1]], Cherrier: [[1.3, 1], [-1.3, -1]], "Parc-La Fontaine": [[1.3, 1], [-1.3, -1]], Berri: [[-0.9, 1], [0.9, 1]], Papineau: [[1.3, 1], [-1.3, -1]], Pins: [[5, 1], [-5, -1]], University: [[-6.3, 1], [-4.7, -1]], Bernard: [[3.2, 1], [-3.2, -1]], "Saint-Laurent nord": [[6.8, 1], [5.2, -1]], Milton: [[1.5, 1], [-1.5, -1]], Hutchison: [[1.5, 1], [-1.5, -1]], Clark: [[0.6, 1]], "Pins ouest": [[2, 1], [-2, -1]], "Marie-Anne": [[1.5, 1], [-1.5, -1]], Gilford: [[1.5, 1], [-1.5, -1]], Mentana: [[-0.6, -1]], "Saint-André": [[0.6, 1]], Villeneuve: [[1.5, 1], [-1.5, -1]] };
     for (const [nom, sens] of Object.entries(pistes)) for (const q of D.pistes[nom] || []) {
       const l = ligne(q.c);
       for (const [dec, s] of sens) {
@@ -165,7 +165,7 @@ window.Scene = (() => {
     const nord = (c) => (c.at(-1) < c[1] ? 1 : -1);
     for (const [no, nom, c, sens, n] of [["97", "montroyal", D.axes.montroyal[0], 0, 8], ["55", "saintlaurent", D.axes.saintlaurent[0], nord(D.axes.saintlaurent[0]), 5], ["55", "sainturbain", D.axes.sainturbain[0], -nord(D.axes.sainturbain[0]), 5], ["80", "Parc", D.parcours.Parc, 0, 8], ["24", "Sherbrooke", D.parcours.Sherbrooke, 0, 8], ["", "Saint-Joseph", D.parcours["Saint-Joseph"], 0, 6], ["45", "Papineau", D.parcours.Papineau, 0, 4]]) {
       const l = ligne(c);
-      for (let k = 0; k < n; k++) bus.push({ no, nom, l, s: sens || (k % 2 ? -1 : 1), d: ((k + 0.5) / n) * l.n, v: 13, dec: sens ? 0 : nom === "montroyal" ? 2.9 : nom === "Saint-Joseph" ? 4.4 : 3.6, attente: 0, parcouru: r() * 260 });
+      for (let k = 0; k < n; k++) bus.push({ no, nom, l, s: sens || (k % 2 ? -1 : 1), d: ((k + 0.5) / n) * l.n, v: 13, dec: nom === "sainturbain" ? 2.25 : nom === "saintlaurent" ? 1.7 : sens ? 0 : nom === "montroyal" ? 2.9 : nom === "Saint-Joseph" ? 4.4 : 3.6, attente: 0, parcouru: r() * 260 });
     }
     const CARROSSERIES = ["#c9ced8", "#2b2f3a", "#8e1f2a", "#2f5d9e", "#e8e8ea", "#5b6a4a", "#9aa3b2", "#b5652b"];
     const voies = { Parc: 3.6, "Saint-Joseph": 4.4, Papineau: 3.6, "De Lorimier": 3.2, Sherbrooke: 3.6, "Saint-Denis": 3 };
@@ -331,7 +331,7 @@ window.Scene = (() => {
       }
     }
 
-    for (const [nom, l, decs] of [["Saint-Denis", 2.4, [6.4, -6.4]], ["Rachel", 4, [0]], ["Laurier", 1.9, [3.4, -3.4]], ["Saint-Urbain", 2.4, [4]], ["Fullum", 2.2, [3.6, -3.6]], ["Cherrier", 4, [0]], ["Parc-La Fontaine", 4, [0]], ["Berri", 4, [0]], ["Papineau", 4, [0]], ["Pins", 2.4, [5, -5]], ["University", 4, [-5.5]], ["Bernard", 1.9, [3.2, -3.2]], ["Saint-Laurent nord", 4, [6]]]) {
+    for (const [nom, l, decs] of [["Saint-Denis", 2.4, [6.4, -6.4]], ["Rachel", 4, [0]], ["Laurier", 1.9, [3.4, -3.4]], ["Saint-Urbain", 2.5, [6.25]], ["Fullum", 2.2, [3.6, -3.6]], ["Cherrier", 4, [0]], ["Parc-La Fontaine", 4, [0]], ["Berri", 4, [0]], ["Papineau", 4, [0]], ["Pins", 2.4, [5, -5]], ["University", 4, [-5.5]], ["Bernard", 1.9, [3.2, -3.2]], ["Saint-Laurent nord", 4, [6]]]) {
       for (const q of D.pistes[nom] || []) for (const d of decs) {
         const li = ligne(q.c), n = q.c.length / 2;
         ctx.beginPath();

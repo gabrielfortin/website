@@ -63,10 +63,14 @@ g = next(f for f in lire(SRC, "limites.geojson")["features"] if f["properties"][
 contour = max(([proj(*c[:2]) for c in p[0]] for p in g["coordinates"]), key=lambda p: abs(aire(p)))
 contour_s = simplifier(contour[:-1], 3)
 
-rues = []
+rues, odonymes, odo = [], [], []
 for f in tr:
     pr = f["properties"]
     rues.append([pr["CLASSE"], *plat2(simplifier([proj(*c[:2]) for c in f["geometry"]["coordinates"]], .6))])
+    nom = (pr["ODONYME"] or "").strip()
+    if nom not in odonymes:
+        odonymes.append(nom)
+    odo.append(odonymes.index(nom))
 
 
 def axe(nom, typ, filtre=lambda p: True):
@@ -262,6 +266,12 @@ def anneaux_de(e):
     return out
 
 
+def centre_osm(i):
+    g = next(e for e in osm if e["id"] == i)["geometry"]
+    p = [proj(q["lon"], q["lat"]) for q in g if q][:-1]
+    return sum(q[0] for q in p) / len(p), sum(q[1] for q in p) / len(p)
+
+
 vus = set()
 for e in osm:
     t = e.get("tags", {})
@@ -310,6 +320,9 @@ godin = proj(-73.58202007810651, 45.52476738538707)
 places = {
     "metros": [[round(godin[0], 1), round(godin[1], 1)], devant(354765322), devant(352575278)],
     "kiosque": [round(v, 1) for v in proj(-73.58172509599055, 45.524793917333525)],
+    "edicule": [round(v, 1) for v in proj(-73.5816960444087, 45.52460477734711)],
+    "stade": [round(v, 1) for v in proj(-73.55054941203713, 45.559588172970514)],
+    "eglises": [[*[round(v, 1) for v in proj(-73.58246576764627, 45.52496446450589)], round(godin[0], 1), round(godin[1], 1)], [round(v, 1) for v in centre_osm(46867692)]],
     "pointerolles": troncon(1240072),
     "angecornu": troncon(4018233),
 }
@@ -351,7 +364,7 @@ autos = {nom: droite(c) for nom, c in {
 }.items()}
 print("autos", {k: len(v) // 2 for k, v in autos.items()})
 
-sortie = {"contour": plat(contour_s), "rues": rues, "axes": axes, "decor": decor, "parcours": parcours, "pistes": pistes, "parcs": parcs, "eau": eau, "sentiers": sentiers, "batiments": bat, "places": places, "autos": autos}
+sortie = {"contour": plat(contour_s), "rues": rues, "odonymes": odonymes, "odo": odo, "axes": axes, "decor": decor, "parcours": parcours, "pistes": pistes, "parcs": parcs, "eau": eau, "sentiers": sentiers, "batiments": bat, "places": places, "autos": autos}
 chemin = os.path.join(ICI, "..", "data", "plateau.json")
 txt = json.dumps(sortie, ensure_ascii=False, separators=(",", ":")).replace(".0,", ",").replace(".0]", "]")
 open(chemin, "w", encoding="utf-8").write(txt)
