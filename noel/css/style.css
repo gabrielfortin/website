@@ -64,6 +64,8 @@ dialog input::placeholder { color: #94a1c7; }
 #verrou { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; min-height: 44px; padding: 0 20px; pointer-events: auto; background: rgba(7,11,26,.78); }
 #verrou[aria-pressed="true"] { border-color: transparent; color: #fff; font-weight: 500; font-size: 15px; }
 #rue.verrouille { cursor: none; }
+#son { position: absolute; top: calc(66px + env(safe-area-inset-top)); right: 14px; min-height: 40px; padding: 0 16px; pointer-events: auto; background: rgba(7,11,26,.78); font-size: 14px; }
+@media (pointer: coarse) { #son { top: calc(14px + env(safe-area-inset-top)); } }
 #rue-invite { position: absolute; left: 50%; top: calc(80px + env(safe-area-inset-top)); translate: -50% 0; margin: 0; padding: 12px 22px; border-radius: 16px; border: 2px solid var(--or); background: rgba(7,11,26,.86); color: #fff7e4; font: 600 17px 'Poppins', sans-serif; text-align: center; white-space: nowrap; }
 #rue-invite[hidden] { display: none; }
 #rue-aide { position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 10px 18px; border-radius: 16px; background: rgba(7,11,26,.78); text-align: center; font-size: 15px; font-weight: 500; transition: opacity .6s; }
