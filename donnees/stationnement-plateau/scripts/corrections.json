@@ -163,5 +163,71 @@
   "source": "Gabriel Fortin",
   "date": "2026-12-17",
   "cotes_de_rue": ["1220212D", "1220212G", "1220213D", "1220213G", "1220214D", "1220214G", "1220215D", "1220215G", "1220216D", "1220216G", "1220217D", "1220217G", "1220218D", "1220218G", "1220356D", "1220356G", "1220357D", "1220357G", "1220358D", "1220358G", "1220359D", "1220359G", "1220360D", "1220360G", "1220361D", "1220361G", "1221002D", "1221002G"]
+ },
+ {
+  "rue": "Roy",
+  "cote": "nord et sud",
+  "de": "Saint-Denis",
+  "a": "Saint-Hubert",
+  "raison": "Aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1220267G", "1220267D", "1220268G", "1220268D", "1220269G", "1220269D", "1220270G", "1220270D"]
+ },
+ {
+  "rue": "Berri",
+  "cote": "ouest et centre",
+  "de": "Sherbrooke",
+  "a": "Cherrier",
+  "raison": "Stationnement interdit et mail central",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1220365G", "1221003G", "1221003D", "1221004G", "1221004D", "1220005G", "4014904G", "4014904D", "4014905G", "4014905D", "4014906G", "4014906D", "4014907G", "4014907D"]
+ },
+ {
+  "rue": "Berri",
+  "cote": "centre",
+  "de": "Cherrier",
+  "a": "Roy",
+  "raison": "Mail central",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1220363D", "1220011G", "1220012G"]
+ },
+ {
+  "rue": "Clark",
+  "cote": "est et ouest",
+  "de": "Arcade",
+  "a": "Van Horne",
+  "raison": "Piste cyclable, aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["4012171G", "4012171D", "4014551G", "4014551D", "4014552G", "4014552D"]
+ },
+ {
+  "rue": "Saint-Laurent",
+  "cote": "est et ouest",
+  "de": "Cloutier",
+  "a": "Arcade",
+  "raison": "Piste cyclable, aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1240354G", "1240354D"]
+ },
+ {
+  "rue": "Masson",
+  "cote": "sud",
+  "de": "Bordeaux",
+  "a": "De Lorimier",
+  "raison": "Piste cyclable, aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1230306D"]
  }
 ]

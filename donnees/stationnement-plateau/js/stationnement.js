@@ -63,7 +63,7 @@
     const S = E.scenarios[0], e = v => Math.round(v), c100 = v => Math.round(v / 100) * 100, cent = v => nb(c100(v));
     const de = (a, b) => e(a) === e(b) ? e(a) + '\u00a0%' : e(a) + ' à ' + e(b) + '\u00a0%';
     const payant = S.srrr + S.tarif, libre = S.libre_confirme + S.libre_incertain, total = payant + libre;
-    $('resumePart').innerHTML = '<b>Environ les deux tiers des places sur rue</b> (' + de(S.part_min, S.part_max) + ') ont une vignette ou une tarification, selon notre estimation. <a href="#titrePart">Voir le détail</a>';
+    $('resumePart').innerHTML = '<b>Au moins ' + e(S.part_min) + '\u00a0% des places sur rue</b> ont une vignette ou une tarification, selon notre estimation (de ' + de(S.part_min, S.part_max) + '). <a href="#titrePart">Voir le détail</a>';
     $('partPeriode').textContent = 'panneaux au ' + jour(E.date);
     $('partMessage').innerHTML = '<p class="tr-gros"><b>' + de(S.part_min, S.part_max) + '</b> des places sur rue ont une vignette ou une tarification. <b>' + de(100 - e(S.part_max), 100 - e(S.part_min)) + '</b> n’ont ni l’une ni l’autre.</p>';
     const parts = [['st-srrr', S.srrr], ['st-tarif', S.tarif], ['st-libre', S.libre_confirme], ['st-incertain', S.libre_incertain]];
@@ -82,7 +82,8 @@
     const bas = Math.min(...E.scenarios.map(s => s.part_min)), haut = Math.max(...E.scenarios.map(s => s.part_max));
     $('partFourchette').innerHTML =
       '<li><b>' + e(S.part_max) + '\u00a0%</b>\u00a0: en comptant seulement les places sans vignette ni tarification confirmées par un panneau.</li>' +
-      '<li><b>' + e(S.part_min) + '\u00a0%</b>\u00a0: en ajoutant celles que rien ne confirme. Certaines sont sans doute des pistes cyclables ou des bords de parc, où on ne peut pas se stationner.</li>' +
+      '<li><b>' + e(S.part_min) + '\u00a0%</b>\u00a0: en ajoutant celles que rien ne confirme, comme si elles étaient toutes gratuites. C’est un minimum.</li>' +
+      '<li><b>Pourquoi l’écart est si grand</b>\u00a0: environ ' + cent(S.libre_incertain) + ' places ne sont pas confirmées. La plupart sont au bout ou entre des zones de vignettes, là où les données de la Ville ne montrent aucun panneau de vignette. Deux de ces endroits ont été vérifiés\u00a0: l’un est couvert par une vignette, l’autre est interdit au stationnement.</li>' +
       '<li><b>Autres hypothèses</b>\u00a0: en changeant la longueur d’une place ou l’étendue des interdictions, le résultat reste entre ' + e(bas) + ' et ' + e(haut) + '\u00a0%.</li>' +
       '<li><b>Côtés de rue sans aucun panneau</b>\u00a0: ' + dec(E.km_sans_panneau, 1) + '\u00a0km sont exclus, notamment le long de terre-pleins. Si tout y était permis et gratuit, le bas de la fourchette descendrait à ' + e(S.part_sans_panneau_libres) + '\u00a0%.</li>';
     const corrections = effet => E.corrections.filter(c => c.effet === effet).map(c => echap(c.rue + (c.de ? (c.cote.includes(' et ') ? ', côtés ' : ', côté ') + c.cote + (/^[aeiouyéèêh]/i.test(c.de) ? ', d’' : ', de ') + c.de + ' à ' + c.a : ', au complet')) + ' (' + echap(c.raison.toLowerCase()) + ')').join('\u00a0; ');

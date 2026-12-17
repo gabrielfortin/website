@@ -159,7 +159,12 @@ def corriger(cotes, corrections):
             if cle not in cotes or c["effet"] not in ("retirer", "confirmer", "sans_gratuit"):
                 raise SystemExit(f"Correction impossible : {c['rue']} {code}")
             if c["effet"] == "retirer":
-                del cotes[cle]
+                tarif = cotes.pop(cle)["tarif"]
+                autre = (cle[0], "D" if cle[1] == "G" else "G")
+                if tarif and autre not in cotes:
+                    raise SystemExit(f"Places tarifées sur un côté retiré : {c['rue']} {code}")
+                if tarif:
+                    cotes[autre]["tarif"] += tarif
             else:
                 cotes[cle][c["effet"]] = True
 
@@ -212,7 +217,7 @@ def compter(k, o):
             f += 1
         e = etat[j]
         if e == "LIBRE":
-            prouve = k.get("confirmer") or any(j + m < s < f - m or (abs(s - j) <= m and d >= 0) or (abs(s - f) <= m and d <= 0) for s, d in k["preuves"])
+            prouve = k.get("confirmer") or not srrr and any(j + m < s < f - m or (abs(s - j) <= m and d >= 0) or (abs(s - f) <= m and d <= 0) for s, d in k["preuves"])
             e = "LIBRE_CONFIRME" if prouve else "LIBRE_INCERTAIN"
         if e != "INTERDIT" and not (k.get("sans_gratuit") and e.startswith("LIBRE")):
             res[e] += int((f - j) / o["place"])
