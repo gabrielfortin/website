@@ -1,0 +1,167 @@
+[
+ {
+  "rue": "Saint-Urbain",
+  "cote": "ouest",
+  "de": "Milton",
+  "a": "Bernard",
+  "raison": "Piste cyclable protégée, aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1240368G", "1240367G", "1240366G", "1240365G", "1240364G", "1240363G", "1240362G", "1240361G", "1250413G", "1250412G", "1250411G", "1250410G", "1250409G", "1250407G", "1250405G", "1250404G", "4009082G", "4012232G", "4016797G"]
+ },
+ {
+  "rue": "des Pins",
+  "cote": "les deux",
+  "de": "",
+  "a": "",
+  "raison": "Aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1250235D", "1250235G", "1250236D", "1250236G", "1250237D", "1250237G", "1250238D", "1250238G", "1250239D", "1250239G", "1250240D", "1250240G", "1250241D", "1250241G", "1250242D", "1250242G", "1250243D", "1250243G", "1250244D", "1250244G", "1250245D", "1250245G", "1250246D", "1250246G", "1250247D", "1250247G", "1250248D", "1250248G", "1250253G", "1250451D", "1250451G", "1260574G", "4007409G", "4007410G", "4007412G", "4007413G", "4007414D", "4007414G", "4008367G", "4008368G", "4009485G", "4009486G", "4017672D", "4017672G"]
+ },
+ {
+  "rue": "du Parc",
+  "cote": "est",
+  "de": "250 m au sud de Duluth",
+  "a": "200 m au nord de Duluth",
+  "raison": "Stationnement existant, sans tarification",
+  "effet": "confirmer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1261136D", "4007421D"]
+ },
+ {
+  "rue": "Rachel",
+  "cote": "nord",
+  "de": "Esplanade",
+  "a": "Boyer",
+  "raison": "Aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1250286D", "1250285D", "1250284D", "1250275G", "1250276G", "1250277G", "1250278G", "1250279G", "1250280G", "1250281G", "1250282G", "1220226G", "1220227G", "1220228G", "1220229G", "1220230G", "1220231G", "1220232G", "1220233G"]
+ },
+ {
+  "rue": "Laurier Est",
+  "cote": "nord et sud",
+  "de": "Saint-Laurent",
+  "a": "Saint-Hubert",
+  "raison": "Aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1240201G", "1240201D", "1240204G", "1240204D", "1240205G", "1240205D", "1240206G", "1240206D", "1240207G", "1240207D", "1240208G", "1240208D", "1240209G", "1240209D", "1240210G", "1240210D", "1240211G", "1240211D", "1230251G", "1230251D", "1230252G", "1230252D", "1230253G", "1230253D", "1230254G", "1230254D"]
+ },
+ {
+  "rue": "Laurier Est",
+  "cote": "nord",
+  "de": "Saint-Hubert",
+  "a": "Mentana",
+  "raison": "Aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1230255G", "1230256G"]
+ },
+ {
+  "rue": "De Brébeuf",
+  "cote": "ouest",
+  "de": "Laurier",
+  "a": "Saint-Grégoire",
+  "raison": "Piste cyclable, aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1230051G"]
+ },
+ {
+  "rue": "Mentana",
+  "cote": "est",
+  "de": "Laurier",
+  "a": "Saint-Grégoire",
+  "raison": "Aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1230325D", "1230326D"]
+ },
+ {
+  "rue": "Papineau",
+  "cote": "les deux",
+  "de": "",
+  "a": "",
+  "raison": "Seulement des vignettes ou des parcomètres",
+  "effet": "sans_gratuit",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1220196D", "1220196G", "1220202D", "1220202G", "1220203D", "1220203G", "1220204D", "1220204G", "1220205D", "1220205G", "1220206D", "1220206G", "1220207D", "1220207G", "1220208D", "1220208G", "1230369D", "1230369G", "1230370D", "1230370G", "1230371D", "1230371G", "1230372D", "1230372G", "1230373D", "1230373G", "1230374D", "1230374G", "1230375D", "1230375G", "1230376D", "1230376G", "1230377D", "1230377G", "1625081D", "1625081G", "4014849D", "4014849G", "4014851D", "4014851G"]
+ },
+ {
+  "rue": "Villeneuve",
+  "cote": "sud",
+  "de": "Saint-Laurent",
+  "a": "Henri-Julien",
+  "raison": "Piste cyclable, aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1240399D", "1240400D", "1240401D", "1240402D", "1240403D"]
+ },
+ {
+  "rue": "Généreux",
+  "cote": "les deux",
+  "de": "",
+  "a": "",
+  "raison": "Ruelle, aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1230186G", "1230186D", "1230187G", "1230187D", "1230188G", "1230188D", "1230189G", "1230189D", "1230190G", "1230190D", "1230191G", "1230191D", "1230192G", "1230192D", "1230193G", "1230193D", "1230194G", "1230194D", "1230195G", "1230195D", "1210147G", "1210147D", "1210376G", "1210376D", "1210377G", "1210377D", "1210378G", "1210378D"]
+ },
+ {
+  "rue": "Christophe-Colomb",
+  "cote": "est et ouest",
+  "de": "Saint-Grégoire",
+  "a": "la limite nord du Plateau",
+  "raison": "Aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1230109G", "1230109D", "4014876G", "4014876D", "4014878G", "4014878D"]
+ },
+ {
+  "rue": "Saint-Grégoire",
+  "cote": "nord et sud",
+  "de": "Mentana",
+  "a": "Chambord",
+  "raison": "Aucun stationnement",
+  "effet": "retirer",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["4007966G", "4007966D", "1230465G", "1230465D", "4004753G", "4004753D", "4004754G", "4004754D", "1230467G", "1230467D"]
+ },
+ {
+  "rue": "Sherbrooke",
+  "cote": "les deux",
+  "de": "",
+  "a": "",
+  "raison": "Parcomètres, vignettes ou stationnement interdit",
+  "effet": "sans_gratuit",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1260720D", "1260721D", "1260724D", "1260728D", "1260730D", "1260731D", "1380870G", "1380871G", "1380873G", "1380874G", "1380875G", "1380876G", "1380877G", "1380878G", "1380879G", "1380880G", "1380882G", "1380885G", "1380888G", "1380890G", "1380891G", "1380893G", "1380894G", "1380895G", "1380896G", "1380898G", "1380902D", "1380903D", "1380905D", "1380909D", "1380911D", "1390625G", "1390626G", "1390627G", "1390628G", "1390629G", "1390630G", "1390631G", "1390632G", "1390633G", "1390634G", "1390635G", "1390636G", "1390637G", "1390639G", "1390640G", "1390641G", "1390642G", "4006877G", "4013756G", "4013757G", "4013758G"]
+ },
+ {
+  "rue": "du Parc-La Fontaine",
+  "cote": "les deux",
+  "de": "",
+  "a": "",
+  "raison": "Seulement des vignettes ou des parcomètres",
+  "effet": "sans_gratuit",
+  "source": "Gabriel Fortin",
+  "date": "2026-12-17",
+  "cotes_de_rue": ["1220212D", "1220212G", "1220213D", "1220213G", "1220214D", "1220214G", "1220215D", "1220215G", "1220216D", "1220216G", "1220217D", "1220217G", "1220218D", "1220218G", "1220356D", "1220356G", "1220357D", "1220357G", "1220358D", "1220358G", "1220359D", "1220359G", "1220360D", "1220360G", "1220361D", "1220361G", "1221002D", "1221002G"]
+ }
+]

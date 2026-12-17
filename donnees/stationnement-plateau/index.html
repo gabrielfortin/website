@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vignettes SRRR et tarification du stationnement au Plateau-Mont-Royal — Gabriel Fortin</title>
+  <meta name="description" content="Nombre de vignettes de stationnement (SRRR) délivrées au Plateau-Mont-Royal de 2008 à 2026, nombre de places tarifées et part estimée des places sur rue avec vignette ou tarification, selon les données ouvertes de la Ville de Montréal.">
+  <link rel="canonical" href="https://gabfortin.com/donnees/stationnement-plateau/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gabriel Fortin">
+  <meta property="og:title" content="Vignettes SRRR et tarification du stationnement au Plateau">
+  <meta property="og:description" content="Vignettes de stationnement délivrées au Plateau-Mont-Royal de 2008 à 2026 et places tarifées sur rue, selon les données ouvertes.">
+  <meta property="og:url" content="https://gabfortin.com/donnees/stationnement-plateau/">
+  <meta property="og:image" content="https://gabfortin.com/donnees/stationnement-plateau/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vignettes SRRR et tarification du stationnement au Plateau-Mont-Royal">
+  <meta property="og:locale" content="fr_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vignettes SRRR et tarification du stationnement au Plateau">
+  <meta name="twitter:description" content="Vignettes de stationnement délivrées au Plateau-Mont-Royal de 2008 à 2026 et places tarifées sur rue, selon les données ouvertes.">
+  <meta name="twitter:image" content="https://gabfortin.com/donnees/stationnement-plateau/apercu.jpg">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="../../fonts/polices.css">
+  <link rel="stylesheet" href="../transit-plateau/css/style.css">
+  <link rel="stylesheet" href="../transit-plateau/css/simulateur.css">
+  <link rel="stylesheet" href="../transit-plateau/css/transit.css">
+  <link rel="stylesheet" href="../../cartes/carte-sombre.css">
+  <link rel="stylesheet" href="../transit-plateau/css/page.css">
+  <link rel="stylesheet" href="css/page.css">
+</head>
+<body class="sim transit stationnement">
+  <header class="gf-header">
+    <div class="gf-brand">
+      <div class="gf-brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19V5h4.5a4.25 4.25 0 0 1 0 8.5H9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="gf-brand-text">
+        <div class="gf-brand-word">Vignettes et <span>stationnement</span></div>
+        <div class="gf-brand-sub">Plateau-Mont-Royal</div>
+      </div>
+    </div>
+    <div class="gf-header-spacer"></div>
+    <button type="button" class="gf-info-btn" data-methodo="methodoTitre" aria-label="Méthode et limites" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/><path d="M12 11v6.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <div class="gf-info-overlay tr-methodo" id="methodoOverlay" role="dialog" aria-modal="true" aria-labelledby="methodoTitre" inert>
+    <div class="gf-info-panel">
+      <button type="button" class="gf-info-close" id="methodoClose" aria-label="Fermer">✕</button>
+      <h2 id="methodoTitre">Méthode et limites</h2>
+      <a class="gf-person" href="https://gabfortin.com" target="_blank" rel="noopener">
+        <img src="../../img/Gabriel%20Fortin.webp" alt="">
+        <div>
+          <div class="gf-person-name">Développé par Gabriel Fortin</div>
+          <div class="gf-person-role">Conseiller d’arrondissement, Plateau-Mont-Royal<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></div>
+        </div>
+      </a>
+      <h3 id="methodo-vignettes">Vignettes SRRR</h3>
+      <ul>
+        <li><b>Source</b>&nbsp;: <a href="https://donnees.montreal.ca/dataset/vignettes-stationnement" target="_blank" rel="noopener">Vignettes de stationnement</a>, Ville de Montréal (CC BY 4.0), mis à jour chaque semaine.</li>
+        <li><b>Ce qu’on compte</b>&nbsp;: les lignes dont l’arrondissement du secteur est le Plateau-Mont-Royal, selon l’année de la date de paiement. Aucune ligne n’est retirée, même à 0&nbsp;$.</li>
+        <li><b>Une ligne n’est pas toujours une nouvelle vignette</b>&nbsp;: un même numéro peut revenir plusieurs fois dans l’année. La Ville signale aussi des répétitions dues à des erreurs de transaction (environ 0,1&nbsp;% des données). Le nombre de numéros différents est donc donné à part.</li>
+        <li><b>Vignettes journalières</b>&nbsp;: aucun montant de 2026 ne correspond à leur prix (10&nbsp;$ ou 16&nbsp;$). Elles ne semblent donc pas comprises dans ces données.</li>
+        <li><b>Années</b>&nbsp;: les données commencent en juillet 2007. Le graphique commence en 2008, première année complète.</li>
+        <li><b>Part de la ville</b>&nbsp;: le jeu de données ne couvre pas tous les arrondissements.</li>
+      </ul>
+      <h3 id="methodo-places">Places tarifées</h3>
+      <ul>
+        <li><b>Source</b>&nbsp;: <a href="https://donnees.montreal.ca/dataset/stationnements-municipaux-tarifes-sur-rue-et-hors-rue" target="_blank" rel="noopener">Stationnements municipaux tarifés, sur rue et hors rue</a>, Agence de mobilité durable (fichier «&nbsp;Places&nbsp;»).</li>
+        <li><b>Ce qu’on compte</b>&nbsp;: les places actives, sur rue, dont le centre est à l’intérieur des <a href="https://donnees.montreal.ca/dataset/limites-administratives-agglomeration" target="_blank" rel="noopener">limites administratives</a> de l’arrondissement. Sur une rue limitrophe, seul le côté du Plateau est compté.</li>
+        <li><b>Noms des rues, types et genres</b>&nbsp;: ceux de la source, sans changement.</li>
+      </ul>
+      <h3 id="methodo-part">Part des places avec vignette ou tarification (estimation)</h3>
+      <p>Sources&nbsp;: <a href="https://donnees.montreal.ca/dataset/stationnement-sur-rue-signalisation-courant" target="_blank" rel="noopener">panneaux de stationnement sur rue</a> et <a href="https://donnees.montreal.ca/dataset/geobase" target="_blank" rel="noopener">Géobase</a> de la Ville de Montréal, et places tarifées de l’Agence de mobilité durable.</p>
+      <ol>
+        <li><b>Panneaux</b>&nbsp;: chaque panneau en place est rattaché au côté de rue le plus proche. Les panneaux enlevés, archivés ou en conception sont écartés.</li>
+        <li><b>Flèches</b>&nbsp;: elles disent de quel côté du poteau la règle s’applique. Leur code n’est pas expliqué par la Ville. Nous l’avons déduit des panneaux d’arrêt interdit près des intersections&nbsp;: 97&nbsp;% pointent vers l’intersection avec le sens retenu.</li>
+        <li><b>Zones SRRR</b>&nbsp;: d’un panneau «&nbsp;excepté S3R&nbsp;» jusqu’à celui qui ferme la zone, ou jusqu’au bout de la rue s’il n’y en a pas. Les heures ne sont pas prises en compte&nbsp;: une zone en vigueur de 9 h à 23 h compte comme une zone en tout temps.</li>
+        <li><b>Ce qui est retiré</b>&nbsp;: les interdictions en tout temps et 5 m à chaque bout de rue. Les places réservées (livraison, personnes handicapées, recharge, taxis, etc.) sont comptées à part.</li>
+        <li><b>Nombre de places</b>&nbsp;: une place par 6 m de rue restante. Les places tarifées sont comptées une à une.</li>
+        <li><b>Ni vignette ni tarification</b>&nbsp;: le reste. Une place est «&nbsp;confirmée&nbsp;» si un panneau montre qu’on peut s’y stationner, par exemple un panneau de nettoyage. Une interdiction à l’heure de pointe ne suffit pas. Les places gratuites à durée limitée (15 ou 60 minutes) en font partie.</li>
+      </ol>
+      <p><b>Limites</b>&nbsp;: les entrées charretières et les bornes-fontaines ne sont pas retirées, ce qui gonfle le nombre de places. Les pistes cyclables et les bords de parc ne sont pas repérés. La Ville avertit que ses données de panneaux peuvent différer du terrain.</p>
+      <p id="partCorrections"></p>
+      <p><strong>Initiative indépendante</strong>&nbsp;: ni produite ni approuvée par la Ville de Montréal, l’Agence de mobilité durable ou l’arrondissement.</p>
+      <p class="gf-info-legal"><a href="/confidentialite/">Politique de confidentialité</a></p>
+    </div>
+  </div>
+
+  <main class="tr-page">
+  <article class="gf-sidebar tr-encadre" aria-labelledby="titreResume">
+    <header class="tr-encadre-tete">
+      <h1 id="titreResume">Vignettes SRRR et tarification du stationnement au Plateau-Mont-Royal</h1>
+      <p>SRRR&nbsp;: stationnement sur rue réservé aux résidents.</p>
+    </header>
+    <section class="sim-bloc" aria-labelledby="titreBref">
+      <div class="sim-titre"><h2 id="titreBref">En bref</h2><button type="button" class="tr-btn-methodo" data-methodo="methodoTitre">Méthode et limites</button></div>
+      <ul class="tr-liste">
+        <li id="resumeVignettes"><span class="sim-vide">Chargement…</span></li>
+        <li id="resumePlaces"><span class="sim-vide">Chargement…</span></li>
+        <li id="resumePart"><span class="sim-vide">Chargement…</span></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="gf-sidebar tr-encadre" aria-labelledby="titreVignettes">
+    <header class="tr-encadre-tete">
+      <h1 id="titreVignettes">Vignettes SRRR</h1>
+      <p>Vignettes de stationnement délivrées par les bureaux Accès Montréal, secteurs du Plateau. <button type="button" class="tr-btn-methodo" data-methodo="methodo-vignettes">Méthode</button></p>
+    </header>
+    <section class="sim-bloc" aria-labelledby="titreVigAnnee">
+      <div class="sim-titre"><h2 id="titreVigAnnee">Cette année</h2><span class="sim-etat" id="vignettesPeriode"></span></div>
+      <div class="tr-cartes" id="vignettesCartes"><p class="sim-vide">Chargement…</p></div>
+    </section>
+    <section class="sim-bloc" aria-labelledby="titreVigGraph">
+      <div class="sim-titre"><h2 id="titreVigGraph">Vignettes par année</h2><span class="sim-etat">depuis 2008</span></div>
+      <div class="sa-graph"><canvas id="vignettesGraph" role="img" aria-label="Nombre de vignettes SRRR délivrées au Plateau par année depuis 2008&nbsp;; les chiffres sont dans le tableau qui suit"></canvas></div>
+      <details class="sa-tableau"><summary>Voir les chiffres</summary><div class="tr-defile" id="vignettesTableau"></div></details>
+      <p class="pe-note" id="vignettesNote"></p>
+    </section>
+    <section class="sim-bloc" aria-labelledby="titreSecteurs">
+      <div class="sim-titre"><h2 id="titreSecteurs">Par secteur</h2><span class="sim-etat" id="secteursEtat"></span></div>
+      <details class="sa-tableau"><summary>Voir les secteurs</summary><div class="tr-defile" id="secteursTableau"></div></details>
+    </section>
+  </article>
+
+  <article class="gf-sidebar tr-encadre" aria-labelledby="titrePlaces">
+    <header class="tr-encadre-tete">
+      <h1 id="titrePlaces">Places tarifées sur rue</h1>
+      <p>Places municipales payantes de l’Agence de mobilité durable. <button type="button" class="tr-btn-methodo" data-methodo="methodo-places">Méthode</button></p>
+    </header>
+    <section class="sim-bloc" aria-labelledby="titrePlacesChiffres">
+      <div class="sim-titre"><h2 id="titrePlacesChiffres">Les chiffres</h2><span class="sim-etat" id="placesPeriode"></span></div>
+      <div class="tr-cartes" id="placesCartes"><p class="sim-vide">Chargement…</p></div>
+    </section>
+    <section class="sim-bloc" aria-labelledby="titreRues">
+      <div class="sim-titre"><h2 id="titreRues">Les 10 rues qui en ont le plus</h2></div>
+      <div class="tr-defile" id="ruesTableau"></div>
+      <details class="sa-tableau"><summary id="ruesResume">Voir les autres rues</summary><div class="tr-defile" id="ruesSuite"></div></details>
+    </section>
+  </article>
+
+  <article class="gf-sidebar tr-encadre" aria-labelledby="titrePart">
+    <header class="tr-encadre-tete">
+      <h1 id="titrePart">Quelle part des places sur rue a une vignette ou une tarification&nbsp;?</h1>
+      <p>Estimation de Gabriel Fortin à partir des panneaux de stationnement de la Ville. <button type="button" class="tr-btn-methodo" data-methodo="methodo-part">Méthode détaillée</button></p>
+      <p class="tr-mention"><b>Ce n’est pas un chiffre officiel</b>&nbsp;: le nombre total de places sur rue n’est pas publié. Il est reconstitué ici, côté de rue par côté de rue.</p>
+    </header>
+    <section class="sim-bloc" aria-labelledby="titreRepartition">
+      <div class="sim-titre"><h2 id="titreRepartition">Répartition estimée</h2><span class="sim-etat" id="partPeriode"></span></div>
+      <div id="partMessage"><p class="sim-vide">Chargement…</p></div>
+      <div class="st-barre" id="partBarre" role="img"></div>
+      <div class="tr-defile" id="partTableau"></div>
+      <p class="pe-note" id="partNote"></p>
+    </section>
+    <section class="sim-bloc" aria-labelledby="titreFourchette">
+      <div class="sim-titre"><h2 id="titreFourchette">Pourquoi une fourchette</h2></div>
+      <ul class="tr-liste" id="partFourchette"></ul>
+      <details class="sa-tableau"><summary>Voir l’effet des hypothèses</summary><div class="tr-defile" id="scenariosTableau"></div></details>
+    </section>
+    <section class="sim-bloc" aria-labelledby="titreReperes">
+      <div class="sim-titre"><h2 id="titreReperes">Chiffres publiés dans les médias</h2></div>
+      <ul class="tr-liste">
+        <li><b>Mars 2025</b>&nbsp;: environ 75&nbsp;% des places de stationnement du Plateau sont «&nbsp;liées à des frais d’usage&nbsp;», selon le maire de l’arrondissement, Luc Rabouin, cité par <a href="https://www.monplateau.info/stationnement-residentiel-luc-rabouin-defend-le-prix-des-vignettes/" target="_blank" rel="noopener">Mon Plateau</a>. L’article ne précise pas ce que ce chiffre comprend&nbsp;; il porte sur le prix des vignettes.</li>
+        <li><b>Novembre 2019</b>&nbsp;: «&nbsp;près de la moitié des espaces dans les rues résidentielles sont sans restriction, soit environ 10&nbsp;000 places&nbsp;», selon l’arrondissement, cité par <a href="https://ici.radio-canada.ca/nouvelle/1394717/stationnement-voiture-vignette-plateau" target="_blank" rel="noopener">Radio-Canada</a>. Les zones de vignettes devaient être agrandies l’année suivante.</li>
+      </ul>
+      <p class="pe-note">Ces chiffres n’ont ni la même date ni la même définition&nbsp;: ils ne se comparent pas directement entre eux ni avec notre estimation.</p>
+    </section>
+    <div class="sidebar-pied">
+      Sources&nbsp;: <a href="https://donnees.montreal.ca/dataset/vignettes-stationnement" target="_blank" rel="noopener">Ville de Montréal, vignettes</a> · <a href="https://donnees.montreal.ca/dataset/stationnements-municipaux-tarifes-sur-rue-et-hors-rue" target="_blank" rel="noopener">Agence de mobilité durable, places tarifées</a><br>
+      Développé par <a href="https://gabfortin.com" target="_blank" rel="noopener">Gabriel Fortin</a> · <a href="/confidentialite/">Confidentialité</a>
+    </div>
+  </article>
+  </main>
+
+  <script src="../transit-plateau/vendor/chart.umd.min.js"></script>
+  <script src="js/stationnement.js"></script>
+</body>
+</html>

@@ -35,6 +35,7 @@ Toute information concernant un Gabriel Fortin propriétaire ou locateur se rapp
 - [Données](https://gabfortin.com/donnees/): Tableaux, statistiques et visualisations de données ouvertes de la Ville de Montréal et d'autres organismes.
 - [Trouver le district](https://gabfortin.com/donnees/district/): Adresse de Montréal → district électoral, arrondissement et courriel des élu·es.
 - [Trafic de transit au Plateau](https://gabfortin.com/donnees/transit-plateau/): Part des véhicules et des kilomètres roulés au Plateau-Mont-Royal qui ne font que traverser l’arrondissement, selon l’enquête Perspectives mobilité 2023 de l’ARTM et les comptages de la Ville de Montréal ; motorisation des ménages et origines-destinations.
+- [Vignettes SRRR et tarification du stationnement](https://gabfortin.com/donnees/stationnement-plateau/): Vignettes de stationnement sur rue réservé aux résidents (SRRR) délivrées au Plateau-Mont-Royal par année depuis 2008 et par secteur, places tarifées sur rue par rue, et estimation de la part des places sur rue avec vignette ou tarification (environ les deux tiers, estimation de Gabriel Fortin à partir des panneaux), selon les données ouvertes de la Ville de Montréal et de l'Agence de mobilité durable.
 - [Applications](https://gabfortin.com/applications/): Applications web développées par Gabriel Fortin pour rendre les données municipales plus accessibles.
 
 ## Articles et plans

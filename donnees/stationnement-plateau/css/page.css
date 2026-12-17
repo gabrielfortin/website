@@ -1,0 +1,20 @@
+:root { --st-barre: #257de0; --st-accent: #0f7a37; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --st-barre: #60a5fa; --st-accent: #4ade80; } }
+.stationnement .tr-gros b, .stationnement .tr-carte b { color: var(--st-accent); }
+.stationnement .sa-graph { position: relative; height: 280px; margin: 4px 0 8px; }
+.stationnement .tr-liste a { color: var(--st-accent); font-weight: 600; }
+.stationnement .pe-table td small { display: block; color: var(--ink-500); }
+.stationnement .sidebar-pied a { color: var(--st-accent); }
+:root { --st-tarif: #f47230; --st-libre: #64748b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --st-tarif: #fb923c; --st-libre: #94a3b8; } }
+.stationnement .st-barre { display: flex; gap: 2px; height: 22px; border-radius: 8px; overflow: hidden; margin: 4px 0 12px; }
+.st-barre span { display: block; height: 100%; }
+.st-srrr { background: var(--st-barre); }
+.st-tarif { background: var(--st-tarif); }
+.st-libre { background: var(--st-libre); }
+.st-incertain { background: repeating-linear-gradient(135deg, var(--st-libre) 0 3px, transparent 3px 7px); }
+.st-puce { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.stationnement .pe-table th[scope="row"] strong { color: var(--ink-900); }
+.tr-methodo ol { padding-left: 1.3em; }
+.tr-methodo ol li { margin-bottom: 6px; }
+@media (max-width: 760px) { .stationnement .sa-graph { height: 240px; } }

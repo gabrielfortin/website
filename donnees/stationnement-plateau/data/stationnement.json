@@ -1,0 +1,608 @@
+{
+ "vignettes": {
+  "derniere_date": "2026-12-16",
+  "annee": 2026,
+  "ville_annee": 61292,
+  "montant_zero": 50,
+  "annees": [
+   {
+    "an": 2008,
+    "vignettes": 9498,
+    "meme_date": 9470,
+    "numeros": 8948,
+    "montant": 816613.03
+   },
+   {
+    "an": 2009,
+    "vignettes": 9500,
+    "meme_date": 9464,
+    "numeros": 8973,
+    "montant": 820219.0
+   },
+   {
+    "an": 2010,
+    "vignettes": 9740,
+    "meme_date": 9707,
+    "numeros": 9192,
+    "montant": 843443.6
+   },
+   {
+    "an": 2011,
+    "vignettes": 10013,
+    "meme_date": 9803,
+    "numeros": 9456,
+    "montant": 877215.51
+   },
+   {
+    "an": 2012,
+    "vignettes": 11520,
+    "meme_date": 11443,
+    "numeros": 11019,
+    "montant": 1893923.2
+   },
+   {
+    "an": 2013,
+    "vignettes": 11828,
+    "meme_date": 11777,
+    "numeros": 11226,
+    "montant": 1925033.54
+   },
+   {
+    "an": 2014,
+    "vignettes": 11768,
+    "meme_date": 11715,
+    "numeros": 11173,
+    "montant": 1915696.42
+   },
+   {
+    "an": 2015,
+    "vignettes": 13947,
+    "meme_date": 13884,
+    "numeros": 12830,
+    "montant": 2195937.53
+   },
+   {
+    "an": 2016,
+    "vignettes": 13505,
+    "meme_date": 13459,
+    "numeros": 12816,
+    "montant": 2196989.88
+   },
+   {
+    "an": 2017,
+    "vignettes": 13414,
+    "meme_date": 13378,
+    "numeros": 12766,
+    "montant": 2181537.24
+   },
+   {
+    "an": 2018,
+    "vignettes": 13452,
+    "meme_date": 13413,
+    "numeros": 12857,
+    "montant": 2194495.41
+   },
+   {
+    "an": 2019,
+    "vignettes": 13804,
+    "meme_date": 13753,
+    "numeros": 13125,
+    "montant": 2246487.97
+   },
+   {
+    "an": 2020,
+    "vignettes": 13700,
+    "meme_date": 13628,
+    "numeros": 13270,
+    "montant": 2889971.23
+   },
+   {
+    "an": 2021,
+    "vignettes": 17070,
+    "meme_date": 17019,
+    "numeros": 15397,
+    "montant": 3487928.02
+   },
+   {
+    "an": 2022,
+    "vignettes": 15795,
+    "meme_date": 15732,
+    "numeros": 14756,
+    "montant": 3368173.84
+   },
+   {
+    "an": 2023,
+    "vignettes": 15143,
+    "meme_date": 15098,
+    "numeros": 14332,
+    "montant": 3506777.57
+   },
+   {
+    "an": 2024,
+    "vignettes": 14940,
+    "meme_date": 14891,
+    "numeros": 13960,
+    "montant": 5059988.88
+   },
+   {
+    "an": 2025,
+    "vignettes": 14358,
+    "meme_date": 14320,
+    "numeros": 13408,
+    "montant": 5025394.41
+   },
+   {
+    "an": 2026,
+    "vignettes": 14527,
+    "meme_date": 14527,
+    "numeros": 13243,
+    "montant": 5285001.79
+   }
+  ],
+  "secteurs": [
+   {
+    "no": "90",
+    "nom": "Des Érables",
+    "vignettes": 1409,
+    "avant": 1343
+   },
+   {
+    "no": "27",
+    "nom": "Avenue Laurier",
+    "vignettes": 1048,
+    "avant": 1017
+   },
+   {
+    "no": "01",
+    "nom": "Plateau Mont-Royal",
+    "vignettes": 999,
+    "avant": 947
+   },
+   {
+    "no": "28",
+    "nom": "Rue Bernard",
+    "vignettes": 960,
+    "avant": 916
+   },
+   {
+    "no": "55",
+    "nom": "Chabot",
+    "vignettes": 901,
+    "avant": 884
+   },
+   {
+    "no": "151",
+    "nom": "Saint-Grégoire",
+    "vignettes": 827,
+    "avant": 796
+   },
+   {
+    "no": "43",
+    "nom": "Métro Laurier (partie Sud)",
+    "vignettes": 820,
+    "avant": 800
+   },
+   {
+    "no": "19",
+    "nom": "parc La Fontaine (partie Est)",
+    "vignettes": 775,
+    "avant": 765
+   },
+   {
+    "no": "75",
+    "nom": "Chambord",
+    "vignettes": 705,
+    "avant": 703
+   },
+   {
+    "no": "31",
+    "nom": "Saint-Jean-Baptiste",
+    "vignettes": 690,
+    "avant": 688
+   },
+   {
+    "no": "42",
+    "nom": "Du Carmel",
+    "vignettes": 661,
+    "avant": 666
+   },
+   {
+    "no": "26",
+    "nom": "Mile-End",
+    "vignettes": 653,
+    "avant": 645
+   },
+   {
+    "no": "57",
+    "nom": "Mentana",
+    "vignettes": 647,
+    "avant": 641
+   },
+   {
+    "no": "32",
+    "nom": "Parc La Fontaine (partie Ouest)",
+    "vignettes": 592,
+    "avant": 579
+   },
+   {
+    "no": "74",
+    "nom": "Parthenais",
+    "vignettes": 575,
+    "avant": 588
+   },
+   {
+    "no": "44",
+    "nom": "Métro laurier (partie Nord)",
+    "vignettes": 541,
+    "avant": 560
+   },
+   {
+    "no": "10",
+    "nom": "Rue Prince-Arthur et Carré Saint-Louis",
+    "vignettes": 511,
+    "avant": 529
+   },
+   {
+    "no": "30",
+    "nom": "Parc Jeanne-Mance",
+    "vignettes": 465,
+    "avant": 441
+   },
+   {
+    "no": "29",
+    "nom": "Milton/Parc",
+    "vignettes": 395,
+    "avant": 432
+   },
+   {
+    "no": "13",
+    "nom": "Village Durocher",
+    "vignettes": 346,
+    "avant": 377
+   },
+   {
+    "no": "294",
+    "nom": "POPOTE ROULANTE",
+    "vignettes": 7,
+    "avant": 3
+   }
+  ]
+ },
+ "places": {
+  "date": "2026-12-16",
+  "sur_rue": 3548,
+  "hors_rue": 79,
+  "types": [
+   {
+    "nom": "Régulier Payez-Partez",
+    "places": 3182
+   },
+   {
+    "nom": "Parcojour Payez-Partez",
+    "places": 366
+   }
+  ],
+  "genres": [
+   {
+    "nom": "NORMAL",
+    "places": 3499
+   },
+   {
+    "nom": "HANDICAPÉ",
+    "places": 49
+   }
+  ],
+  "tarifs": [
+   {
+    "nom": "425",
+    "places": 3546
+   },
+   {
+    "nom": "",
+    "places": 2
+   }
+  ],
+  "rues": [
+   {
+    "nom": "Saint-Laurent",
+    "places": 660
+   },
+   {
+    "nom": "Parc",
+    "places": 454
+   },
+   {
+    "nom": "Mont-Royal",
+    "places": 301
+   },
+   {
+    "nom": "Saint-Denis",
+    "places": 225
+   },
+   {
+    "nom": "Bernard",
+    "places": 114
+   },
+   {
+    "nom": "Rachel",
+    "places": 112
+   },
+   {
+    "nom": "Sherbrooke",
+    "places": 110
+   },
+   {
+    "nom": "Saint-Dominique",
+    "places": 99
+   },
+   {
+    "nom": "Papineau",
+    "places": 96
+   },
+   {
+    "nom": "Laurier",
+    "places": 89
+   },
+   {
+    "nom": "Saint-Viateur",
+    "places": 84
+   },
+   {
+    "nom": "Henri-Julien",
+    "places": 83
+   },
+   {
+    "nom": "Parc-La Fontaine",
+    "places": 74
+   },
+   {
+    "nom": "Casgrain",
+    "places": 71
+   },
+   {
+    "nom": "Calixa-Lavallée",
+    "places": 66
+   },
+   {
+    "nom": "Fairmount",
+    "places": 62
+   },
+   {
+    "nom": "Duluth",
+    "places": 57
+   },
+   {
+    "nom": "Roy",
+    "places": 50
+   },
+   {
+    "nom": "Berri",
+    "places": 49
+   },
+   {
+    "nom": "Saint-Louis  Voie N + S",
+    "places": 46
+   },
+   {
+    "nom": "Marie-Anne",
+    "places": 34
+   },
+   {
+    "nom": "University",
+    "places": 34
+   },
+   {
+    "nom": "Saint-Hubert",
+    "places": 26
+   },
+   {
+    "nom": "Fullum",
+    "places": 25
+   },
+   {
+    "nom": "Jeanne-Mance",
+    "places": 23
+   },
+   {
+    "nom": "Clark",
+    "places": 22
+   },
+   {
+    "nom": "Maguire",
+    "places": 21
+   },
+   {
+    "nom": "Bullion",
+    "places": 20
+   },
+   {
+    "nom": "Messier",
+    "places": 20
+   },
+   {
+    "nom": "Coloniale",
+    "places": 19
+   },
+   {
+    "nom": "Cloutier",
+    "places": 18
+   },
+   {
+    "nom": "Gaspé",
+    "places": 18
+   },
+   {
+    "nom": "Malines",
+    "places": 17
+   },
+   {
+    "nom": "Mentana",
+    "places": 17
+   },
+   {
+    "nom": "Parthenais",
+    "places": 16
+   },
+   {
+    "nom": "Drolet",
+    "places": 15
+   },
+   {
+    "nom": "Hôtel-de-Ville",
+    "places": 15
+   },
+   {
+    "nom": "Chambord",
+    "places": 14
+   },
+   {
+    "nom": "Marquette",
+    "places": 14
+   },
+   {
+    "nom": "Gilford",
+    "places": 13
+   },
+   {
+    "nom": "Rivard",
+    "places": 13
+   },
+   {
+    "nom": "Esplanade",
+    "places": 12
+   },
+   {
+    "nom": "Montgomery",
+    "places": 12
+   },
+   {
+    "nom": "Bordeaux",
+    "places": 11
+   },
+   {
+    "nom": "Fabre",
+    "places": 11
+   },
+   {
+    "nom": "Garnier",
+    "places": 11
+   },
+   {
+    "nom": "Hutchison",
+    "places": 11
+   },
+   {
+    "nom": "Prince-Arthur",
+    "places": 10
+   },
+   {
+    "nom": "Boyer",
+    "places": 9
+   },
+   {
+    "nom": "Lanaudière",
+    "places": 9
+   },
+   {
+    "nom": "Laval",
+    "places": 9
+   },
+   {
+    "nom": "Rigaud",
+    "places": 9
+   },
+   {
+    "nom": "Saint-André",
+    "places": 9
+   },
+   {
+    "nom": "Érables",
+    "places": 9
+   },
+   {
+    "nom": "Brébeuf",
+    "places": 8
+   },
+   {
+    "nom": "Sainte-Famille",
+    "places": 8
+   },
+   {
+    "nom": "Milton",
+    "places": 7
+   },
+   {
+    "nom": "Vallières",
+    "places": 7
+   },
+   {
+    "nom": "Chabot",
+    "places": 6
+   },
+   {
+    "nom": "La Roche",
+    "places": 6
+   },
+   {
+    "nom": "Lorimier",
+    "places": 6
+   },
+   {
+    "nom": "Aylmer",
+    "places": 5
+   },
+   {
+    "nom": "Cartier",
+    "places": 5
+   },
+   {
+    "nom": "Durocher",
+    "places": 5
+   },
+   {
+    "nom": "Saint-Urbain",
+    "places": 5
+   },
+   {
+    "nom": "Cherrier",
+    "places": 4
+   },
+   {
+    "nom": "Christophe-Colomb",
+    "places": 4
+   },
+   {
+    "nom": "Saint-Cuthbert",
+    "places": 4
+   },
+   {
+    "nom": "Villeneuve",
+    "places": 4
+   },
+   {
+    "nom": "Labadie",
+    "places": 3
+   },
+   {
+    "nom": "Léo-Pariseau",
+    "places": 3
+   },
+   {
+    "nom": "Pontiac",
+    "places": 3
+   },
+   {
+    "nom": "Resther",
+    "places": 3
+   },
+   {
+    "nom": "Bagg",
+    "places": 2
+   },
+   {
+    "nom": "Napoléon",
+    "places": 2
+   }
+  ]
+ }
+}

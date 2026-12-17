@@ -1,0 +1,242 @@
+{
+ "date": "2026-12-17",
+ "cotes_de_rue": 2477,
+ "panneaux": 12707,
+ "km_sans_panneau": 21.8,
+ "corrections": [
+  {
+   "rue": "Saint-Urbain",
+   "cote": "ouest",
+   "de": "Milton",
+   "a": "Bernard",
+   "raison": "Piste cyclable protégée, aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "des Pins",
+   "cote": "les deux",
+   "de": "",
+   "a": "",
+   "raison": "Aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "du Parc",
+   "cote": "est",
+   "de": "250 m au sud de Duluth",
+   "a": "200 m au nord de Duluth",
+   "raison": "Stationnement existant, sans tarification",
+   "effet": "confirmer"
+  },
+  {
+   "rue": "Rachel",
+   "cote": "nord",
+   "de": "Esplanade",
+   "a": "Boyer",
+   "raison": "Aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "Laurier Est",
+   "cote": "nord et sud",
+   "de": "Saint-Laurent",
+   "a": "Saint-Hubert",
+   "raison": "Aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "Laurier Est",
+   "cote": "nord",
+   "de": "Saint-Hubert",
+   "a": "Mentana",
+   "raison": "Aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "De Brébeuf",
+   "cote": "ouest",
+   "de": "Laurier",
+   "a": "Saint-Grégoire",
+   "raison": "Piste cyclable, aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "Mentana",
+   "cote": "est",
+   "de": "Laurier",
+   "a": "Saint-Grégoire",
+   "raison": "Aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "Papineau",
+   "cote": "les deux",
+   "de": "",
+   "a": "",
+   "raison": "Seulement des vignettes ou des parcomètres",
+   "effet": "sans_gratuit"
+  },
+  {
+   "rue": "Villeneuve",
+   "cote": "sud",
+   "de": "Saint-Laurent",
+   "a": "Henri-Julien",
+   "raison": "Piste cyclable, aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "Généreux",
+   "cote": "les deux",
+   "de": "",
+   "a": "",
+   "raison": "Ruelle, aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "Christophe-Colomb",
+   "cote": "est et ouest",
+   "de": "Saint-Grégoire",
+   "a": "la limite nord du Plateau",
+   "raison": "Aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "Saint-Grégoire",
+   "cote": "nord et sud",
+   "de": "Mentana",
+   "a": "Chambord",
+   "raison": "Aucun stationnement",
+   "effet": "retirer"
+  },
+  {
+   "rue": "Sherbrooke",
+   "cote": "les deux",
+   "de": "",
+   "a": "",
+   "raison": "Parcomètres, vignettes ou stationnement interdit",
+   "effet": "sans_gratuit"
+  },
+  {
+   "rue": "du Parc-La Fontaine",
+   "cote": "les deux",
+   "de": "",
+   "a": "",
+   "raison": "Seulement des vignettes ou des parcomètres",
+   "effet": "sans_gratuit"
+  }
+ ],
+ "scenarios": [
+  {
+   "nom": "Calcul retenu",
+   "srrr": 14502,
+   "tarif": 3540,
+   "libre_confirme": 7301,
+   "libre_incertain": 2882,
+   "reserve": 804,
+   "sans_panneau": 2698,
+   "part_min": 63.9,
+   "part_max": 71.2,
+   "srrr_min": 51.4,
+   "srrr_max": 57.2,
+   "tarif_min": 12.5,
+   "tarif_max": 14.0,
+   "part_sans_panneau_libres": 58.3
+  },
+  {
+   "nom": "Places de 5,5 m",
+   "srrr": 15824,
+   "tarif": 3540,
+   "libre_confirme": 7993,
+   "libre_incertain": 3163,
+   "reserve": 888,
+   "sans_panneau": 2970,
+   "part_min": 63.4,
+   "part_max": 70.8,
+   "srrr_min": 51.8,
+   "srrr_max": 57.8,
+   "tarif_min": 11.6,
+   "tarif_max": 12.9,
+   "part_sans_panneau_libres": 57.8
+  },
+  {
+   "nom": "Places de 7 m",
+   "srrr": 12307,
+   "tarif": 3540,
+   "libre_confirme": 6136,
+   "libre_incertain": 2393,
+   "reserve": 663,
+   "sans_panneau": 2302,
+   "part_min": 65.0,
+   "part_max": 72.1,
+   "srrr_min": 50.5,
+   "srrr_max": 56.0,
+   "tarif_min": 14.5,
+   "tarif_max": 16.1,
+   "part_sans_panneau_libres": 59.4
+  },
+  {
+   "nom": "Coins de rue de 8 m",
+   "srrr": 14143,
+   "tarif": 3540,
+   "libre_confirme": 6976,
+   "libre_incertain": 2569,
+   "reserve": 739,
+   "sans_panneau": 2409,
+   "part_min": 64.9,
+   "part_max": 71.7,
+   "srrr_min": 51.9,
+   "srrr_max": 57.4,
+   "tarif_min": 13.0,
+   "tarif_max": 14.4,
+   "part_sans_panneau_libres": 59.7
+  },
+  {
+   "nom": "Interdictions plus courtes (8 m)",
+   "srrr": 14553,
+   "tarif": 3540,
+   "libre_confirme": 7328,
+   "libre_incertain": 3665,
+   "reserve": 786,
+   "sans_panneau": 2698,
+   "part_min": 62.2,
+   "part_max": 71.2,
+   "srrr_min": 50.0,
+   "srrr_max": 57.2,
+   "tarif_min": 12.2,
+   "tarif_max": 13.9,
+   "part_sans_panneau_libres": 56.9
+  },
+  {
+   "nom": "Interdictions plus longues (30 m)",
+   "srrr": 14440,
+   "tarif": 3540,
+   "libre_confirme": 7245,
+   "libre_incertain": 2069,
+   "reserve": 821,
+   "sans_panneau": 2698,
+   "part_min": 65.9,
+   "part_max": 71.3,
+   "srrr_min": 52.9,
+   "srrr_max": 57.2,
+   "tarif_min": 13.0,
+   "tarif_max": 14.0,
+   "part_sans_panneau_libres": 59.9
+  },
+  {
+   "nom": "Zones SRRR sans panneau de fin limitées à 30 m",
+   "srrr": 13941,
+   "tarif": 3540,
+   "libre_confirme": 7431,
+   "libre_incertain": 3214,
+   "reserve": 804,
+   "sans_panneau": 2698,
+   "part_min": 62.2,
+   "part_max": 70.2,
+   "srrr_min": 49.6,
+   "srrr_max": 56.0,
+   "tarif_min": 12.6,
+   "tarif_max": 14.2,
+   "part_sans_panneau_libres": 56.7
+  }
+ ]
+}
