@@ -60,36 +60,34 @@
   }
 
   function rendrePart(E) {
-    const S = E.scenarios[0], e = v => Math.round(v), c100 = v => Math.round(v / 100) * 100, cent = v => nb(c100(v));
+    const S = E.scenarios[0], V = E.verification, e = v => Math.round(v), c100 = v => Math.round(v / 100) * 100, cent = v => nb(c100(v));
     const de = (a, b) => e(a) === e(b) ? e(a) + '\u00a0%' : e(a) + ' à ' + e(b) + '\u00a0%';
-    const payant = S.srrr + S.tarif, libre = S.libre_confirme + S.libre_incertain, total = payant + libre;
-    $('resumePart').innerHTML = '<b>Au moins ' + e(S.part_min) + '\u00a0% des places sur rue</b> ont une vignette ou une tarification, selon notre estimation (de ' + de(S.part_min, S.part_max) + '). <a href="#titrePart">Voir le détail</a>';
+    const R = k => V.reponses[k] || 0, payant = c100(S.srrr) + c100(S.tarif), gratuit = c100(V.gratuit), total = S.srrr + S.tarif + V.gratuit;
+    $('resumePart').innerHTML = '<b>Environ 3 places sur rue sur 4</b> ont une vignette ou une tarification, selon notre estimation (entre ' + V.retenu_min + ' et ' + V.retenu_max + '\u00a0%). <a href="#titrePart">Voir le détail</a>';
     $('partPeriode').textContent = 'panneaux au ' + jour(E.date);
-    $('partMessage').innerHTML = '<p class="tr-gros"><b>' + de(S.part_min, S.part_max) + '</b> des places sur rue ont une vignette ou une tarification. <b>' + de(100 - e(S.part_max), 100 - e(S.part_min)) + '</b> n’ont ni l’une ni l’autre.</p>';
-    const parts = [['st-srrr', S.srrr], ['st-tarif', S.tarif], ['st-libre', S.libre_confirme], ['st-incertain', S.libre_incertain]];
+    $('partMessage').innerHTML = '<p class="tr-gros"><b>Environ 3 places sur 4</b> ont une vignette ou une tarification\u00a0: entre ' + V.retenu_min + ' et ' + V.retenu_max + '\u00a0%.</p>';
+    const parts = [['st-srrr', S.srrr], ['st-tarif', S.tarif], ['st-libre', V.gratuit]];
     $('partBarre').innerHTML = parts.map(p => '<span class="' + p[0] + '" style="width:' + p[1] / total * 100 + '%"></span>').join('');
     $('partBarre').setAttribute('aria-label', 'Répartition estimée des places sur rue ; les chiffres sont dans le tableau qui suit');
     const puce = c => '<i class="st-puce ' + c + '" aria-hidden="true"></i>';
     $('partTableau').innerHTML = tableau(['Type de place', 'Places (environ)', 'Part'], [
-      [puce('st-srrr') + 'Réservées aux vignettes (SRRR)', cent(S.srrr), de(S.srrr_min, S.srrr_max)],
-      [puce('st-tarif') + 'Tarifées', cent(S.tarif), de(S.tarif_min, S.tarif_max)],
-      ['<strong>Vignette ou tarification</strong>', '<b>' + nb(c100(S.srrr) + c100(S.tarif)) + '</b>', '<b>' + de(S.part_min, S.part_max) + '</b>'],
-      [puce('st-libre') + 'Ni l’une ni l’autre, confirmées par un panneau', cent(S.libre_confirme), ''],
-      [puce('st-incertain') + 'Ni l’une ni l’autre, non confirmées', cent(S.libre_incertain), ''],
-      ['<strong>Ni vignette ni tarification</strong>', '<b>' + cent(S.libre_confirme) + ' à ' + nb(c100(S.libre_confirme) + c100(S.libre_incertain)) + '</b>', '<b>' + de(100 - e(S.part_max), 100 - e(S.part_min)) + '</b>'],
+      [puce('st-srrr') + 'Réservées aux vignettes (SRRR)', cent(S.srrr), ''],
+      [puce('st-tarif') + 'Tarifées', cent(S.tarif), ''],
+      ['<strong>Vignette ou tarification</strong>', '<b>' + nb(payant) + '</b>', '<b>' + V.retenu_min + ' à ' + V.retenu_max + '\u00a0%</b>'],
+      [puce('st-libre') + '<strong>Ni vignette ni tarification</strong>', '<b>' + nb(gratuit) + '</b>', '<b>' + (100 - V.retenu_max) + ' à ' + (100 - V.retenu_min) + '\u00a0%</b>'],
     ]);
     $('partNote').textContent = 'Places arrondies à la centaine. Environ ' + cent(S.reserve) + ' places réservées (livraison, personnes handicapées, recharge, etc.) sont exclues du calcul. Calcul fait sur ' + nb(E.cotes_de_rue) + ' côtés de rue et ' + nb(E.panneaux) + ' panneaux.';
-    const bas = Math.min(...E.scenarios.map(s => s.part_min)), haut = Math.max(...E.scenarios.map(s => s.part_max));
     $('partFourchette').innerHTML =
-      '<li><b>' + e(S.part_max) + '\u00a0%</b>\u00a0: en comptant seulement les places sans vignette ni tarification confirmées par un panneau.</li>' +
-      '<li><b>' + e(S.part_min) + '\u00a0%</b>\u00a0: en ajoutant celles que rien ne confirme, comme si elles étaient toutes gratuites. C’est un minimum.</li>' +
-      '<li><b>Pourquoi l’écart est si grand</b>\u00a0: environ ' + cent(S.libre_incertain) + ' places ne sont pas confirmées. La plupart sont au bout ou entre des zones de vignettes, là où les données de la Ville ne montrent aucun panneau de vignette. Deux de ces endroits ont été vérifiés\u00a0: l’un est couvert par une vignette, l’autre est interdit au stationnement.</li>' +
-      '<li><b>Autres hypothèses</b>\u00a0: en changeant la longueur d’une place ou l’étendue des interdictions, le résultat reste entre ' + e(bas) + ' et ' + e(haut) + '\u00a0%.</li>' +
-      '<li><b>Côtés de rue sans aucun panneau</b>\u00a0: ' + dec(E.km_sans_panneau, 1) + '\u00a0km sont exclus, notamment le long de terre-pleins. Si tout y était permis et gratuit, le bas de la fourchette descendrait à ' + e(S.part_sans_panneau_libres) + '\u00a0%.</li>';
+      '<li><b>Les panneaux ne suffisent pas</b>\u00a0: à eux seuls, ils donnent de ' + de(S.part_min, S.part_max) + '. Pour environ ' + cent(S.libre_incertain) + ' places possibles, ils ne disent pas si on peut vraiment s’y stationner sans vignette.</li>' +
+      '<li><b>' + V.places + ' places vérifiées</b>\u00a0: elles ont été tirées au hasard parmi ces places possibles, puis vérifiées une à une avec Street View. Résultat\u00a0: ' + R('interdit') + ' où il n’y a pas de place, ' + R('gratuit') + ' gratuites, ' + R('reserve') + ' réservées, ' + (R('vignette') + R('parcometre') || 'aucune') + ' avec vignette ou parcomètre et ' + R('inconnu') + ' impossibles à déterminer.</li>' +
+      '<li><b>Résultat du calcul</b>\u00a0: ' + e(V.centre) + '\u00a0%. La marge d’erreur va de ' + de(V.marge_min, V.marge_max) + ', parce que l’échantillon est petit.</li>' +
+      '<li><b>Places impossibles à déterminer</b>\u00a0: le résultat serait de ' + e(V.inconnus_gratuits) + '\u00a0% si elles étaient toutes gratuites, et de ' + e(V.inconnus_sans_place) + '\u00a0% si aucune n’était une place.</li>' +
+      '<li><b>Pourquoi «\u00a03 sur 4\u00a0» plutôt que ' + e(V.centre) + '\u00a0%</b>\u00a0: les zones de vignettes contiennent aussi des entrées et des bornes-fontaines, comptées ici comme des places. La vraie part est donc sans doute un peu plus basse que le calcul.</li>' +
+      '<li><b>Côtés de rue sans aucun panneau</b>\u00a0: ' + dec(E.km_sans_panneau, 1) + '\u00a0km sont exclus, notamment le long de terre-pleins. Si on pouvait s’y stationner gratuitement, la part serait plus basse.</li>';
     const corrections = effet => E.corrections.filter(c => c.effet === effet).map(c => echap(c.rue + (c.de ? (c.cote.includes(' et ') ? ', côtés ' : ', côté ') + c.cote + (/^[aeiouyéèêh]/i.test(c.de) ? ', d’' : ', de ') + c.de + ' à ' + c.a : ', au complet')) + ' (' + echap(c.raison.toLowerCase()) + ')').join('\u00a0; ');
     $('partCorrections').innerHTML = '<b>Corrections faites à la main</b>\u00a0: retirés du calcul, parce qu’on ne peut pas s’y stationner\u00a0: ' + corrections('retirer') +
       '. Aucune place gratuite\u00a0: ' + corrections('sans_gratuit') + '. Places confirmées\u00a0: ' + corrections('confirmer') + '. Le reste n’a pas été vérifié sur place.';
-    $('scenariosTableau').innerHTML = tableau(['Hypothèse', 'Vignette ou tarification'], E.scenarios.map(s => [echap(s.nom), de(s.part_min, s.part_max)]));
+    $('scenariosTableau').innerHTML = tableau(['Hypothèse', 'Selon les panneaux seulement'], E.scenarios.map(s => [echap(s.nom), de(s.part_min, s.part_max)]));
   }
 
   const charger = f => fetch('data/' + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ' : HTTP ' + r.status); return r.json(); });

@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import math
+import random
 import re
 import sys
 from datetime import date
@@ -13,6 +14,8 @@ from preparer_stationnement import AGENCE, ICI, LIMITE, dans_limite, lire
 
 SORTIE = ICI.parent / "data" / "estimation.json"
 CORRECTIONS = ICI / "corrections.json"
+VERIFICATIONS = ICI / "verifications.json"
+RETENU = {"min": 70, "max": 85}
 API = "https://donnees.montreal.ca/api/3/action/"
 PANNEAUX = "7f1d4ae9-1a12-46d7-953e-6b9c18c78680"
 CLASSES = (0, 5, 6, 7)
@@ -247,6 +250,32 @@ def bilan(cotes, options):
     }
 
 
+def part_verifiee(base, reponses):
+    utiles = [r for r in reponses if r != "inconnu"]
+    c = collections.Counter(utiles)
+    poids = base["libre_incertain"] / len(utiles)
+    payant = base["srrr"] + base["tarif"] + poids * (c["vignette"] + c["parcometre"])
+    gratuit = base["libre_confirme"] + poids * c["gratuit"]
+    return payant / (payant + gratuit) * 100, gratuit
+
+
+def verifier(base, donnees):
+    rep = [p["reponse"] for p in donnees["places"]]
+    centre, gratuit = part_verifiee(base, rep)
+    hasard = random.Random(1)
+    tirages = sorted(part_verifiee(base, hasard.choices(rep, k=len(rep)))[0] for _ in range(10000))
+    si = lambda valeur: round(part_verifiee(base, [valeur if r == "inconnu" else r for r in rep])[0], 1)
+    if not RETENU["min"] < centre < RETENU["max"]:
+        raise SystemExit(f"Fourchette retenue à revoir : {centre:.1f} %")
+    return {
+        "date": donnees["date"], "places": len(rep), "reponses": dict(collections.Counter(rep)),
+        "retenu_min": RETENU["min"], "retenu_max": RETENU["max"],
+        "centre": round(centre, 1), "gratuit": round(gratuit),
+        "marge_min": round(tirages[250], 1), "marge_max": round(tirages[9750], 1),
+        "inconnus_gratuits": si("gratuit"), "inconnus_sans_place": si("interdit"),
+    }
+
+
 def main():
     geo = json.loads(LIMITE.read_text(encoding="utf-8"))["geometry"]
     brut = geo["coordinates"] if geo["type"] == "MultiPolygon" else [geo["coordinates"]]
@@ -263,13 +292,15 @@ def main():
     corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
     corriger(cotes, corrections)
     vides = [k for k in cotes.values() if not k["n"] and not k["tarif"]]
+    scenarios = [{"nom": nom, **bilan(cotes, o)} for nom, o in SCENARIOS]
     resultat = {
         "date": date.today().isoformat(),
         "cotes_de_rue": len(cotes),
         "panneaux": utilises,
         "km_sans_panneau": round(sum(k["long"] for k in vides) / 1000, 1),
         "corrections": [{k: c[k] for k in ("rue", "cote", "de", "a", "raison", "effet")} for c in corrections],
-        "scenarios": [{"nom": nom, **bilan(cotes, o)} for nom, o in SCENARIOS],
+        "verification": verifier(scenarios[0], json.loads(VERIFICATIONS.read_text(encoding="utf-8"))),
+        "scenarios": scenarios,
     }
     SORTIE.write_text(json.dumps(resultat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(resultat, ensure_ascii=False, indent=1))

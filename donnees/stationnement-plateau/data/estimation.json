@@ -173,6 +173,24 @@
    "effet": "retirer"
   }
  ],
+ "verification": {
+  "date": "2026-12-17",
+  "places": 30,
+  "reponses": {
+   "interdit": 11,
+   "gratuit": 8,
+   "inconnu": 9,
+   "reserve": 2
+  },
+  "retenu_min": 70,
+  "retenu_max": 85,
+  "centre": 79.0,
+  "gratuit": 4789,
+  "marge_min": 73.4,
+  "marge_max": 85.5,
+  "inconnus_gratuits": 74.0,
+  "inconnus_sans_place": 82.5
+ },
  "scenarios": [
   {
    "nom": "Calcul retenu",
